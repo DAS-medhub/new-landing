@@ -10,6 +10,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <script>
+    (() => {
+      const savedTheme = localStorage.getItem("dasmedhub-theme");
+      const systemTheme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = savedTheme || systemTheme;
+    })();
+  </script>
   <style>
     :root {
       --green: #00be64;
@@ -20,9 +28,34 @@
       --paper: #fff;
       --canvas: #f5f8f6;
       --line: #e4ece7;
+      --surface: #fff;
+      --surface-soft: #effaf3;
+      --surface-warm: #fff0e6;
+      --subtle-ink: #40544b;
+      --header-bg: rgba(255,255,255,.94);
+      --hero-start: #fbfdfb;
+      --cta-bg: #f2faf5;
+      --shadow: 0 22px 65px rgba(17, 47, 34, .10);
       --max: 1200px;
       --radius: 22px;
-      --shadow: 0 22px 65px rgba(17, 47, 34, .10);
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --green-dark: #39cd7b;
+      --ink: #edf5f0;
+      --muted: #aab9b1;
+      --paper: #101914;
+      --canvas: #17231c;
+      --line: #2b3b31;
+      --surface: #19251e;
+      --surface-soft: #20352a;
+      --surface-warm: #3a2a20;
+      --subtle-ink: #c3d1c9;
+      --header-bg: rgba(16,25,20,.94);
+      --hero-start: #17231c;
+      --cta-bg: #18271f;
+      --shadow: 0 22px 65px rgba(0,0,0,.32);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -33,6 +66,7 @@
       background: var(--paper);
       font: 16px/1.65 "DM Sans", sans-serif;
       -webkit-font-smoothing: antialiased;
+      transition: background .25s ease, color .25s ease;
     }
     body.menu-open { overflow: hidden; }
     a { color: inherit; }
@@ -68,15 +102,16 @@
     .button:hover { transform: translateY(-2px); }
     .button-primary { color: #fff; background: var(--green-dark); box-shadow: 0 9px 22px rgba(0, 153, 77, .16); }
     .button-primary:hover { background: #007f40; box-shadow: 0 12px 28px rgba(0, 153, 77, .23); }
-    .button-light { color: var(--ink); background: #fff; border-color: var(--line); }
+    [data-theme="dark"] .button-primary { color: #102017; }
+    .button-light { color: var(--ink); background: var(--surface); border-color: var(--line); }
     .button-light:hover { border-color: var(--green); }
     .arrow { font-size: 1.1em; transition: transform .2s; }
     a:hover .arrow { transform: translateX(3px); }
 
     /* Navigation */
     .site-header {
-      position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.94);
-      border-bottom: 1px solid rgba(228,236,231,.85); backdrop-filter: blur(16px);
+      position: sticky; top: 0; z-index: 10; background: var(--header-bg);
+      border-bottom: 1px solid var(--line); backdrop-filter: blur(16px);
     }
     .nav-wrap { display: flex; align-items: center; justify-content: space-between; min-height: 78px; gap: 28px; }
     .brand { display: inline-flex; align-items: center; flex: 0 0 auto; text-decoration: none; }
@@ -85,7 +120,7 @@
     .nav-menu > li { position: relative; }
     .nav-link, .solutions-trigger {
       display: inline-flex; align-items: center; gap: 7px; padding: 12px 0;
-      border: 0; color: #3e5048; background: transparent; font-size: .92rem;
+      border: 0; color: var(--subtle-ink); background: transparent; font-size: .92rem;
       font-weight: 600; text-decoration: none; cursor: pointer;
     }
     .nav-link:hover, .solutions-trigger:hover, .nav-link:focus-visible, .solutions-trigger:focus-visible { color: var(--green-dark); }
@@ -93,7 +128,7 @@
     .nav-dropdown.is-open .chevron { transform: rotate(225deg) translate(-2px, -1px); }
     .dropdown-panel {
       position: absolute; top: calc(100% + 10px); left: -22px; width: 330px; padding: 11px;
-      border: 1px solid var(--line); border-radius: 18px; background: #fff; box-shadow: var(--shadow);
+      border: 1px solid var(--line); border-radius: 18px; background: var(--surface); box-shadow: var(--shadow);
       opacity: 0; visibility: hidden; transform: translateY(8px); transition: .18s ease;
     }
     .nav-dropdown:hover .dropdown-panel, .nav-dropdown:focus-within .dropdown-panel,
@@ -105,20 +140,27 @@
     .dropdown-link:hover { background: var(--canvas); }
     .dropdown-icon, .solution-icon {
       display: grid; place-items: center; width: 39px; height: 39px;
-      border-radius: 12px; color: var(--green-dark); background: #eaf8f0; font-size: .85rem; font-weight: 800;
+      border-radius: 12px; color: var(--green-dark); background: var(--surface-soft); font-size: .95rem;
     }
-    .dropdown-link:nth-child(even) .dropdown-icon { color: #bd5b20; background: #fff1e8; }
+    .dropdown-link:nth-child(even) .dropdown-icon { color: #bd5b20; background: var(--surface-warm); }
     .dropdown-link strong { display: block; font-size: .91rem; }
     .dropdown-link small { display: block; color: var(--muted); font-size: .77rem; line-height: 1.4; }
     .nav-cta { flex: 0 0 auto; }
-    .mobile-toggle { display: none; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%; color: var(--ink); background: #fff; cursor: pointer; }
+    .theme-toggle {
+      display: inline-grid; flex: 0 0 auto; place-items: center; width: 44px; height: 44px;
+      border: 1px solid var(--line); border-radius: 50%; color: var(--ink);
+      background: var(--surface); cursor: pointer; transition: color .2s, border-color .2s, transform .2s;
+    }
+    .theme-toggle:hover { transform: translateY(-1px); border-color: var(--green); color: var(--green-dark); }
+    .theme-toggle i { font-size: .95rem; }
+    .mobile-toggle { display: none; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%; color: var(--ink); background: var(--surface); cursor: pointer; }
     .mobile-toggle span, .mobile-toggle span::before, .mobile-toggle span::after { display: block; width: 17px; height: 2px; margin: auto; background: currentColor; content: ""; }
     .mobile-toggle span { position: relative; }
     .mobile-toggle span::before { position: absolute; top: -6px; }
     .mobile-toggle span::after { position: absolute; top: 6px; }
 
     /* Hero */
-    .hero { position: relative; overflow: hidden; padding: 83px 0 72px; background: linear-gradient(180deg, #fbfdfb 0%, #fff 100%); }
+    .hero { position: relative; overflow: hidden; padding: 83px 0 72px; background: linear-gradient(180deg, var(--hero-start) 0%, var(--paper) 100%); }
     .hero::before { position: absolute; top: -220px; right: -120px; width: 580px; height: 580px; border-radius: 50%; background: radial-gradient(circle, rgba(0,190,100,.10), transparent 68%); content: ""; }
     .hero-grid { position: relative; display: grid; grid-template-columns: 1.02fr .98fr; align-items: center; gap: 58px; }
     .hero h1 { max-width: 690px; margin-bottom: 22px; font-size: clamp(3rem, 5.65vw, 5.25rem); }
@@ -129,14 +171,14 @@
     .note-dot { display: grid; place-items: center; width: 28px; height: 28px; border: 1px solid #cfe9d9; border-radius: 50%; color: var(--green-dark); background: #effaf3; font-size: .75rem; }
     .hero-visual { position: relative; min-height: 480px; }
     .hero-photo { position: absolute; inset: 5px 0 10px 26px; overflow: hidden; border-radius: 34px 34px 100px 34px; background: #dcebe2; }
-    .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+    .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center top; transform: scale(1.36); transform-origin: center top; }
     .hero-photo::after { position: absolute; inset: 38% 0 0; background: linear-gradient(180deg, transparent, rgba(15,48,32,.65)); content: ""; }
     .photo-caption { position: absolute; z-index: 1; right: 28px; bottom: 26px; left: 34px; color: #fff; }
     .photo-caption strong { display: block; max-width: 390px; font: 700 1.48rem/1.27 Manrope, sans-serif; letter-spacing: -.03em; }
     .photo-caption span { display: block; margin-top: 7px; color: rgba(255,255,255,.82); font-size: .89rem; }
     .hero-float {
       position: absolute; z-index: 2; display: flex; align-items: center; gap: 12px; padding: 15px 17px;
-      border: 1px solid rgba(228,236,231,.9); border-radius: 17px; background: rgba(255,255,255,.96); box-shadow: 0 16px 38px rgba(17,47,34,.13);
+      border: 1px solid var(--line); border-radius: 17px; background: var(--surface); box-shadow: 0 16px 38px rgba(17,47,34,.13);
     }
     .hero-float.top { top: 35px; left: -2px; }
     .hero-float.bottom { right: -18px; bottom: 140px; }
@@ -147,7 +189,7 @@
     .trust-inner { display: flex; justify-content: space-between; align-items: center; gap: 22px; }
     .trust-inner p { margin: 0; color: var(--muted); font-size: .88rem; font-weight: 600; }
     .trust-items { display: flex; flex-wrap: wrap; gap: 12px; }
-    .trust-pill { padding: 8px 13px; border: 1px solid var(--line); border-radius: 99px; color: #40544b; background: #fff; font-size: .8rem; font-weight: 600; }
+    .trust-pill { padding: 8px 13px; border: 1px solid var(--line); border-radius: 99px; color: var(--subtle-ink); background: var(--surface); font-size: .8rem; font-weight: 600; }
 
     /* Solutions */
     .solutions { padding: 105px 0 110px; }
@@ -155,11 +197,11 @@
     .solution-card {
       position: relative; display: flex; min-height: 315px; flex-direction: column; align-items: flex-start;
       padding: 25px 22px 22px; border: 1px solid var(--line); border-radius: var(--radius);
-      background: #fff; text-decoration: none; transition: transform .22s, box-shadow .22s, border-color .22s;
+      background: var(--surface); text-decoration: none; transition: transform .22s, box-shadow .22s, border-color .22s;
     }
     .solution-card:hover { transform: translateY(-6px); border-color: #b7e5c9; box-shadow: var(--shadow); }
     .solution-icon { width: 48px; height: 48px; margin-bottom: 23px; border-radius: 15px; font-size: 1rem; }
-    .solution-card:nth-child(even) .solution-icon { color: #b95b25; background: #fff0e6; }
+    .solution-card:nth-child(even) .solution-icon { color: #bd5b20; background: var(--surface-warm); }
     .solution-kicker { margin-bottom: 8px; color: var(--green-dark); font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
     .solution-card h3 { margin-bottom: 10px; font-size: 1.26rem; }
     .solution-card p { margin-bottom: 22px; color: var(--muted); font-size: .9rem; line-height: 1.6; }
@@ -173,15 +215,19 @@
     .care-grid { display: grid; grid-template-columns: .92fr 1.08fr; align-items: center; gap: 76px; }
     .care-image { position: relative; min-height: 470px; overflow: hidden; border-radius: 30px 30px 30px 110px; background: #d6e7dc; }
     .care-image img { width: 100%; height: 100%; position: absolute; inset: 0; object-fit: cover; object-position: center; transform: scale(1.2); }
-    .care-badge { position: absolute; right: 21px; bottom: 21px; max-width: 240px; padding: 17px 19px; border-radius: 17px; background: #fff; box-shadow: var(--shadow); }
+    .care-badge { position: absolute; right: 21px; bottom: 21px; max-width: 240px; padding: 17px 19px; border-radius: 17px; background: var(--surface); box-shadow: var(--shadow); }
     .care-badge strong { display: block; margin-bottom: 3px; font: 700 1rem Manrope,sans-serif; }
     .care-badge span { color: var(--muted); font-size: .81rem; }
     .care-copy h2 { max-width: 550px; }
     .care-copy > p:not(.eyebrow) { color: var(--muted); }
     .care-points { display: grid; grid-template-columns: 1fr 1fr; gap: 15px 20px; margin: 28px 0 31px; padding: 0; list-style: none; }
-    .care-points li { display: flex; align-items: flex-start; gap: 10px; color: #40544b; font-size: .9rem; }
-    .check { flex: 0 0 auto; display: grid; place-items: center; width: 22px; height: 22px; margin-top: 2px; border-radius: 50%; color: var(--green-dark); background: #def4e6; font-size: .7rem; font-weight: 800; }
+    .care-points li { display: flex; align-items: flex-start; gap: 10px; color: var(--subtle-ink); font-size: .9rem; }
+    .check { flex: 0 0 auto; display: grid; place-items: center; width: 22px; height: 22px; margin-top: 2px; border-radius: 50%; color: var(--green-dark); background: var(--surface-soft); font-size: .7rem; font-weight: 800; }
     .care-disclaimer { display: block; margin-top: 18px; color: #718078; font-size: .76rem; }
+    [data-theme="dark"] .hero-copy,
+    [data-theme="dark"] .hero-note,
+    [data-theme="dark"] .care-disclaimer,
+    [data-theme="dark"] .impact-footnote { color: var(--muted); }
 
     /* Platform and impact */
     .platform-section { padding: 107px 0; }
@@ -198,11 +244,11 @@
     .scan-image img { width: 100%; height: 130px; object-fit: cover; object-position: center; opacity: .85; }
     .scan-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 13px; color: #d5e6db; font-size: .72rem; }
     .scan-foot b { color: #a6e8bd; }
-    .impact-section { padding: 103px 0 110px; background: #f7faf8; }
+    .impact-section { padding: 103px 0 110px; background: var(--canvas); }
     .impact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .impact-card { padding: 28px 25px; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
-    .impact-number { display: grid; place-items: center; width: 45px; height: 45px; margin-bottom: 23px; border-radius: 14px; color: var(--green-dark); background: #eaf8f0; font: 800 .85rem Manrope,sans-serif; }
-    .impact-card:nth-child(2) .impact-number { color: #b95b25; background: #fff0e6; }
+    .impact-card { padding: 28px 25px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+    .impact-number { display: grid; place-items: center; width: 45px; height: 45px; margin-bottom: 23px; border-radius: 14px; color: var(--green-dark); background: var(--surface-soft); font: 800 .85rem Manrope,sans-serif; }
+    .impact-card:nth-child(2) .impact-number { color: #bd5b20; background: var(--surface-warm); }
     .impact-card h3 { margin-bottom: 10px; font-size: 1.18rem; }
     .impact-card p { margin: 0; color: var(--muted); font-size: .9rem; }
     .impact-footnote { max-width: 710px; margin: 23px auto 0; color: #718078; font-size: .8rem; text-align: center; }
@@ -212,7 +258,7 @@
     .about-row { display: flex; align-items: center; justify-content: space-between; gap: 38px; padding: 36px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
     .about-row h2 { max-width: 650px; margin: 0; font-size: clamp(1.7rem, 3vw, 2.45rem); }
     .about-row p { max-width: 420px; margin: 0; color: var(--muted); }
-    .final-cta { padding: 72px 0; background: #f2faf5; }
+    .final-cta { padding: 72px 0; background: var(--cta-bg); }
     .final-cta-inner { display: flex; justify-content: space-between; align-items: center; gap: 28px; }
     .final-cta h2 { margin-bottom: 9px; font-size: clamp(1.8rem, 3.2vw, 2.6rem); }
     .final-cta p { margin: 0; color: var(--muted); }
@@ -222,8 +268,13 @@
     .footer-brand img { width: 173px; padding: 8px; border-radius: 8px; background: #fff; }
     .footer-brand p { max-width: 310px; margin: 18px 0 0; color: #a8bdb0; font-size: .87rem; }
     .footer-col h3 { margin: 4px 0 16px; color: #fff; font: 700 .88rem "DM Sans",sans-serif; letter-spacing: 0; }
-    .footer-col a { display: block; width: fit-content; margin: 10px 0; color: #b5c8bc; font-size: .84rem; text-decoration: none; }
-    .footer-col a:hover { color: #fff; }
+    .footer-col a { display: flex; align-items: center; gap: 10px; width: fit-content; max-width: 100%; margin: 11px 0; color: #b5c8bc; font-size: .84rem; text-decoration: none; transition: color .2s, transform .2s; }
+    .footer-col a[href^="mailto:"] { overflow-wrap: anywhere; }
+    .footer-col a i { width: 16px; color: #8bd9aa; font-size: .82rem; text-align: center; }
+    .footer-col a:hover { color: #fff; transform: translateX(3px); }
+    .footer-bottom a { display: inline-flex; align-items: center; gap: 8px; color: #b5c8bc; text-decoration: none; }
+    .footer-bottom a:hover { color: #fff; }
+    [data-theme="dark"] .site-footer { background: #0a120d; }
     .footer-bottom { display: flex; justify-content: space-between; gap: 20px; padding-top: 21px; border-top: 1px solid rgba(255,255,255,.14); color: #91aa9b; font-size: .78rem; }
     .footer-bottom p { margin: 0; }
 
@@ -236,16 +287,19 @@
       .care-grid { gap: 42px; }
       .platform-banner { padding: 45px; }
     }
-    @media (max-width: 760px) {
+    @media (max-width: 780px) {
       .container { width: min(var(--max), calc(100% - 36px)); }
       .nav-wrap { min-height: 70px; gap: 12px; }
       .brand img { width: 153px; }
       .nav-cta { display: none; }
       .mobile-toggle { display: block; position: relative; z-index: 12; }
+      .nav-wrap { justify-content: flex-start; }
+      .nav-wrap nav { margin-left: auto; }
+      .theme-toggle { width: 42px; height: 42px; }
       .nav-menu {
         position: fixed; top: 70px; right: 0; bottom: 0; left: 0; z-index: 11;
         display: none; align-items: stretch; flex-direction: column; gap: 2px; overflow-y: auto;
-        padding: 18px 22px 40px; background: #fff;
+        padding: 18px 22px 40px; background: var(--surface);
       }
       .nav-menu.is-open { display: flex; }
       .nav-menu > li { border-bottom: 1px solid var(--line); }
@@ -299,7 +353,8 @@
       .solution-card { min-height: 0; }
       .care-points { grid-template-columns: 1fr; }
       .platform-banner { padding: 31px 21px; }
-      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .footer-col { min-width: 0; }
       .footer-bottom { flex-direction: column; gap: 6px; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -323,16 +378,16 @@
             </button>
             <div class="dropdown-panel" id="solutions-panel">
               <a class="dropdown-link" href="https://platform.dasmedhub.com/" target="_blank" rel="noopener noreferrer">
-                <span class="dropdown-icon" aria-hidden="true">01</span><span><strong>Health platform</strong><small>Digital health and AI diagnostic tools</small></span>
+                <span class="dropdown-icon" aria-hidden="true"><i class="fa-solid fa-heart-pulse"></i></span><span><strong>Health platform</strong><small>Digital health and AI diagnostic tools</small></span>
               </a>
               <a class="dropdown-link" href="https://care.dasmedhub.com/" target="_blank" rel="noopener noreferrer">
-                <span class="dropdown-icon" aria-hidden="true">02</span><span><strong>DAS MEDHUB Care</strong><small>Medical travel, thoughtfully coordinated</small></span>
+                <span class="dropdown-icon" aria-hidden="true"><i class="fa-solid fa-plane"></i></span><span><strong>DAS MEDHUB Care</strong><small>Medical travel, thoughtfully coordinated</small></span>
               </a>
               <a class="dropdown-link" href="https://clinova.dasmedhub.com/" target="_blank" rel="noopener noreferrer">
-                <span class="dropdown-icon" aria-hidden="true">03</span><span><strong>Clinova</strong><small>Clinical intelligence through APIs</small></span>
+                <span class="dropdown-icon" aria-hidden="true"><i class="fa-solid fa-brain"></i></span><span><strong>Clinova</strong><small>Clinical intelligence through APIs</small></span>
               </a>
               <a class="dropdown-link" href="https://employ.dasmedhub.com/" target="_blank" rel="noopener noreferrer">
-                <span class="dropdown-icon" aria-hidden="true">04</span><span><strong>Careers &amp; opportunities</strong><small>Explore current recruitment openings</small></span>
+                <span class="dropdown-icon" aria-hidden="true"><i class="fa-solid fa-briefcase"></i></span><span><strong>Careers &amp; opportunities</strong><small>Explore current recruitment openings</small></span>
               </a>
             </div>
           </li>
@@ -340,7 +395,10 @@
           <li><a class="nav-link" href="#about">About</a></li>
         </ul>
       </nav>
-      <a class="button button-primary nav-cta" href="https://care.dasmedhub.com/" target="_blank" rel="noopener noreferrer">Explore Care <span class="arrow" aria-hidden="true">→</span></a>
+      <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Switch to dark mode" aria-pressed="false" title="Toggle color theme">
+        <i class="fa-solid fa-moon" aria-hidden="true"></i>
+      </button>
+      <a class="button button-primary nav-cta" href="https://care.dasmedhub.com/" target="_blank" rel="noopener noreferrer">Explore Care <i class="fa-solid fa-arrow-right arrow" aria-hidden="true"></i></a>
       <button class="mobile-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-menu" id="mobile-toggle"><span aria-hidden="true"></span></button>
     </div>
   </header>
@@ -353,17 +411,17 @@
           <h1>Better healthcare, <span>within reach.</span></h1>
           <p class="hero-copy">DAS MEDHUB brings together digital health, clinical intelligence, coordinated medical travel and new opportunities—so people and healthcare teams can move forward with confidence.</p>
           <div class="hero-actions">
-            <a class="button button-primary" href="#solutions">Discover our solutions <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="button button-primary" href="#solutions">Discover our solutions <i class="fa-solid fa-arrow-right arrow" aria-hidden="true"></i></a>
             <a class="button button-light" href="https://care.dasmedhub.com/" target="_blank" rel="noopener noreferrer">Explore medical travel</a>
           </div>
           <div class="hero-note"><span class="note-dot" aria-hidden="true">✦</span><span>Technology and human support, working side by side.</span></div>
         </div>
         <div class="hero-visual" aria-label="Healthcare professionals and patients">
           <div class="hero-photo">
-            <img src="images/male2.webp" alt="Healthcare professional using digital health tools">
+            <img src="images/perfect.png" alt="Healthcare professionals working together">
             <div class="photo-caption"><strong>More connected care. More possibilities.</strong><span>Designed around people, teams and communities.</span></div>
           </div>
-          <div class="hero-float top"><span class="float-symbol" aria-hidden="true">+</span><span><strong>Care that travels</strong><small>Support across borders</small></span></div>
+          <div class="hero-float top"><span class="float-symbol" aria-hidden="true"><i class="fa-solid fa-plane"></i></span><span><strong>Care that travels</strong><small>Support across borders</small></span></div>
           <div class="hero-float bottom"><span class="float-symbol" aria-hidden="true">AI</span><span><strong>Clinical intelligence</strong><small>Useful tools for care teams</small></span></div>
         </div>
       </div>
@@ -385,32 +443,32 @@
         </div>
         <div class="solutions-grid">
           <a class="solution-card" href="https://platform.dasmedhub.com/" target="_blank" rel="noopener noreferrer">
-            <span class="solution-icon" aria-hidden="true">01</span>
+            <span class="solution-icon" aria-hidden="true"><i class="fa-solid fa-heart-pulse"></i></span>
             <span class="solution-kicker">Digital health</span>
             <h3>DAS MEDHUB Platform</h3>
             <p>AI-enabled health tools and diagnostic support designed to help healthcare professionals and organizations make better use of clinical information.</p>
-            <span class="card-link">Explore the platform <span class="arrow" aria-hidden="true">→</span></span>
+            <span class="card-link">Explore the platform <i class="fa-solid fa-arrow-right arrow" aria-hidden="true"></i></span>
           </a>
           <a class="solution-card" href="https://care.dasmedhub.com/" target="_blank" rel="noopener noreferrer">
-            <span class="solution-icon" aria-hidden="true">02</span>
+            <span class="solution-icon" aria-hidden="true"><i class="fa-solid fa-plane"></i></span>
             <span class="solution-kicker">Medical tourism</span>
             <h3>DAS MEDHUB Care</h3>
             <p>Personal coordination for patients travelling to India, from treatment enquiries and hospital proposals to travel logistics and follow-up.</p>
-            <span class="card-link">Plan your care journey <span class="arrow" aria-hidden="true">→</span></span>
+            <span class="card-link">Plan your care journey <i class="fa-solid fa-arrow-right arrow" aria-hidden="true"></i></span>
           </a>
           <a class="solution-card" href="https://clinova.dasmedhub.com/" target="_blank" rel="noopener noreferrer">
-            <span class="solution-icon" aria-hidden="true">03</span>
+            <span class="solution-icon" aria-hidden="true"><i class="fa-solid fa-brain"></i></span>
             <span class="solution-kicker">Clinical AI APIs</span>
             <h3>Clinova</h3>
             <p>Clinical AI workflows that help healthcare applications structure information, surface coding suggestions and support interoperability.</p>
-            <span class="card-link">Discover Clinova <span class="arrow" aria-hidden="true">→</span></span>
+            <span class="card-link">Discover Clinova <i class="fa-solid fa-arrow-right arrow" aria-hidden="true"></i></span>
           </a>
           <a class="solution-card" href="https://employ.dasmedhub.com/" target="_blank" rel="noopener noreferrer">
-            <span class="solution-icon" aria-hidden="true">04</span>
+            <span class="solution-icon" aria-hidden="true"><i class="fa-solid fa-briefcase"></i></span>
             <span class="solution-kicker">People &amp; opportunity</span>
             <h3>Careers at DAS MEDHUB</h3>
             <p>Our recruitment channel shares current openings and application information for people ready to contribute and grow with us.</p>
-            <span class="card-link">See current opportunities <span class="arrow" aria-hidden="true">→</span></span>
+            <span class="card-link">See current opportunities <i class="fa-solid fa-arrow-right arrow" aria-hidden="true"></i></span>
           </a>
         </div>
         <p class="solution-note">Each solution has its own dedicated website. Follow a link to learn more or get in touch with the right team.</p>
@@ -420,7 +478,7 @@
     <section class="care-section" id="care">
       <div class="container care-grid">
         <div class="care-image">
-          <img src="images/female4.webp" alt="Patient receiving care and support">
+          <img src="images/female4.webp" alt="Professional coordinator ready to support a care journey">
           <div class="care-badge"><strong>A coordinator by your side</strong><span>From your first enquiry through your return home.</span></div>
         </div>
         <div class="care-copy">
@@ -428,12 +486,12 @@
           <h2>Care beyond borders. <span class="accent">Support at every step.</span></h2>
           <p>When treatment means travelling abroad, the logistics can feel overwhelming. DAS MEDHUB Care helps patients from Africa and beyond navigate treatment options in India with a dedicated coordinator and a clearer journey.</p>
           <ul class="care-points">
-            <li><span class="check" aria-hidden="true">✓</span><span>Free initial assessment and hospital proposals</span></li>
-            <li><span class="check" aria-hidden="true">✓</span><span>Help coordinating visa, flights and accommodation</span></li>
-            <li><span class="check" aria-hidden="true">✓</span><span>On-ground concierge support and follow-up</span></li>
-            <li><span class="check" aria-hidden="true">✓</span><span>Consent-led sharing of relevant medical records</span></li>
+            <li><span class="check" aria-hidden="true"><i class="fa-solid fa-check"></i></span><span>Free initial assessment and hospital proposals</span></li>
+            <li><span class="check" aria-hidden="true"><i class="fa-solid fa-check"></i></span><span>Help coordinating visa, flights and accommodation</span></li>
+            <li><span class="check" aria-hidden="true"><i class="fa-solid fa-check"></i></span><span>On-ground concierge support and follow-up</span></li>
+            <li><span class="check" aria-hidden="true"><i class="fa-solid fa-check"></i></span><span>Consent-led sharing of relevant medical records</span></li>
           </ul>
-          <a class="button button-primary" href="https://care.dasmedhub.com/" target="_blank" rel="noopener noreferrer">Visit DAS MEDHUB Care <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="button button-primary" href="https://care.dasmedhub.com/" target="_blank" rel="noopener noreferrer">Visit DAS MEDHUB Care <i class="fa-solid fa-arrow-right arrow" aria-hidden="true"></i></a>
           <small class="care-disclaimer">Hospitals provide all clinical care. DAS MEDHUB Care coordinates the travel and support around it.</small>
         </div>
       </div>
@@ -446,12 +504,12 @@
             <p class="eyebrow">Technology in service of care</p>
             <h2>Smarter tools for the moments that matter.</h2>
             <p>From AI-assisted diagnostic solutions to clinical documentation and structured data, our technology portfolio is designed to support healthcare teams and the systems they already use.</p>
-            <a class="button" href="https://platform.dasmedhub.com/" target="_blank" rel="noopener noreferrer">Explore the platform <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="button" href="https://platform.dasmedhub.com/" target="_blank" rel="noopener noreferrer">Explore the platform <i class="fa-solid fa-arrow-right arrow" aria-hidden="true"></i></a>
           </div>
           <div class="platform-visual" aria-hidden="true">
             <div class="scan-card">
               <div class="scan-top"><span>Clinical intelligence</span><span>● Connected</span></div>
-              <div class="scan-image"><img src="images/AI in health.jpg" alt=""></div>
+              <div class="scan-image">              <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt=""></div>
               <div class="scan-foot"><span>AI-assisted workflows</span><b>Built for care teams</b></div>
             </div>
           </div>
@@ -504,7 +562,7 @@
           <p>Looking for care, technology, integration or your next opportunity? Start with the right DAS MEDHUB team.</p>
         </div>
         <div class="cta-actions">
-          <a class="button button-primary" href="https://care.dasmedhub.com/" target="_blank" rel="noopener noreferrer">Talk to Care <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="button button-primary" href="https://care.dasmedhub.com/" target="_blank" rel="noopener noreferrer">Talk to Care <i class="fa-solid fa-arrow-right arrow" aria-hidden="true"></i></a>
           <a class="button button-light" href="https://employ.dasmedhub.com/" target="_blank" rel="noopener noreferrer">View opportunities</a>
         </div>
       </div>
@@ -520,31 +578,48 @@
         </div>
         <div class="footer-col">
           <h3>Solutions</h3>
-          <a href="https://platform.dasmedhub.com/" target="_blank" rel="noopener noreferrer">Health platform</a>
-          <a href="https://care.dasmedhub.com/" target="_blank" rel="noopener noreferrer">DAS MEDHUB Care</a>
-          <a href="https://clinova.dasmedhub.com/" target="_blank" rel="noopener noreferrer">Clinova</a>
-          <a href="https://employ.dasmedhub.com/" target="_blank" rel="noopener noreferrer">Careers &amp; opportunities</a>
+          <a href="https://platform.dasmedhub.com/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i>Health platform</a>
+          <a href="https://care.dasmedhub.com/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-plane" aria-hidden="true"></i>DAS MEDHUB Care</a>
+          <a href="https://clinova.dasmedhub.com/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-brain" aria-hidden="true"></i>Clinova</a>
+          <a href="https://employ.dasmedhub.com/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-briefcase" aria-hidden="true"></i>Careers &amp; opportunities</a>
         </div>
         <div class="footer-col">
-          <h3>Discover</h3>
-          <a href="#impact">Our impact</a>
-          <a href="#about">About us</a>
-          <a href="blog.html">Insights</a>
+          <h3>Explore</h3>
+          <a href="#impact"><i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i>Our impact</a>
+          <a href="#about"><i class="fa-solid fa-circle-info" aria-hidden="true"></i>About us</a>
+          <a href="blog.html"><i class="fa-solid fa-book-open" aria-hidden="true"></i>Insights</a>
         </div>
         <div class="footer-col">
           <h3>Get in touch</h3>
-          <a href="mailto:contact@dasmedhub.com">contact@dasmedhub.com</a>
+          <a href="mailto:contact@dasmedhub.com"><i class="fa-solid fa-envelope" aria-hidden="true"></i>contact@dasmedhub.com</a>
         </div>
       </div>
-      <div class="footer-bottom"><p>© <span id="year">2026</span> DAS MEDHUB. All rights reserved.</p><p>Better connected healthcare.</p></div>
+      <div class="footer-bottom"><p>© <span id="year">2026</span> DAS MEDHUB. All rights reserved.</p><a href="#home">Back to top <i class="fa-solid fa-arrow-up" aria-hidden="true"></i></a></div>
     </div>
   </footer>
 
   <script>
+    const themeButton = document.getElementById("theme-toggle");
+    const themeIcon = themeButton.querySelector("i");
     const menuButton = document.getElementById("mobile-toggle");
     const menu = document.getElementById("nav-menu");
     const dropdown = document.getElementById("solutions-dropdown");
     const dropdownButton = dropdown.querySelector(".solutions-trigger");
+
+    function setTheme(theme, persist = true) {
+      const isDark = theme === "dark";
+      document.documentElement.dataset.theme = isDark ? "dark" : "light";
+      themeButton.setAttribute("aria-pressed", String(isDark));
+      themeButton.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
+      themeIcon.className = `fa-solid ${isDark ? "fa-sun" : "fa-moon"}`;
+      document.querySelector('meta[name="theme-color"]').setAttribute("content", isDark ? "#101914" : "#ffffff");
+      if (persist) localStorage.setItem("dasmedhub-theme", isDark ? "dark" : "light");
+    }
+
+    themeButton.addEventListener("click", () => {
+      setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+    });
+    setTheme(document.documentElement.dataset.theme, false);
 
     function closeMenu() {
       menu.classList.remove("is-open");
