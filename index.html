@@ -1,3783 +1,587 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DAS MEDHUB - Connecting Patients, Accelerating Healing</title>
-    <link rel="icon" href="images/favicon.ico" type="image/x-icon" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        /* Design System - Glassmorphism Modern */
-        :root {
-            /* Brand Colors */
-            --primary-green: #00be64;
-            --primary-orange: #fd9150;
-            --dark-green: #00994d;
-            --dark-orange: #e67e22;
-            
-            /* Glass Effect Base */
-            --glass-bg: rgba(255, 255, 255, 0.7);
-            --glass-border: rgba(255, 255, 255, 0.5);
-            --glass-shadow: 0 8px 32px rgba(31, 38, 135, 0.1);
-            
-            /* Neutral Scale - Light */
-            --text-primary: #0f172a;
-            --text-secondary: #475569;
-            --text-tertiary: #64748b;
-            --text-muted: #94a3b8;
-            --bg-primary: #f0f4f8;
-            --bg-secondary: rgba(255, 255, 255, 0.6);
-            --bg-tertiary: rgba(241, 245, 249, 0.8);
-            --border-light: rgba(255, 255, 255, 0.6);
-            --border-medium: rgba(203, 213, 225, 0.4);
-            --card-border: rgba(100, 116, 139, 0.22);
-            
-            /* Spacing Scale */
-            --space-1: 0.25rem;
-            --space-2: 0.5rem;
-            --space-3: 0.75rem;
-            --space-4: 1rem;
-            --space-5: 1.25rem;
-            --space-6: 1.5rem;
-            --space-8: 2rem;
-            --space-10: 2.5rem;
-            --space-12: 3rem;
-            --space-16: 4rem;
-            --space-20: 5rem;
-            --space-24: 6rem;
-            
-            /* Typography */
-            --text-xs: clamp(0.75rem, 0.8vw, 0.875rem);
-            --text-sm: clamp(0.875rem, 0.9vw, 1rem);
-            --text-base: clamp(1rem, 1vw, 1.125rem);
-            --text-lg: clamp(1.125rem, 1.2vw, 1.25rem);
-            --text-xl: clamp(1.25rem, 1.5vw, 1.5rem);
-            --text-2xl: clamp(1.5rem, 2vw, 2rem);
-            --text-3xl: clamp(1.875rem, 2.5vw, 2.5rem);
-            --text-4xl: clamp(2.25rem, 3vw, 3rem);
-            --text-5xl: clamp(2.5rem, 4vw, 3.5rem);
-            --text-6xl: clamp(3rem, 5vw, 4rem);
-            
-            /* Layout */
-            --max-width: 1280px;
-            --radius-sm: 8px;
-            --radius-md: 16px;
-            --radius-lg: 24px;
-            --radius-xl: 32px;
-            --radius-2xl: 40px;
-            --radius-full: 9999px;
-            
-            /* Shadows */
-            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
-            --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.06);
-            --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.08);
-            --shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.12);
-            --shadow-glow: 0 0 40px rgba(0, 190, 100, 0.2);
-            --shadow-glow-orange: 0 0 40px rgba(253, 145, 80, 0.2);
-            
-            /* Transitions */
-            --transition-fast: 200ms cubic-bezier(0.4, 0, 0.2, 1);
-            --transition-base: 400ms cubic-bezier(0.4, 0, 0.2, 1);
-            --transition-slow: 600ms cubic-bezier(0.4, 0, 0.2, 1);
-            --transition-bounce: 500ms cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
-
-        /* Dark Theme */
-        [data-theme="dark"] {
-            --glass-bg: rgba(15, 23, 42, 0.7);
-            --glass-border: rgba(255, 255, 255, 0.1);
-            --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-            
-            --text-primary: #f8fafc;
-            --text-secondary: #cbd5e1;
-            --text-tertiary: #94a3b8;
-            --text-muted: #64748b;
-            --bg-primary: #0f172a;
-            --bg-secondary: rgba(30, 41, 59, 0.6);
-            --bg-tertiary: rgba(51, 65, 85, 0.5);
-            --border-light: rgba(255, 255, 255, 0.1);
-            --border-medium: rgba(255, 255, 255, 0.15);
-            --card-border: rgba(255, 255, 255, 0.16);
-            
-            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
-            --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
-            --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.5);
-            --shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.6);
-        }
-
-        /* Reset & Base */
-        *, *::before, *::after {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        html {
-            scroll-behavior: smooth;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-            text-rendering: optimizeLegibility;
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            html { scroll-behavior: auto; }
-            *, *::before, *::after {
-                animation-duration: 0.01ms !important;
-                animation-iteration-count: 1 !important;
-                transition-duration: 0.01ms !important;
-            }
-        }
-
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            font-size: var(--text-base);
-            line-height: 1.6;
-            color: var(--text-primary);
-            background: var(--bg-primary);
-            overflow-x: hidden;
-            font-feature-settings: "cv02", "cv03", "cv04", "cv11";
-            transition: background var(--transition-slow), color var(--transition-slow);
-        }
-
-        /* Animated Background */
-        .ambient-bg {
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            z-index: 0;
-            overflow: hidden;
-        }
-
-        .ambient-bg::before,
-        .ambient-bg::after {
-            content: '';
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(80px);
-            opacity: 0.5;
-            animation: ambientFloat 20s ease-in-out infinite;
-        }
-
-        .ambient-bg::before {
-            width: 600px;
-            height: 600px;
-            background: linear-gradient(135deg, var(--primary-green), transparent);
-            top: -200px;
-            left: -200px;
-            animation-delay: 0s;
-        }
-
-        .ambient-bg::after {
-            width: 500px;
-            height: 500px;
-            background: linear-gradient(135deg, var(--primary-orange), transparent);
-            bottom: -150px;
-            right: -150px;
-            animation-delay: -10s;
-        }
-
-        @keyframes ambientFloat {
-            0%, 100% { transform: translate(0, 0) scale(1); }
-            25% { transform: translate(50px, -30px) scale(1.1); }
-            50% { transform: translate(-30px, 50px) scale(0.9); }
-            75% { transform: translate(-50px, -20px) scale(1.05); }
-        }
-
-        /* Glass Card Base */
-        .glass {
-            background: var(--glass-bg);
-            backdrop-filter: blur(20px) saturate(180%);
-            -webkit-backdrop-filter: blur(20px) saturate(180%);
-            border: 1px solid var(--glass-border);
-            box-shadow: var(--glass-shadow);
-        }
-
-        /* Typography Utilities */
-        .text-gradient {
-            background: linear-gradient(135deg, var(--primary-green) 0%, var(--primary-orange) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .text-gradient-green {
-            background: linear-gradient(135deg, var(--dark-green), var(--primary-green));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .text-gradient-orange {
-            background: linear-gradient(135deg, var(--primary-orange), var(--dark-orange));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .font-display {
-            font-family: 'Poppins', sans-serif;
-            letter-spacing: -0.02em;
-        }
-
-        /* Layout Container */
-        .container {
-            max-width: var(--max-width);
-            margin: 0 auto;
-            padding: 0 var(--space-6);
-            position: relative;
-            z-index: 1;
-        }
-
-        @media (max-width: 768px) {
-            .container { padding: 0 var(--space-4); }
-        }
-
-        /* Focus Visible */
-        :focus-visible {
-            outline: 2px solid var(--primary-green);
-            outline-offset: 3px;
-            border-radius: var(--radius-sm);
-        }
-
-        button:focus-visible, a:focus-visible {
-            outline: 2px solid var(--primary-orange);
-            outline-offset: 4px;
-        }
-
-        /* Theme Toggle */
-        .theme-toggle {
-            position: fixed;
-            bottom: var(--space-6);
-            right: var(--space-6);
-            width: 56px;
-            height: 56px;
-            border-radius: var(--radius-full);
-            background: var(--glass-bg);
-            backdrop-filter: blur(20px);
-            border: 1px solid var(--glass-border);
-            box-shadow: var(--shadow-lg);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            z-index: 999;
-            transition: all var(--transition-base);
-            font-size: var(--text-xl);
-            color: var(--text-primary);
-        }
-
-        .theme-toggle:hover {
-            transform: scale(1.1) rotate(15deg);
-            box-shadow: var(--shadow-xl), var(--shadow-glow);
-        }
-
-        /* Navigation */
-        nav {
-            position: fixed;
-            top: var(--space-4);
-            left: 50%;
-            transform: translateX(-50%);
-            width: calc(100% - var(--space-12));
-            max-width: 1200px;
-            background: var(--glass-bg);
-            backdrop-filter: blur(20px) saturate(180%);
-            -webkit-backdrop-filter: blur(20px) saturate(180%);
-            border: 1px solid var(--glass-border);
-            border-radius: var(--radius-full);
-            z-index: 1000;
-            padding: var(--space-2) var(--space-4);
-            box-shadow: var(--glass-shadow);
-            transition: all var(--transition-base);
-        }
-
-        nav.scrolled {
-            top: var(--space-2);
-            width: calc(100% - var(--space-8));
-            background: rgba(var(--glass-bg), 0.95);
-            box-shadow: var(--shadow-xl);
-        }
-
-        .nav-container {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            height: 56px;
-            padding: 0 var(--space-4);
-        }
-
-        .logo-container {
-            display: flex;
-            align-items: center;
-            gap: var(--space-3);
-            text-decoration: none;
-            transition: transform var(--transition-fast);
-            z-index: 1001;
-        }
-
-        .logo-container:hover { transform: scale(1.02); }
-
-        .logo-img {
-            height: 38px;
-            width: auto;
-            object-fit: contain;
-        }
-
-        .logo-text {
-            font-family: 'Poppins', sans-serif;
-            font-size: var(--text-lg);
-            font-weight: 700;
-            background: linear-gradient(135deg, var(--primary-orange), var(--primary-green));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .nav-menu {
-            display: flex;
-            list-style: none;
-            gap: var(--space-6);
-            align-items: center;
-        }
-
-        .nav-menu a {
-            text-decoration: none;
-            color: var(--text-secondary);
-            font-weight: 500;
-            font-size: var(--text-sm);
-            transition: all var(--transition-fast);
-            position: relative;
-            padding: var(--space-2) var(--space-3);
-            border-radius: var(--radius-full);
-        }
-
-        .nav-menu a:hover {
-            color: var(--text-primary);
-            background: var(--bg-secondary);
-        }
-
-        .nav-menu a::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 0;
-            height: 2px;
-            background: linear-gradient(90deg, var(--primary-green), var(--primary-orange));
-            transition: width var(--transition-base);
-            border-radius: var(--radius-full);
-        }
-
-        .nav-menu a:hover::after { width: 60%; }
-
-        /* Buttons */
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: var(--space-2);
-            padding: var(--space-3) var(--space-6);
-            border-radius: var(--radius-full);
-            font-weight: 600;
-            font-size: var(--text-sm);
-            text-decoration: none;
-            transition: all var(--transition-base);
-            border: none;
-            cursor: pointer;
-            position: relative;
-            overflow: hidden;
-            isolation: isolate;
-            min-height: 44px;
-        }
-
-        .btn::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(135deg, transparent, rgba(255,255,255,0.3), transparent);
-            transform: translateX(-100%);
-            transition: transform var(--transition-slow);
-            z-index: -1;
-        }
-
-        .btn:hover::before { transform: translateX(100%); }
-
-        .btn-primary {
-            background: linear-gradient(135deg, var(--primary-green), var(--primary-orange));
-            color: white;
-            box-shadow: 0 4px 20px rgba(0, 190, 100, 0.3), 0 4px 20px rgba(253, 145, 80, 0.2);
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 30px rgba(0, 190, 100, 0.4), 0 8px 30px rgba(253, 145, 80, 0.3);
-        }
-
-        .btn-secondary {
-            background: var(--glass-bg);
-            color: var(--text-primary);
-            border: 1px solid var(--glass-border);
-            backdrop-filter: blur(10px);
-        }
-
-        .btn-secondary:hover {
-            border-color: var(--primary-orange);
-            color: var(--primary-orange);
-            background: rgba(253, 145, 80, 0.1);
-            transform: translateY(-1px);
-        }
-
-        .btn-ghost {
-            background: rgba(255, 255, 255, 0.1);
-            color: white;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            backdrop-filter: blur(10px);
-        }
-
-        .btn-ghost:hover {
-            background: rgba(255, 255, 255, 0.2);
-            transform: translateY(-2px);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-        }
-
-        .btn-large {
-            padding: var(--space-4) var(--space-8);
-            font-size: var(--text-base);
-        }
-
-        .btn-green {
-            background: var(--primary-green);
-            color: white;
-            box-shadow: 0 4px 20px rgba(0, 190, 100, 0.3);
-        }
-
-        .btn-green:hover {
-            background: var(--dark-green);
-            transform: translateY(-2px);
-            box-shadow: 0 8px 30px rgba(0, 190, 100, 0.4);
-        }
-
-        .btn-orange {
-            background: var(--primary-orange);
-            color: white;
-            box-shadow: 0 4px 20px rgba(253, 145, 80, 0.3);
-        }
-
-        .btn-orange:hover {
-            background: var(--dark-orange);
-            transform: translateY(-2px);
-            box-shadow: 0 8px 30px rgba(253, 145, 80, 0.4);
-        }
-
-        /* Mobile Menu Toggle */
-        .mobile-menu-toggle {
-            display: none;
-            background: var(--glass-bg);
-            border: 1px solid var(--glass-border);
-            color: var(--text-primary);
-            font-size: var(--text-xl);
-            cursor: pointer;
-            padding: var(--space-2);
-            border-radius: var(--radius-md);
-            transition: all var(--transition-fast);
-            width: 44px;
-            height: 44px;
-            align-items: center;
-            justify-content: center;
-            z-index: 1001;
-            backdrop-filter: blur(10px);
-        }
-
-        .mobile-menu-toggle:hover {
-            background: var(--bg-secondary);
-            transform: scale(1.05);
-        }
-
-        .mobile-menu-toggle[aria-expanded="true"] { color: var(--primary-orange); }
-
-        /* Mobile Menu */
-        .mobile-menu-overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(15, 23, 42, 0.6);
-            backdrop-filter: blur(8px);
-            z-index: 999;
-            opacity: 0;
-            visibility: hidden;
-            transition: all var(--transition-slow);
-        }
-
-        .mobile-menu-overlay.active {
-            opacity: 1;
-            visibility: visible;
-        }
-
-        .mobile-menu {
-            position: fixed;
-            top: var(--space-4);
-            right: -100%;
-            width: 85%;
-            max-width: 380px;
-            height: calc(100vh - var(--space-8));
-            background: var(--glass-bg);
-            backdrop-filter: blur(30px) saturate(180%);
-            z-index: 1000;
-            padding: var(--space-16) var(--space-6) var(--space-8);
-            border-radius: var(--radius-2xl);
-            border: 1px solid var(--glass-border);
-            box-shadow: var(--shadow-2xl);
-            transition: right var(--transition-slow) cubic-bezier(0.4, 0, 0.2, 1);
-            overflow-y: auto;
-            display: flex;
-            flex-direction: column;
-            margin: var(--space-4);
-        }
-
-        .mobile-menu.active { right: 0; }
-
-        .mobile-menu-close {
-            position: absolute;
-            top: var(--space-4);
-            right: var(--space-4);
-            background: var(--bg-secondary);
-            border: 1px solid var(--glass-border);
-            width: 44px;
-            height: 44px;
-            border-radius: var(--radius-full);
-            font-size: var(--text-xl);
-            color: var(--text-secondary);
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all var(--transition-fast);
-            z-index: 1002;
-            backdrop-filter: blur(10px);
-        }
-
-        .mobile-menu-close:hover {
-            background: var(--border-light);
-            color: var(--text-primary);
-            transform: rotate(90deg);
-        }
-
-        .mobile-menu ul {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: var(--space-2);
-            margin-top: var(--space-8);
-            flex: 1;
-        }
-
-        .mobile-menu a {
-            text-decoration: none;
-            color: var(--text-primary);
-            font-weight: 500;
-            font-size: var(--text-lg);
-            display: block;
-            padding: var(--space-4);
-            border-radius: var(--radius-lg);
-            transition: all var(--transition-fast);
-            background: transparent;
-        }
-
-        .mobile-menu a:hover {
-            color: var(--primary-orange);
-            background: var(--bg-secondary);
-            padding-left: var(--space-6);
-        }
-
-        .mobile-menu .btn {
-            margin-top: var(--space-6);
-            width: 100%;
-        }
-
-        /* Hero Section */
-        .hero {
-            position: relative;
-            padding: calc(var(--space-24) + 100px) 0 var(--space-24);
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            overflow: hidden;
-        }
-
-        .hero-container {
-            max-width: var(--max-width);
-            margin: 0 auto;
-            padding: 0 var(--space-6);
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            align-items: center;
-            gap: var(--space-16);
-            position: relative;
-            z-index: 2;
-        }
-
-        .hero-content {
-            max-width: 640px;
-        }
-
-        .hero-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: var(--space-2);
-            padding: var(--space-2) var(--space-4);
-            background: var(--glass-bg);
-            backdrop-filter: blur(10px);
-            border: 1px solid var(--glass-border);
-            border-radius: var(--radius-full);
-            color: var(--dark-green);
-            font-size: var(--text-sm);
-            font-weight: 600;
-            margin-bottom: var(--space-6);
-            box-shadow: var(--shadow-sm);
-        }
-
-        .hero h1 {
-            font-size: var(--text-5xl);
-            font-weight: 800;
-            line-height: 1.1;
-            margin-bottom: var(--space-6);
-            font-family: 'Poppins', sans-serif;
-            letter-spacing: -0.03em;
-        }
-
-        .hero h1 span { display: block; }
-
-        .hero-subtitle {
-            font-size: var(--text-xl);
-            color: var(--text-secondary);
-            margin-bottom: var(--space-8);
-            line-height: 1.7;
-            font-weight: 400;
-        }
-
-        .hero-subtitle strong {
-            color: var(--text-primary);
-            font-weight: 600;
-        }
-
-        .hero-buttons {
-            display: flex;
-            gap: var(--space-4);
-            flex-wrap: wrap;
-        }
-
-        .hero-image {
-            position: relative;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .phone-mockup {
-            width: 100%;
-            max-width: 420px;
-            height: auto;
-            border-radius: var(--radius-2xl);
-            box-shadow: 
-                0 32px 64px -12px rgba(0, 0, 0, 0.2),
-                0 0 0 1px rgba(255, 255, 255, 0.1);
-            transform: perspective(1000px) rotateY(-15deg) rotateX(5deg);
-            transition: all var(--transition-slow);
-            border: 12px solid rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(10px);
-        }
-
-        .phone-mockup:hover {
-            transform: perspective(1000px) rotateY(-8deg) rotateX(3deg) translateY(-15px);
-            box-shadow: 
-                0 48px 80px -16px rgba(0, 0, 0, 0.3),
-                0 0 0 1px rgba(255, 255, 255, 0.2),
-                var(--shadow-glow);
-        }
-
-        .hero-floating-card {
-            position: absolute;
-            background: var(--glass-bg);
-            backdrop-filter: blur(20px);
-            padding: var(--space-4) var(--space-5);
-            border-radius: var(--radius-xl);
-            border: 1px solid var(--glass-border);
-            box-shadow: var(--shadow-xl);
-            display: flex;
-            align-items: center;
-            gap: var(--space-3);
-            animation: float 6s ease-in-out infinite;
-        }
-
-        .hero-floating-card.card-1 {
-            top: 5%;
-            left: -5%;
-            animation-delay: 0s;
-        }
-
-        .hero-floating-card.card-2 {
-            bottom: 20%;
-            right: -5%;
-            animation-delay: 3s;
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-20px); }
-        }
-
-        .floating-icon {
-            width: 44px;
-            height: 44px;
-            background: linear-gradient(135deg, var(--primary-green), var(--primary-orange));
-            border-radius: var(--radius-lg);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: var(--text-lg);
-            box-shadow: var(--shadow-glow);
-        }
-
-        .floating-text { text-align: left; }
-
-        .floating-text div:first-child {
-            font-weight: 700;
-            color: var(--text-primary);
-            font-size: var(--text-sm);
-        }
-
-        .floating-text div:last-child {
-            font-size: var(--text-xs);
-            color: var(--text-secondary);
-        }
-
-        /* Section Headers */
-        .section-header {
-            text-align: center;
-            max-width: 720px;
-            margin: 0 auto var(--space-16);
-            position: relative;
-        }
-
-        .section-label {
-            display: inline-block;
-            padding: var(--space-2) var(--space-4);
-            background: var(--glass-bg);
-            backdrop-filter: blur(10px);
-            color: var(--dark-green);
-            font-size: var(--text-sm);
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            border-radius: var(--radius-full);
-            margin-bottom: var(--space-4);
-            border: 1px solid var(--glass-border);
-            box-shadow: var(--shadow-sm);
-        }
-
-        .section-title {
-            font-size: var(--text-4xl);
-            font-weight: 700;
-            margin-bottom: var(--space-5);
-            font-family: 'Poppins', sans-serif;
-            letter-spacing: -0.02em;
-            line-height: 1.2;
-        }
-
-        .section-subtitle {
-            font-size: var(--text-lg);
-            color: var(--text-secondary);
-            line-height: 1.8;
-        }
-
-        /* Stats Section */
-        .stats {
-            padding: var(--space-20) 0;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .stats::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(135deg, rgba(0, 190, 100, 0.1), rgba(253, 145, 80, 0.1));
-            backdrop-filter: blur(100px);
-        }
-
-        .stats-container {
-            position: relative;
-            z-index: 2;
-            max-width: var(--max-width);
-            margin: 0 auto;
-            padding: 0 var(--space-6);
-        }
-
-        .stats-header {
-            text-align: center;
-            margin-bottom: var(--space-12);
-        }
-
-        .stats-header h2 {
-            font-size: var(--text-3xl);
-            margin-bottom: var(--space-4);
-            font-weight: 700;
-            font-family: 'Poppins', sans-serif;
-            color: var(--text-primary);
-        }
-
-        .stats-header p {
-            font-size: var(--text-lg);
-            color: var(--text-secondary);
-            max-width: 600px;
-            margin: 0 auto;
-            font-weight: 400;
-        }
-
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: var(--space-6);
-        }
-
-        .stat-item {
-            background: var(--glass-bg);
-            backdrop-filter: blur(20px);
-            border-radius: var(--radius-2xl);
-            padding: var(--space-8) var(--space-6);
-            text-align: center;
-            border: 1px solid var(--glass-border);
-            box-shadow: var(--glass-shadow);
-            transition: all var(--transition-base);
-        }
-
-        .stat-item:hover {
-            transform: translateY(-12px) scale(1.02);
-            box-shadow: var(--shadow-xl), var(--shadow-glow);
-            border-color: rgba(0, 190, 100, 0.3);
-        }
-
-        .stat-icon {
-            font-size: var(--text-3xl);
-            margin-bottom: var(--space-4);
-            background: linear-gradient(135deg, var(--primary-green), var(--primary-orange));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .stat-number {
-            font-size: var(--text-3xl);
-            font-weight: 800;
-            margin-bottom: var(--space-2);
-            font-family: 'Poppins', sans-serif;
-            color: var(--text-primary);
-        }
-
-        .stat-label {
-            font-size: var(--text-sm);
-            color: var(--text-secondary);
-            font-weight: 500;
-            letter-spacing: 0.05em;
-            text-transform: uppercase;
-        }
-
-        /* Dual Value Prop Section */
-        .dual-value {
-            padding: var(--space-24) 0;
-            position: relative;
-        }
-
-        .dual-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: var(--space-8);
-        }
-
-        .value-card {
-            background: var(--glass-bg);
-            backdrop-filter: blur(20px);
-            border-radius: var(--radius-2xl);
-            padding: var(--space-10);
-            border: 1px solid var(--glass-border);
-            box-shadow: var(--glass-shadow);
-            transition: all var(--transition-base);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .value-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 4px;
-            background: linear-gradient(90deg, var(--primary-green), var(--primary-orange));
-            transform: scaleX(0);
-            transition: transform var(--transition-base);
-        }
-
-        .value-card:hover {
-            transform: translateY(-8px);
-            box-shadow: var(--shadow-xl);
-            border-color: rgba(255, 255, 255, 0.3);
-        }
-
-        .value-card:hover::before { transform: scaleX(1); }
-
-        .value-card.patient-card::before { background: var(--primary-green); }
-        .value-card.provider-card::before { background: var(--primary-orange); }
-
-        .value-header {
-            display: flex;
-            align-items: center;
-            gap: var(--space-4);
-            margin-bottom: var(--space-6);
-        }
-
-        .value-icon {
-            width: 64px;
-            height: 64px;
-            border-radius: var(--radius-full);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: var(--text-2xl);
-            color: white;
-            box-shadow: var(--shadow-lg);
-        }
-
-        .patient-card .value-icon {
-            background: linear-gradient(135deg, var(--primary-green), var(--dark-green));
-            box-shadow: 0 12px 24px rgba(0, 190, 100, 0.3);
-        }
-
-        .provider-card .value-icon {
-            background: linear-gradient(135deg, var(--primary-orange), var(--dark-orange));
-            box-shadow: 0 12px 24px rgba(253, 145, 80, 0.3);
-        }
-
-        .value-title {
-            font-family: 'Poppins', sans-serif;
-            font-size: var(--text-2xl);
-            font-weight: 700;
-            color: var(--text-primary);
-        }
-
-        .value-subtitle {
-            font-size: var(--text-sm);
-            color: var(--text-secondary);
-            margin-top: var(--space-1);
-        }
-
-        .value-list {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: var(--space-4);
-            margin-bottom: var(--space-8);
-        }
-
-        .value-list li {
-            display: flex;
-            align-items: flex-start;
-            gap: var(--space-3);
-            padding: var(--space-4);
-            background: var(--bg-secondary);
-            border-radius: var(--radius-lg);
-            border: 1px solid var(--glass-border);
-            transition: all var(--transition-fast);
-        }
-
-        .value-list li:hover {
-            transform: translateX(8px);
-            background: var(--bg-tertiary);
-            box-shadow: var(--shadow-sm);
-        }
-
-        .value-list li i {
-            font-size: var(--text-lg);
-            margin-top: 2px;
-            flex-shrink: 0;
-        }
-
-        .patient-card .value-list li i { color: var(--primary-green); }
-        .provider-card .value-list li i { color: var(--primary-orange); }
-
-        .value-list li span {
-            color: var(--text-primary);
-            font-weight: 500;
-            line-height: 1.5;
-            font-size: var(--text-base);
-        }
-
-        .value-cta {
-            display: flex;
-            gap: var(--space-3);
-            flex-wrap: wrap;
-        }
-
-        /* Problem Section */
-        .problem {
-            padding: var(--space-24) 0;
-            position: relative;
-        }
-
-        .problem-content {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: var(--space-20);
-            align-items: center;
-        }
-
-        .problem-text h2 {
-            font-size: var(--text-4xl);
-            font-weight: 700;
-            margin-bottom: var(--space-6);
-            font-family: 'Poppins', sans-serif;
-            line-height: 1.2;
-            letter-spacing: -0.02em;
-        }
-
-        .problem-text > p {
-            color: var(--text-secondary);
-            margin-bottom: var(--space-8);
-            line-height: 1.8;
-            font-size: var(--text-lg);
-        }
-
-        .problem-list {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: var(--space-4);
-        }
-
-        .problem-list li {
-            display: flex;
-            align-items: flex-start;
-            gap: var(--space-4);
-            padding: var(--space-5);
-            background: var(--glass-bg);
-            backdrop-filter: blur(10px);
-            border-radius: var(--radius-xl);
-            border: 1px solid var(--glass-border);
-            border-left: 4px solid var(--primary-orange);
-            transition: all var(--transition-base);
-            box-shadow: var(--shadow-sm);
-        }
-
-        .problem-list li:hover {
-            transform: translateX(12px);
-            box-shadow: var(--shadow-md);
-            border-color: rgba(253, 145, 80, 0.3);
-        }
-
-        .problem-list li i {
-            color: var(--primary-orange);
-            font-size: var(--text-xl);
-            margin-top: 2px;
-            flex-shrink: 0;
-        }
-
-        .problem-list li span {
-            color: var(--text-primary);
-            font-weight: 500;
-            line-height: 1.6;
-        }
-
-        .problem-visual {
-            position: relative;
-            border-radius: var(--radius-2xl);
-            overflow: hidden;
-            box-shadow: var(--shadow-2xl);
-            aspect-ratio: 4/3;
-            border: 1px solid var(--glass-border);
-        }
-
-        .problem-image {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .image-overlay {
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(135deg, rgba(0, 190, 100, 0.9), rgba(253, 145, 80, 0.9));
-            backdrop-filter: blur(10px);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: var(--text-2xl);
-            font-weight: 700;
-            font-family: 'Poppins', sans-serif;
-            gap: var(--space-3);
-            opacity: 0;
-            transition: opacity var(--transition-base);
-        }
-
-        .problem-visual:hover .image-overlay { opacity: 1; }
-
-        /* Features Grid */
-        .features {
-            padding: var(--space-24) 0;
-            position: relative;
-        }
-
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: var(--space-6);
-        }
-
-        .feature-card {
-            background: var(--glass-bg);
-            backdrop-filter: blur(20px);
-            padding: var(--space-8);
-            border-radius: var(--radius-2xl);
-            border: 1px solid var(--glass-border);
-            box-shadow: var(--glass-shadow);
-            transition: all var(--transition-base);
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .feature-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 4px;
-            background: linear-gradient(90deg, var(--primary-green), var(--primary-orange));
-            transform: scaleX(0);
-            transition: transform var(--transition-base);
-        }
-
-        .feature-card:hover {
-            border-color: rgba(255, 255, 255, 0.3);
-            box-shadow: var(--shadow-xl);
-            transform: translateY(-12px);
-        }
-
-        .feature-card:hover::before { transform: scaleX(1); }
-
-        .feature-icon {
-            width: 64px;
-            height: 64px;
-            background: linear-gradient(135deg, var(--primary-green), var(--primary-orange));
-            border-radius: var(--radius-xl);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: var(--space-6);
-            font-size: var(--text-2xl);
-            color: white;
-            box-shadow: 0 12px 30px rgba(0, 190, 100, 0.25);
-            transition: transform var(--transition-bounce);
-        }
-
-        .feature-card:hover .feature-icon {
-            transform: scale(1.1) rotate(-5deg);
-        }
-
-        .feature-card h3 {
-            font-size: var(--text-xl);
-            font-weight: 600;
-            margin-bottom: var(--space-4);
-            color: var(--text-primary);
-            font-family: 'Poppins', sans-serif;
-        }
-
-        .feature-card p {
-            color: var(--text-secondary);
-            line-height: 1.8;
-            margin-bottom: var(--space-6);
-            flex-grow: 1;
-            font-size: var(--text-base);
-        }
-
-        .feature-link {
-            color: var(--primary-orange);
-            text-decoration: none;
-            font-weight: 600;
-            font-size: var(--text-sm);
-            display: inline-flex;
-            align-items: center;
-            gap: var(--space-2);
-            transition: all var(--transition-fast);
-            position: relative;
-        }
-
-        .feature-link::after {
-            content: '';
-            position: absolute;
-            bottom: -2px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: var(--primary-orange);
-            transition: width var(--transition-fast);
-        }
-
-        .feature-link:hover { gap: var(--space-3); }
-        .feature-link:hover::after { width: 100%; }
-
-        /* How It Works */
-        .how-it-works {
-            padding: var(--space-24) 0;
-            position: relative;
-        }
-
-        .steps {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: var(--space-8);
-            margin-top: var(--space-16);
-            position: relative;
-        }
-
-        .steps::before {
-            content: '';
-            position: absolute;
-            top: 32px;
-            left: 12.5%;
-            right: 12.5%;
-            height: 2px;
-            background: linear-gradient(90deg, transparent, var(--primary-green), var(--primary-orange), transparent);
-            z-index: 0;
-            opacity: 0.3;
-        }
-
-        .step {
-            text-align: center;
-            padding: var(--space-6);
-            position: relative;
-            z-index: 1;
-        }
-
-        .step-number {
-            width: 64px;
-            height: 64px;
-            background: var(--glass-bg);
-            backdrop-filter: blur(10px);
-            border: 2px solid var(--glass-border);
-            border-radius: var(--radius-full);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto var(--space-6);
-            font-size: var(--text-xl);
-            font-weight: 700;
-            color: var(--text-primary);
-            box-shadow: var(--shadow-glow);
-            position: relative;
-            z-index: 2;
-            transition: all var(--transition-bounce);
-        }
-
-        .step:hover .step-number {
-            transform: scale(1.15);
-            background: linear-gradient(135deg, var(--primary-green), var(--primary-orange));
-            color: white;
-            border-color: transparent;
-        }
-
-        .step h3 {
-            font-size: var(--text-xl);
-            font-weight: 600;
-            margin-bottom: var(--space-3);
-            color: var(--text-primary);
-            font-family: 'Poppins', sans-serif;
-        }
-
-        .step p {
-            color: var(--text-secondary);
-            line-height: 1.8;
-            font-size: var(--text-base);
-        }
-
-        /* Stakeholders */
-        .stakeholders {
-            padding: var(--space-24) 0;
-            position: relative;
-        }
-
-        .stakeholders-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: var(--space-6);
-        }
-
-        .stakeholder-card {
-            background: var(--glass-bg);
-            backdrop-filter: blur(20px);
-            padding: var(--space-10) var(--space-6);
-            border-radius: var(--radius-2xl);
-            text-align: center;
-            border: 1px solid var(--glass-border);
-            box-shadow: var(--glass-shadow);
-            transition: all var(--transition-base);
-        }
-
-        .stakeholder-card:hover {
-            transform: translateY(-16px) scale(1.02);
-            box-shadow: var(--shadow-xl), var(--shadow-glow);
-            border-color: rgba(0, 190, 100, 0.3);
-        }
-
-        .stakeholder-icon {
-            width: 88px;
-            height: 88px;
-            background: linear-gradient(135deg, var(--primary-green), var(--primary-orange));
-            border-radius: var(--radius-full);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto var(--space-6);
-            font-size: var(--text-3xl);
-            color: white;
-            box-shadow: 0 16px 40px rgba(0, 190, 100, 0.3);
-            transition: transform var(--transition-bounce);
-        }
-
-        .stakeholder-card:hover .stakeholder-icon {
-            transform: scale(1.1) rotate(10deg);
-        }
-
-        .stakeholder-card h3 {
-            font-size: var(--text-xl);
-            font-weight: 600;
-            margin-bottom: var(--space-3);
-            color: var(--text-primary);
-            font-family: 'Poppins', sans-serif;
-        }
-
-        .stakeholder-card p {
-            color: var(--text-secondary);
-            line-height: 1.8;
-            font-size: var(--text-base);
-        }
-
-        /* Benefits Section */
-        .benefits {
-            padding: var(--space-24) 0;
-            position: relative;
-        }
-
-        .benefits-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: var(--space-6);
-        }
-
-        .benefit-card {
-            background: var(--glass-bg);
-            backdrop-filter: blur(20px);
-            padding: var(--space-8);
-            border-radius: var(--radius-2xl);
-            border: 1px solid var(--glass-border);
-            box-shadow: var(--glass-shadow);
-            transition: all var(--transition-base);
-            text-align: center;
-        }
-
-        .benefit-card:hover {
-            box-shadow: var(--shadow-xl);
-            transform: translateY(-8px);
-            border-color: rgba(255, 255, 255, 0.3);
-        }
-
-        .benefit-icon {
-            width: 80px;
-            height: 80px;
-            background: linear-gradient(135deg, var(--primary-green), var(--primary-orange));
-            border-radius: var(--radius-full);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto var(--space-6);
-            font-size: var(--text-2xl);
-            color: white;
-            box-shadow: 0 16px 40px rgba(0, 190, 100, 0.3);
-            transition: transform var(--transition-bounce);
-        }
-
-        .benefit-card:hover .benefit-icon { transform: scale(1.1); }
-
-        .benefit-card h3 {
-            font-size: var(--text-lg);
-            font-weight: 600;
-            margin-bottom: var(--space-3);
-            color: var(--text-primary);
-            font-family: 'Poppins', sans-serif;
-        }
-
-        .benefit-card p {
-            color: var(--text-secondary);
-            line-height: 1.8;
-            font-size: var(--text-base);
-        }
-
-        /* Testimonials */
-        .testimonials {
-            padding: var(--space-24) 0;
-            position: relative;
-        }
-
-        .testimonials-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: var(--space-6);
-        }
-
-        .testimonial-card {
-            background: var(--glass-bg);
-            backdrop-filter: blur(20px);
-            padding: var(--space-8);
-            border-radius: var(--radius-2xl);
-            border: 1px solid var(--glass-border);
-            box-shadow: var(--glass-shadow);
-            transition: all var(--transition-base);
-            position: relative;
-        }
-
-        .testimonial-card:hover {
-            box-shadow: var(--shadow-xl);
-            border-color: rgba(255, 255, 255, 0.3);
-            transform: translateY(-6px);
-        }
-
-        .testimonial-card::before {
-            content: '"';
-            position: absolute;
-            top: var(--space-6);
-            right: var(--space-8);
-            font-size: 6rem;
-            color: var(--primary-green);
-            opacity: 0.1;
-            font-family: Georgia, serif;
-            line-height: 1;
-            pointer-events: none;
-        }
-
-        .testimonial-content {
-            font-style: italic;
-            color: var(--text-primary);
-            margin-bottom: var(--space-8);
-            line-height: 1.9;
-            font-size: var(--text-lg);
-            position: relative;
-            padding-top: var(--space-4);
-        }
-
-        .testimonial-author {
-            display: flex;
-            align-items: center;
-            gap: var(--space-4);
-        }
-
-        .author-avatar {
-            width: 56px;
-            height: 56px;
-            border-radius: var(--radius-full);
-            object-fit: cover;
-            border: 3px solid var(--glass-bg);
-            box-shadow: var(--shadow-md);
-        }
-
-        .author-info h4 {
-            font-weight: 600;
-            color: var(--text-primary);
-            font-size: var(--text-base);
-            margin-bottom: 2px;
-        }
-
-        .author-info p {
-            color: var(--text-secondary);
-            font-size: var(--text-sm);
-        }
-
-        .rating {
-            color: var(--primary-orange);
-            margin-top: var(--space-1);
-            font-size: var(--text-sm);
-            letter-spacing: 2px;
-        }
-
-        /* CTA Section */
-        .cta-section {
-            padding: var(--space-24) 0;
-            text-align: center;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .cta-section::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(135deg, rgba(0, 190, 100, 0.15), rgba(253, 145, 80, 0.15));
-            backdrop-filter: blur(100px);
-        }
-
-        .cta-pattern {
-            position: absolute;
-            inset: 0;
-            opacity: 0.05;
-            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23000000' fill-opacity='0.4'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-        }
-
-        .cta-container {
-            position: relative;
-            z-index: 2;
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 0 var(--space-6);
-        }
-
-        .cta-section h2 {
-            font-size: var(--text-5xl);
-            font-weight: 800;
-            margin-bottom: var(--space-6);
-            font-family: 'Poppins', sans-serif;
-            line-height: 1.1;
-            letter-spacing: -0.02em;
-            color: var(--text-primary);
-        }
-
-        .cta-section > .cta-container > p {
-            font-size: var(--text-xl);
-            margin-bottom: var(--space-10);
-            color: var(--text-secondary);
-            line-height: 1.7;
-            font-weight: 400;
-        }
-
-        .download-buttons {
-            display: flex;
-            gap: var(--space-4);
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        .download-btn {
-            min-width: 200px;
-            background: var(--glass-bg);
-            backdrop-filter: blur(20px);
-            border: 1px solid var(--glass-border);
-            color: var(--text-primary);
-        }
-
-        .download-btn:hover {
-            background: rgba(255, 255, 255, 0.2);
-            border-color: var(--primary-orange);
-            color: var(--primary-orange);
-        }
-
-        /* Footer */
-        footer {
-            background: var(--glass-bg);
-            backdrop-filter: blur(20px);
-            color: var(--text-primary);
-            padding: var(--space-20) 0 var(--space-8);
-            border-top: 1px solid var(--glass-border);
-        }
-
-        .footer-container {
-            max-width: var(--max-width);
-            margin: 0 auto;
-            padding: 0 var(--space-6);
-            display: grid;
-            grid-template-columns: 2fr repeat(3, 1fr);
-            gap: var(--space-16);
-        }
-
-        .footer-logo {
-            display: flex;
-            align-items: center;
-            gap: var(--space-3);
-            margin-bottom: var(--space-6);
-        }
-
-        .footer-logo-img {
-            height: 48px;
-            width: auto;
-        }
-
-        .footer-logo-text {
-            font-family: 'Poppins', sans-serif;
-            font-size: var(--text-2xl);
-            font-weight: 700;
-            background: linear-gradient(135deg, var(--primary-orange), var(--primary-green));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .footer-about p {
-            color: var(--text-secondary);
-            line-height: 1.8;
-            margin-bottom: var(--space-8);
-            font-size: var(--text-base);
-            max-width: 320px;
-        }
-
-        .social-links {
-            display: flex;
-            gap: var(--space-3);
-        }
-
-        .social-link {
-            width: 44px;
-            height: 44px;
-            border-radius: var(--radius-full);
-            background: var(--bg-secondary);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all var(--transition-base);
-            color: var(--text-secondary);
-            text-decoration: none;
-            font-size: var(--text-lg);
-            border: 1px solid var(--glass-border);
-        }
-
-        .social-link:hover {
-            background: var(--primary-orange);
-            color: white;
-            transform: translateY(-4px);
-            box-shadow: 0 10px 20px rgba(253, 145, 80, 0.3);
-            border-color: transparent;
-        }
-
-        .footer-links h3 {
-            font-size: var(--text-base);
-            font-weight: 600;
-            margin-bottom: var(--space-6);
-            color: var(--text-primary);
-            font-family: 'Poppins', sans-serif;
-            letter-spacing: 0.05em;
-        }
-
-        .footer-links ul { list-style: none; }
-
-        .footer-links li { margin-bottom: var(--space-4); }
-
-        .footer-links a {
-            color: var(--text-secondary);
-            text-decoration: none;
-            transition: all var(--transition-fast);
-            font-size: var(--text-base);
-            display: inline-flex;
-            align-items: center;
-            gap: var(--space-2);
-        }
-
-        .footer-links a:hover {
-            color: var(--primary-green);
-            transform: translateX(4px);
-        }
-
-        .footer-contact p {
-            display: flex;
-            align-items: flex-start;
-            gap: var(--space-3);
-            margin-bottom: var(--space-5);
-            color: var(--text-secondary);
-            line-height: 1.7;
-            font-size: var(--text-base);
-        }
-
-        .footer-contact i {
-            margin-top: 4px;
-            color: var(--primary-green);
-            font-size: var(--text-base);
-        }
-
-        .footer-bottom {
-            text-align: center;
-            padding-top: var(--space-10);
-            margin-top: var(--space-16);
-            border-top: 1px solid var(--glass-border);
-        }
-
-        .footer-bottom p {
-            color: var(--text-muted);
-            font-size: var(--text-sm);
-        }
-
-        /* Modal */
-        .modal {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(15, 23, 42, 0.6);
-            backdrop-filter: blur(20px);
-            z-index: 2000;
-            align-items: center;
-            justify-content: center;
-            padding: var(--space-4);
-            opacity: 0;
-            transition: opacity var(--transition-base);
-        }
-
-        .modal.active {
-            display: flex;
-            opacity: 1;
-        }
-
-        .modal-content {
-            background: var(--glass-bg);
-            backdrop-filter: blur(30px) saturate(180%);
-            padding: var(--space-10);
-            border-radius: var(--radius-2xl);
-            max-width: 560px;
-            width: 100%;
-            max-height: 90vh;
-            overflow-y: auto;
-            position: relative;
-            transform: scale(0.95) translateY(20px);
-            transition: transform var(--transition-slow);
-            box-shadow: var(--shadow-2xl);
-            border: 1px solid var(--glass-border);
-        }
-
-        .modal.active .modal-content {
-            transform: scale(1) translateY(0);
-        }
-
-        .modal-close {
-            position: absolute;
-            top: var(--space-6);
-            right: var(--space-6);
-            background: var(--bg-secondary);
-            border: 1px solid var(--glass-border);
-            width: 44px;
-            height: 44px;
-            border-radius: var(--radius-full);
-            font-size: var(--text-xl);
-            color: var(--text-secondary);
-            cursor: pointer;
-            transition: all var(--transition-fast);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            backdrop-filter: blur(10px);
-        }
-
-        .modal-close:hover {
-            background: var(--border-light);
-            color: var(--text-primary);
-            transform: rotate(90deg);
-        }
-
-        .modal-icon {
-            font-size: var(--text-4xl);
-            background: linear-gradient(135deg, var(--primary-green), var(--primary-orange));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            margin-bottom: var(--space-4);
-            display: inline-block;
-        }
-
-        .modal h2 {
-            font-size: var(--text-2xl);
-            font-weight: 700;
-            margin-bottom: var(--space-3);
-            font-family: 'Poppins', sans-serif;
-            color: var(--text-primary);
-        }
-
-        .modal > .modal-content > p {
-            color: var(--text-secondary);
-            margin-bottom: var(--space-8);
-            font-size: var(--text-base);
-            line-height: 1.7;
-        }
-
-        .modal form {
-            display: flex;
-            flex-direction: column;
-            gap: var(--space-5);
-        }
-
-        .form-group {
-            display: flex;
-            flex-direction: column;
-            gap: var(--space-2);
-        }
-
-        .form-group label {
-            font-size: var(--text-sm);
-            font-weight: 600;
-            color: var(--text-primary);
-            display: flex;
-            align-items: center;
-            gap: var(--space-1);
-        }
-
-        .required::after {
-            content: '*';
-            color: var(--primary-orange);
-        }
-
-        .modal input,
-        .modal select {
-            padding: var(--space-4);
-            border: 2px solid var(--glass-border);
-            border-radius: var(--radius-lg);
-            font-size: var(--text-base);
-            color: var(--text-primary);
-            outline: none;
-            transition: all var(--transition-fast);
-            background: var(--bg-secondary);
-            font-family: inherit;
-            width: 100%;
-            backdrop-filter: blur(10px);
-        }
-
-        .modal input:focus,
-        .modal select:focus {
-            border-color: var(--primary-green);
-            background: var(--glass-bg);
-            box-shadow: 0 0 0 4px rgba(0, 190, 100, 0.1);
-        }
-
-        .modal button[type="submit"] {
-            background: linear-gradient(135deg, var(--primary-green), var(--primary-orange));
-            color: white;
-            padding: var(--space-4);
-            border: none;
-            border-radius: var(--radius-lg);
-            font-weight: 600;
-            cursor: pointer;
-            transition: all var(--transition-base);
-            font-size: var(--text-base);
-            margin-top: var(--space-2);
-            box-shadow: 0 4px 20px rgba(253, 145, 80, 0.3);
-        }
-
-        .modal button[type="submit"]:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 30px rgba(253, 145, 80, 0.4);
-        }
-
-        .modal button[type="submit"]:active { transform: translateY(0); }
-
-        .modal .success-message,
-        .modal .error-message {
-            font-size: var(--text-sm);
-            margin-top: var(--space-4);
-            text-align: center;
-            padding: var(--space-4);
-            border-radius: var(--radius-md);
-            display: none;
-            font-weight: 500;
-        }
-
-        .modal .success-message {
-            color: var(--dark-green);
-            background: rgba(0, 190, 100, 0.1);
-            border: 1px solid rgba(0, 190, 100, 0.2);
-        }
-
-        .modal .error-message {
-            color: #dc2626;
-            background: rgba(220, 38, 38, 0.1);
-            border: 1px solid rgba(220, 38, 38, 0.2);
-        }
-
-        /* Trust Badges */
-        .trust-badges {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: var(--space-8);
-            margin-top: var(--space-16);
-            opacity: 0.7;
-        }
-
-        .trust-badges img {
-            height: 32px;
-            width: auto;
-            object-fit: contain;
-        }
-
-        /* Utilities */
-        .hidden { display: none !important; }
-
-        .animate-on-scroll {
-            opacity: 0;
-            transform: translateY(40px);
-            transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .animate-on-scroll.animated {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .stagger-1 { transition-delay: 0.1s; }
-        .stagger-2 { transition-delay: 0.2s; }
-        .stagger-3 { transition-delay: 0.3s; }
-        .stagger-4 { transition-delay: 0.4s; }
-
-        /* Responsive */
-        @media (max-width: 1024px) {
-            nav {
-                width: calc(100% - var(--space-8));
-                top: var(--space-2);
-            }
-
-            .hero-container {
-                grid-template-columns: 1fr;
-                text-align: center;
-                gap: var(--space-12);
-            }
-
-            .hero-content {
-                max-width: 100%;
-                order: 2;
-            }
-
-            .hero-image {
-                order: 1;
-            }
-
-            .hero-floating-card { display: none; }
-
-            .hero-buttons { justify-content: center; }
-
-            .dual-grid { grid-template-columns: 1fr; }
-
-            .problem-content {
-                grid-template-columns: 1fr;
-                gap: var(--space-12);
-            }
-
-            .steps { grid-template-columns: repeat(2, 1fr); }
-            .steps::before { display: none; }
-
-            .stakeholders-grid { grid-template-columns: repeat(2, 1fr); }
-            .benefits-grid { grid-template-columns: repeat(2, 1fr); }
-            .features-grid { grid-template-columns: repeat(2, 1fr); }
-            .testimonials-grid { grid-template-columns: repeat(2, 1fr); }
-
-            .footer-container {
-                grid-template-columns: repeat(2, 1fr);
-                gap: var(--space-12);
-            }
-
-            .stats-grid { grid-template-columns: repeat(2, 1fr); }
-        }
-
-        @media (max-width: 768px) {
-            .nav-menu { display: none; }
-
-            .mobile-menu-toggle { display: flex; }
-
-            .hero {
-                padding: calc(var(--space-24) + 80px) 0 var(--space-16);
-                min-height: auto;
-            }
-
-            .section-title { font-size: var(--text-3xl); }
-
-            .features-grid,
-            .benefits-grid,
-            .stakeholders-grid,
-            .testimonials-grid,
-            .stats-grid { grid-template-columns: 1fr; }
-
-            .steps {
-                grid-template-columns: 1fr;
-                gap: var(--space-8);
-            }
-
-            .footer-container {
-                grid-template-columns: 1fr;
-                gap: var(--space-8);
-            }
-
-            .phone-mockup { max-width: 280px; }
-
-            .download-buttons { flex-direction: column; width: 100%; }
-            .download-btn { width: 100%; }
-
-            .cta-section h2 { font-size: var(--text-3xl); }
-
-            .value-cta { flex-direction: column; }
-            .value-cta .btn { width: 100%; }
-
-            .theme-toggle {
-                bottom: var(--space-4);
-                right: var(--space-4);
-                width: 48px;
-                height: 48px;
-            }
-        }
-
-        @media (max-width: 480px) {
-            :root {
-                --space-24: 4rem;
-                --space-20: 3.5rem;
-                --space-16: 3rem;
-            }
-
-            nav {
-                width: calc(100% - var(--space-4));
-                padding: var(--space-1) var(--space-2);
-            }
-
-            .hero h1 { font-size: var(--text-3xl); }
-
-            .hero-buttons { flex-direction: column; width: 100%; }
-            .btn { width: 100%; }
-
-            .modal-content { padding: var(--space-6); }
-            
-            .mobile-menu {
-                width: calc(100% - var(--space-4));
-                max-width: none;
-                margin: var(--space-2);
-            }
-        }
-
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar { width: 10px; }
-
-        ::-webkit-scrollbar-track { background: var(--bg-secondary); }
-
-        ::-webkit-scrollbar-thumb {
-            background: var(--border-medium);
-            border-radius: var(--radius-full);
-            border: 2px solid var(--bg-secondary);
-        }
-
-        ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
-
-        /* Loading State */
-        .btn-loading {
-            position: relative;
-            color: transparent !important;
-        }
-
-        .btn-loading::after {
-            content: '';
-            position: absolute;
-            width: 20px;
-            height: 20px;
-            top: 50%;
-            left: 50%;
-            margin-left: -10px;
-            margin-top: -10px;
-            border: 2px solid rgba(255,255,255,0.3);
-            border-radius: 50%;
-            border-top-color: white;
-            animation: spin 0.8s linear infinite;
-        }
-
-        @keyframes spin { to { transform: rotate(360deg); } }
-
-        /* Glass Shimmer Effect */
-        .shimmer {
-            position: relative;
-            overflow: hidden;
-        }
-
-        .shimmer::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(
-                105deg,
-                transparent 40%,
-                rgba(255, 255, 255, 0.1) 45%,
-                rgba(255, 255, 255, 0.2) 50%,
-                rgba(255, 255, 255, 0.1) 55%,
-                transparent 60%
-            );
-            transform: translateX(-100%);
-            animation: shimmer 3s infinite;
-        }
-
-        @keyframes shimmer {
-            0% { transform: translateX(-100%); }
-            100% { transform: translateX(100%); }
-        }
-
-        /* Clinical Documentation Section */
-        .clinical-docs {
-            padding: var(--space-24) 0;
-            background: linear-gradient(180deg, transparent, rgba(0, 190, 100, 0.03), transparent);
-        }
-
-        .clinical-content {
-            margin-top: var(--space-12);
-        }
-
-        .clinical-intro {
-            max-width: 900px;
-            margin: 0 auto var(--space-16);
-            text-align: center;
-        }
-
-        .clinical-intro h3 {
-            font-size: var(--text-2xl);
-            font-weight: 700;
-            color: var(--text-primary);
-            margin-bottom: var(--space-6);
-            font-family: 'Poppins', sans-serif;
-        }
-
-        .clinical-intro p {
-            font-size: var(--text-lg);
-            color: var(--text-secondary);
-            line-height: 1.8;
-        }
-
-        .how-it-works-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: var(--space-6);
-            margin-bottom: var(--space-20);
-        }
-
-        .doc-step {
-            background: var(--glass-bg);
-            backdrop-filter: blur(20px);
-            padding: var(--space-8);
-            border-radius: var(--radius-2xl);
-            border: 1px solid var(--glass-border);
-            box-shadow: var(--glass-shadow);
-            text-align: center;
-            transition: all var(--transition-base);
-        }
-
-        .doc-step:hover {
-            transform: translateY(-8px);
-            box-shadow: var(--shadow-xl);
-            border-color: var(--primary-green);
-        }
-
-        .doc-step-icon {
-            width: 72px;
-            height: 72px;
-            background: linear-gradient(135deg, var(--primary-green), var(--primary-orange));
-            border-radius: var(--radius-xl);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto var(--space-5);
-            font-size: var(--text-2xl);
-            color: white;
-            box-shadow: 0 12px 30px rgba(0, 190, 100, 0.25);
-        }
-
-        .doc-step h4 {
-            font-size: var(--text-lg);
-            font-weight: 600;
-            color: var(--text-primary);
-            margin-bottom: var(--space-3);
-            font-family: 'Poppins', sans-serif;
-        }
-
-        .doc-step p {
-            font-size: var(--text-sm);
-            color: var(--text-secondary);
-            line-height: 1.7;
-        }
-
-        .provider-benefits {
-            margin-top: var(--space-20);
-        }
-
-        /* Pharmacovigilance Section Styles */
-        .pharmacovigilance-section {
-            background: var(--glass-bg);
-            backdrop-filter: blur(20px);
-            border-radius: var(--radius-2xl);
-            border: 1px solid var(--glass-border);
-            box-shadow: var(--glass-shadow);
-            padding: var(--space-12);
-            margin-bottom: var(--space-16);
-        }
-
-        .pharmacovigilance-section h3 {
-            font-size: var(--text-2xl);
-            font-weight: 700;
-            color: var(--text-primary);
-            margin-bottom: var(--space-4);
-            font-family: 'Poppins', sans-serif;
-            text-align: center;
-        }
-
-        .pv-intro {
-            font-size: var(--text-base);
-            color: var(--text-secondary);
-            line-height: 1.8;
-            text-align: center;
-            max-width: 800px;
-            margin: 0 auto var(--space-10);
-        }
-
-        .pv-features-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: var(--space-6);
-            margin-bottom: var(--space-10);
-        }
-
-        .pv-feature-card {
-            background: var(--bg-secondary);
-            border: 1.5px solid var(--card-border);
-            border-radius: var(--radius-xl);
-            padding: var(--space-8);
-            text-align: center;
-            box-shadow: var(--shadow-sm);
-            transition: all var(--transition-base);
-        }
-
-        .pv-feature-card:hover {
-            transform: translateY(-6px);
-            box-shadow: var(--shadow-xl);
-            border-color: var(--primary-green);
-        }
-
-        .pv-icon {
-            width: 64px;
-            height: 64px;
-            background: linear-gradient(135deg, var(--primary-green), var(--primary-orange));
-            border-radius: var(--radius-lg);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto var(--space-5);
-            font-size: var(--text-xl);
-            color: white;
-            box-shadow: 0 10px 25px rgba(0, 190, 100, 0.3);
-        }
-
-        .pv-feature-card h4 {
-            font-size: var(--text-lg);
-            font-weight: 600;
-            color: var(--text-primary);
-            margin-bottom: var(--space-3);
-            font-family: 'Poppins', sans-serif;
-        }
-
-        .pv-feature-card p {
-            font-size: var(--text-sm);
-            color: var(--text-secondary);
-            line-height: 1.7;
-        }
-
-        .pv-value-prop {
-            background: linear-gradient(135deg, rgba(0, 190, 100, 0.08), rgba(253, 145, 80, 0.08));
-            border-radius: var(--radius-xl);
-            padding: var(--space-8);
-            border: 1px solid var(--glass-border);
-        }
-
-        .pv-value-prop p {
-            font-size: var(--text-base);
-            color: var(--text-secondary);
-            line-height: 1.8;
-            text-align: center;
-            margin: 0;
-        }
-
-        @media (max-width: 1024px) {
-            .pv-features-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-
-        @media (max-width: 768px) {
-            .pv-features-grid {
-                grid-template-columns: 1fr;
-            }
-            
-            .pharmacovigilance-section {
-                padding: var(--space-8);
-            }
-        }
-
-        .benefits-cards {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: var(--space-8);
-        }
-
-        .provider-benefit-card {
-            background: var(--glass-bg);
-            backdrop-filter: blur(20px);
-            padding: var(--space-8);
-            border-radius: var(--radius-2xl);
-            border: 1px solid var(--glass-border);
-            box-shadow: var(--glass-shadow);
-            transition: all var(--transition-base);
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-        }
-
-        .provider-benefit-card:hover {
-            transform: translateY(-6px);
-            box-shadow: var(--shadow-xl);
-            border-color: var(--primary-orange);
-        }
-
-        .pb-icon {
-            width: 56px;
-            height: 56px;
-            background: linear-gradient(135deg, var(--primary-orange), var(--dark-orange));
-            border-radius: var(--radius-lg);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: var(--space-5);
-            font-size: var(--text-xl);
-            color: white;
-            box-shadow: 0 10px 25px rgba(253, 145, 80, 0.3);
-        }
-
-        .provider-benefit-card h4 {
-            font-size: var(--text-xl);
-            font-weight: 600;
-            color: var(--text-primary);
-            margin-bottom: var(--space-3);
-            font-family: 'Poppins', sans-serif;
-        }
-
-        .provider-benefit-card p {
-            font-size: var(--text-base);
-            color: var(--text-secondary);
-            line-height: 1.7;
-        }
-
-        @media (max-width: 1024px) {
-            .how-it-works-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-            
-            .benefits-cards {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .how-it-works-grid {
-                grid-template-columns: 1fr;
-            }
-            
-            .clinical-intro h3 {
-                font-size: var(--text-xl);
-            }
-            
-            .provider-benefits-header h3 {
-                font-size: var(--text-2xl);
-            }
-        }
-
-        /* ---- Documentation transformation infographic ---- */
-        .transform-infographic {
-            display: flex;
-            align-items: stretch;
-            justify-content: center;
-            gap: var(--space-4);
-            max-width: 1020px;
-            margin: 0 auto var(--space-16);
-        }
-
-        .transform-panel {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-            background: var(--glass-bg);
-            backdrop-filter: blur(20px);
-            border: 1px solid var(--glass-border);
-            border-radius: var(--radius-xl);
-            box-shadow: var(--glass-shadow);
-            padding: var(--space-6) var(--space-5);
-        }
-
-        .transform-panel-tag {
-            font-size: var(--text-xs);
-            font-weight: 600;
-            color: var(--text-muted);
-            margin-bottom: var(--space-4);
-        }
-
-        .transform-icon-wrap {
-            width: 60px;
-            height: 60px;
-            border-radius: var(--radius-lg);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: var(--text-xl);
-            margin-bottom: var(--space-4);
-        }
-
-        .transform-panel--raw .transform-icon-wrap {
-            background: rgba(100, 116, 139, 0.14);
-            color: var(--text-tertiary);
-        }
-
-        .transform-panel--ai .transform-icon-wrap {
-            background: linear-gradient(135deg, var(--primary-green), var(--primary-orange));
-            color: #fff;
-            box-shadow: 0 10px 25px rgba(0, 190, 100, 0.3);
-        }
-
-        .transform-panel--structured .transform-icon-wrap {
-            background: rgba(0, 190, 100, 0.14);
-            color: var(--primary-green);
-        }
-
-        .transform-panel h4 {
-            font-size: var(--text-base);
-            font-weight: 600;
-            color: var(--text-primary);
-            margin-bottom: var(--space-2);
-            font-family: 'Poppins', sans-serif;
-        }
-
-        .transform-panel p {
-            font-size: var(--text-sm);
-            color: var(--text-secondary);
-            line-height: 1.6;
-        }
-
-        .transform-scribble {
-            width: 100%;
-            max-width: 110px;
-            margin-bottom: var(--space-3);
-        }
-
-        .transform-scribble path {
-            fill: none;
-            stroke: var(--text-muted);
-            stroke-width: 3;
-            stroke-linecap: round;
-            opacity: 0.55;
-        }
-
-        .transform-tags {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: var(--space-2);
-            margin-top: var(--space-3);
-        }
-
-        .transform-tag {
-            font-size: var(--text-xs);
-            font-weight: 600;
-            padding: 4px 10px;
-            border-radius: var(--radius-full);
-            background: rgba(0, 190, 100, 0.1);
-            border: 1px solid rgba(0, 190, 100, 0.25);
-            color: var(--primary-green);
-        }
-
-        .transform-arrow {
-            flex: 0 0 auto;
-            width: 34px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .transform-arrow svg {
-            width: 100%;
-            height: 22px;
-        }
-
-        .transform-arrow path {
-            stroke: var(--primary-green);
-            stroke-width: 2.5;
-            fill: none;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-        }
-
-        @media (max-width: 900px) {
-            .transform-infographic {
-                flex-direction: column;
-            }
-
-            .transform-arrow {
-                width: auto;
-                height: 26px;
-                transform: rotate(90deg);
-                margin: 0 auto;
-            }
-        }
-
-        /* ---- Step-flow connectors for how-it-works-grid ---- */
-        .doc-step {
-            position: relative;
-        }
-
-        .doc-step-number {
-            position: absolute;
-            top: -14px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 28px;
-            height: 28px;
-            border-radius: 50%;
-            background: var(--bg-primary);
-            border: 2px solid var(--primary-green);
-            color: var(--primary-green);
-            font-size: var(--text-xs);
-            font-weight: 700;
-            font-family: 'Poppins', sans-serif;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .doc-step:not(:last-child)::after {
-            content: '';
-            position: absolute;
-            top: 34px;
-            right: -14px;
-            width: 20px;
-            height: 2px;
-            background-image: repeating-linear-gradient(90deg, var(--primary-green) 0 6px, transparent 6px 10px);
-        }
-
-        @media (max-width: 1024px) {
-            .doc-step:nth-child(2)::after {
-                display: none;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .doc-step::after {
-                display: none;
-            }
-        }
-
-        /* ---- Provider benefits stat ring ---- */
-        .provider-benefits-header {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: center;
-            gap: var(--space-8);
-            margin-bottom: var(--space-12);
-        }
-
-        .provider-benefits-header h3 {
-            font-size: var(--text-3xl);
-            font-weight: 700;
-            color: var(--text-primary);
-            font-family: 'Poppins', sans-serif;
-            margin: 0;
-        }
-
-        .stat-ring-card {
-            display: flex;
-            align-items: center;
-            gap: var(--space-4);
-            background: var(--glass-bg);
-            backdrop-filter: blur(20px);
-            border: 1px solid var(--glass-border);
-            border-radius: var(--radius-xl);
-            box-shadow: var(--glass-shadow);
-            padding: var(--space-4) var(--space-6);
-        }
-
-        .stat-ring svg {
-            width: 76px;
-            height: 76px;
-            transform: rotate(-90deg);
-        }
-
-        .stat-ring-bg {
-            fill: none;
-            stroke: var(--glass-border);
-            stroke-width: 8;
-        }
-
-        .stat-ring-fill {
-            fill: none;
-            stroke: var(--primary-green);
-            stroke-width: 8;
-            stroke-linecap: round;
-            stroke-dasharray: 219.9;
-            stroke-dashoffset: 65.97;
-        }
-
-        .stat-ring-label {
-            text-align: left;
-        }
-
-        .stat-ring-label .stat-ring-number {
-            display: block;
-            font-size: var(--text-2xl);
-            font-weight: 700;
-            color: var(--text-primary);
-            font-family: 'Poppins', sans-serif;
-        }
-
-        .stat-ring-label .stat-caption {
-            font-size: var(--text-sm);
-            color: var(--text-secondary);
-        }
-
-        @media (max-width: 480px) {
-            .provider-benefits-header {
-                flex-direction: column;
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="DAS MEDHUB brings together digital health, clinical AI, medical travel coordination and career opportunities to make healthcare work better for people and communities.">
+  <title>DAS MEDHUB | Better connected healthcare</title>
+  <link rel="icon" href="images/favicon.ico" type="image/x-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --green: #00be64;
+      --green-dark: #00994d;
+      --orange: #fd9150;
+      --ink: #12231d;
+      --muted: #64736d;
+      --paper: #fff;
+      --canvas: #f5f8f6;
+      --line: #e4ece7;
+      --max: 1200px;
+      --radius: 22px;
+      --shadow: 0 22px 65px rgba(17, 47, 34, .10);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 100px; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font: 16px/1.65 "DM Sans", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    body.menu-open { overflow: hidden; }
+    a { color: inherit; }
+    button { font: inherit; }
+    img { display: block; max-width: 100%; }
+    .container { width: min(var(--max), calc(100% - 48px)); margin-inline: auto; }
+    .skip-link {
+      position: fixed; top: 10px; left: 10px; z-index: 20;
+      padding: 10px 16px; border-radius: 8px; color: #fff; background: var(--ink);
+      transform: translateY(-150%);
+    }
+    .skip-link:focus { transform: translateY(0); }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 9px;
+      margin: 0 0 17px; color: var(--green-dark);
+      font-size: .76rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase;
+    }
+    .eyebrow::before { width: 22px; height: 2px; content: ""; background: var(--orange); }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { font-family: Manrope, sans-serif; line-height: 1.12; letter-spacing: -.045em; }
+    h2 { margin-bottom: 17px; font-size: clamp(2rem, 4vw, 3.25rem); }
+    .section-intro { max-width: 680px; color: var(--muted); font-size: 1.08rem; }
+    .section-heading { max-width: 760px; margin-bottom: 48px; }
+    .section-heading.center { margin-inline: auto; text-align: center; }
+    .section-heading.center .eyebrow { justify-content: center; }
+    .section-heading.center .section-intro { margin-inline: auto; }
+    .accent { color: var(--green-dark); }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      min-height: 48px; padding: 12px 19px; border: 1px solid transparent; border-radius: 999px;
+      font-weight: 700; text-decoration: none; transition: transform .2s, background .2s, box-shadow .2s;
+    }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { color: #fff; background: var(--green-dark); box-shadow: 0 9px 22px rgba(0, 153, 77, .16); }
+    .button-primary:hover { background: #007f40; box-shadow: 0 12px 28px rgba(0, 153, 77, .23); }
+    .button-light { color: var(--ink); background: #fff; border-color: var(--line); }
+    .button-light:hover { border-color: var(--green); }
+    .arrow { font-size: 1.1em; transition: transform .2s; }
+    a:hover .arrow { transform: translateX(3px); }
+
+    /* Navigation */
+    .site-header {
+      position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.94);
+      border-bottom: 1px solid rgba(228,236,231,.85); backdrop-filter: blur(16px);
+    }
+    .nav-wrap { display: flex; align-items: center; justify-content: space-between; min-height: 78px; gap: 28px; }
+    .brand { display: inline-flex; align-items: center; flex: 0 0 auto; text-decoration: none; }
+    .brand img { width: 175px; height: auto; }
+    .nav-menu { display: flex; align-items: center; gap: 28px; margin: 0; padding: 0; list-style: none; }
+    .nav-menu > li { position: relative; }
+    .nav-link, .solutions-trigger {
+      display: inline-flex; align-items: center; gap: 7px; padding: 12px 0;
+      border: 0; color: #3e5048; background: transparent; font-size: .92rem;
+      font-weight: 600; text-decoration: none; cursor: pointer;
+    }
+    .nav-link:hover, .solutions-trigger:hover, .nav-link:focus-visible, .solutions-trigger:focus-visible { color: var(--green-dark); }
+    .chevron { display: inline-block; width: 7px; height: 7px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg) translateY(-2px); transition: transform .2s; }
+    .nav-dropdown.is-open .chevron { transform: rotate(225deg) translate(-2px, -1px); }
+    .dropdown-panel {
+      position: absolute; top: calc(100% + 10px); left: -22px; width: 330px; padding: 11px;
+      border: 1px solid var(--line); border-radius: 18px; background: #fff; box-shadow: var(--shadow);
+      opacity: 0; visibility: hidden; transform: translateY(8px); transition: .18s ease;
+    }
+    .nav-dropdown:hover .dropdown-panel, .nav-dropdown:focus-within .dropdown-panel,
+    .nav-dropdown.is-open .dropdown-panel { opacity: 1; visibility: visible; transform: translateY(0); }
+    .dropdown-link {
+      display: grid; grid-template-columns: 39px 1fr; gap: 12px; align-items: center;
+      padding: 12px; border-radius: 12px; text-decoration: none;
+    }
+    .dropdown-link:hover { background: var(--canvas); }
+    .dropdown-icon, .solution-icon {
+      display: grid; place-items: center; width: 39px; height: 39px;
+      border-radius: 12px; color: var(--green-dark); background: #eaf8f0; font-size: .85rem; font-weight: 800;
+    }
+    .dropdown-link:nth-child(even) .dropdown-icon { color: #bd5b20; background: #fff1e8; }
+    .dropdown-link strong { display: block; font-size: .91rem; }
+    .dropdown-link small { display: block; color: var(--muted); font-size: .77rem; line-height: 1.4; }
+    .nav-cta { flex: 0 0 auto; }
+    .mobile-toggle { display: none; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%; color: var(--ink); background: #fff; cursor: pointer; }
+    .mobile-toggle span, .mobile-toggle span::before, .mobile-toggle span::after { display: block; width: 17px; height: 2px; margin: auto; background: currentColor; content: ""; }
+    .mobile-toggle span { position: relative; }
+    .mobile-toggle span::before { position: absolute; top: -6px; }
+    .mobile-toggle span::after { position: absolute; top: 6px; }
+
+    /* Hero */
+    .hero { position: relative; overflow: hidden; padding: 83px 0 72px; background: linear-gradient(180deg, #fbfdfb 0%, #fff 100%); }
+    .hero::before { position: absolute; top: -220px; right: -120px; width: 580px; height: 580px; border-radius: 50%; background: radial-gradient(circle, rgba(0,190,100,.10), transparent 68%); content: ""; }
+    .hero-grid { position: relative; display: grid; grid-template-columns: 1.02fr .98fr; align-items: center; gap: 58px; }
+    .hero h1 { max-width: 690px; margin-bottom: 22px; font-size: clamp(3rem, 5.65vw, 5.25rem); }
+    .hero h1 span { color: var(--green-dark); }
+    .hero-copy { max-width: 590px; margin-bottom: 28px; color: #5b6d65; font-size: 1.14rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-note { display: flex; align-items: center; gap: 11px; margin-top: 29px; color: #607068; font-size: .86rem; }
+    .note-dot { display: grid; place-items: center; width: 28px; height: 28px; border: 1px solid #cfe9d9; border-radius: 50%; color: var(--green-dark); background: #effaf3; font-size: .75rem; }
+    .hero-visual { position: relative; min-height: 480px; }
+    .hero-photo { position: absolute; inset: 5px 0 10px 26px; overflow: hidden; border-radius: 34px 34px 100px 34px; background: #dcebe2; }
+    .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+    .hero-photo::after { position: absolute; inset: 38% 0 0; background: linear-gradient(180deg, transparent, rgba(15,48,32,.65)); content: ""; }
+    .photo-caption { position: absolute; z-index: 1; right: 28px; bottom: 26px; left: 34px; color: #fff; }
+    .photo-caption strong { display: block; max-width: 390px; font: 700 1.48rem/1.27 Manrope, sans-serif; letter-spacing: -.03em; }
+    .photo-caption span { display: block; margin-top: 7px; color: rgba(255,255,255,.82); font-size: .89rem; }
+    .hero-float {
+      position: absolute; z-index: 2; display: flex; align-items: center; gap: 12px; padding: 15px 17px;
+      border: 1px solid rgba(228,236,231,.9); border-radius: 17px; background: rgba(255,255,255,.96); box-shadow: 0 16px 38px rgba(17,47,34,.13);
+    }
+    .hero-float.top { top: 35px; left: -2px; }
+    .hero-float.bottom { right: -18px; bottom: 140px; }
+    .float-symbol { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 13px; color: var(--green-dark); background: #eaf8f0; font-size: 1rem; font-weight: 800; }
+    .hero-float strong { display: block; font: 700 .9rem Manrope,sans-serif; }
+    .hero-float small { display: block; color: var(--muted); font-size: .76rem; }
+    .trust-strip { padding: 23px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .trust-inner { display: flex; justify-content: space-between; align-items: center; gap: 22px; }
+    .trust-inner p { margin: 0; color: var(--muted); font-size: .88rem; font-weight: 600; }
+    .trust-items { display: flex; flex-wrap: wrap; gap: 12px; }
+    .trust-pill { padding: 8px 13px; border: 1px solid var(--line); border-radius: 99px; color: #40544b; background: #fff; font-size: .8rem; font-weight: 600; }
+
+    /* Solutions */
+    .solutions { padding: 105px 0 110px; }
+    .solutions-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 17px; }
+    .solution-card {
+      position: relative; display: flex; min-height: 315px; flex-direction: column; align-items: flex-start;
+      padding: 25px 22px 22px; border: 1px solid var(--line); border-radius: var(--radius);
+      background: #fff; text-decoration: none; transition: transform .22s, box-shadow .22s, border-color .22s;
+    }
+    .solution-card:hover { transform: translateY(-6px); border-color: #b7e5c9; box-shadow: var(--shadow); }
+    .solution-icon { width: 48px; height: 48px; margin-bottom: 23px; border-radius: 15px; font-size: 1rem; }
+    .solution-card:nth-child(even) .solution-icon { color: #b95b25; background: #fff0e6; }
+    .solution-kicker { margin-bottom: 8px; color: var(--green-dark); font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+    .solution-card h3 { margin-bottom: 10px; font-size: 1.26rem; }
+    .solution-card p { margin-bottom: 22px; color: var(--muted); font-size: .9rem; line-height: 1.6; }
+    .solution-card .card-link { display: flex; align-items: center; gap: 8px; margin-top: auto; color: var(--green-dark); font-size: .87rem; font-weight: 700; }
+    .solution-card .arrow { margin-left: auto; }
+    .solution-card:hover .arrow { transform: translateX(3px); }
+    .solution-note { margin: 27px 0 0; color: var(--muted); font-size: .84rem; text-align: center; }
+
+    /* Care feature */
+    .care-section { padding: 91px 0; background: var(--canvas); }
+    .care-grid { display: grid; grid-template-columns: .92fr 1.08fr; align-items: center; gap: 76px; }
+    .care-image { position: relative; min-height: 470px; overflow: hidden; border-radius: 30px 30px 30px 110px; background: #d6e7dc; }
+    .care-image img { width: 100%; height: 100%; position: absolute; inset: 0; object-fit: cover; object-position: center; transform: scale(1.2); }
+    .care-badge { position: absolute; right: 21px; bottom: 21px; max-width: 240px; padding: 17px 19px; border-radius: 17px; background: #fff; box-shadow: var(--shadow); }
+    .care-badge strong { display: block; margin-bottom: 3px; font: 700 1rem Manrope,sans-serif; }
+    .care-badge span { color: var(--muted); font-size: .81rem; }
+    .care-copy h2 { max-width: 550px; }
+    .care-copy > p:not(.eyebrow) { color: var(--muted); }
+    .care-points { display: grid; grid-template-columns: 1fr 1fr; gap: 15px 20px; margin: 28px 0 31px; padding: 0; list-style: none; }
+    .care-points li { display: flex; align-items: flex-start; gap: 10px; color: #40544b; font-size: .9rem; }
+    .check { flex: 0 0 auto; display: grid; place-items: center; width: 22px; height: 22px; margin-top: 2px; border-radius: 50%; color: var(--green-dark); background: #def4e6; font-size: .7rem; font-weight: 800; }
+    .care-disclaimer { display: block; margin-top: 18px; color: #718078; font-size: .76rem; }
+
+    /* Platform and impact */
+    .platform-section { padding: 107px 0; }
+    .platform-banner { position: relative; overflow: hidden; display: grid; grid-template-columns: 1fr .8fr; align-items: center; gap: 40px; padding: 57px 62px; border-radius: 30px; color: #fff; background: #12392a; }
+    .platform-banner::after { position: absolute; right: -120px; bottom: -240px; width: 490px; height: 490px; border: 1px solid rgba(255,255,255,.13); border-radius: 50%; box-shadow: 0 0 0 55px rgba(255,255,255,.035), 0 0 0 110px rgba(255,255,255,.025); content: ""; }
+    .platform-banner .eyebrow { color: #a7e6bf; }
+    .platform-banner h2 { max-width: 600px; margin-bottom: 17px; }
+    .platform-banner p:not(.eyebrow) { max-width: 590px; margin-bottom: 25px; color: #c9d9d0; }
+    .platform-banner .button { position: relative; z-index: 1; color: #103524; background: #fff; }
+    .platform-visual { position: relative; z-index: 1; min-height: 245px; display: grid; place-items: center; }
+    .scan-card { width: min(100%, 340px); padding: 19px; border: 1px solid rgba(255,255,255,.19); border-radius: 18px; background: rgba(255,255,255,.09); backdrop-filter: blur(12px); transform: rotate(2deg); }
+    .scan-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 15px; color: #eaf7ee; font-size: .77rem; }
+    .scan-image { display: grid; place-items: center; min-height: 130px; overflow: hidden; border-radius: 12px; background: #d6e5dc; }
+    .scan-image img { width: 100%; height: 130px; object-fit: cover; object-position: center; opacity: .85; }
+    .scan-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 13px; color: #d5e6db; font-size: .72rem; }
+    .scan-foot b { color: #a6e8bd; }
+    .impact-section { padding: 103px 0 110px; background: #f7faf8; }
+    .impact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .impact-card { padding: 28px 25px; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
+    .impact-number { display: grid; place-items: center; width: 45px; height: 45px; margin-bottom: 23px; border-radius: 14px; color: var(--green-dark); background: #eaf8f0; font: 800 .85rem Manrope,sans-serif; }
+    .impact-card:nth-child(2) .impact-number { color: #b95b25; background: #fff0e6; }
+    .impact-card h3 { margin-bottom: 10px; font-size: 1.18rem; }
+    .impact-card p { margin: 0; color: var(--muted); font-size: .9rem; }
+    .impact-footnote { max-width: 710px; margin: 23px auto 0; color: #718078; font-size: .8rem; text-align: center; }
+
+    /* About and footer */
+    .about-section { padding: 91px 0; }
+    .about-row { display: flex; align-items: center; justify-content: space-between; gap: 38px; padding: 36px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .about-row h2 { max-width: 650px; margin: 0; font-size: clamp(1.7rem, 3vw, 2.45rem); }
+    .about-row p { max-width: 420px; margin: 0; color: var(--muted); }
+    .final-cta { padding: 72px 0; background: #f2faf5; }
+    .final-cta-inner { display: flex; justify-content: space-between; align-items: center; gap: 28px; }
+    .final-cta h2 { margin-bottom: 9px; font-size: clamp(1.8rem, 3.2vw, 2.6rem); }
+    .final-cta p { margin: 0; color: var(--muted); }
+    .cta-actions { display: flex; flex: 0 0 auto; flex-wrap: wrap; gap: 10px; }
+    .site-footer { padding: 56px 0 24px; color: #d2e0d7; background: #102b20; }
+    .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 36px; padding-bottom: 42px; }
+    .footer-brand img { width: 173px; padding: 8px; border-radius: 8px; background: #fff; }
+    .footer-brand p { max-width: 310px; margin: 18px 0 0; color: #a8bdb0; font-size: .87rem; }
+    .footer-col h3 { margin: 4px 0 16px; color: #fff; font: 700 .88rem "DM Sans",sans-serif; letter-spacing: 0; }
+    .footer-col a { display: block; width: fit-content; margin: 10px 0; color: #b5c8bc; font-size: .84rem; text-decoration: none; }
+    .footer-col a:hover { color: #fff; }
+    .footer-bottom { display: flex; justify-content: space-between; gap: 20px; padding-top: 21px; border-top: 1px solid rgba(255,255,255,.14); color: #91aa9b; font-size: .78rem; }
+    .footer-bottom p { margin: 0; }
+
+    @media (max-width: 1000px) {
+      .nav-menu { gap: 18px; }
+      .hero-grid { gap: 34px; }
+      .hero-visual { min-height: 420px; }
+      .solutions-grid { grid-template-columns: repeat(2, 1fr); }
+      .solution-card { min-height: 270px; }
+      .care-grid { gap: 42px; }
+      .platform-banner { padding: 45px; }
+    }
+    @media (max-width: 760px) {
+      .container { width: min(var(--max), calc(100% - 36px)); }
+      .nav-wrap { min-height: 70px; gap: 12px; }
+      .brand img { width: 153px; }
+      .nav-cta { display: none; }
+      .mobile-toggle { display: block; position: relative; z-index: 12; }
+      .nav-menu {
+        position: fixed; top: 70px; right: 0; bottom: 0; left: 0; z-index: 11;
+        display: none; align-items: stretch; flex-direction: column; gap: 2px; overflow-y: auto;
+        padding: 18px 22px 40px; background: #fff;
+      }
+      .nav-menu.is-open { display: flex; }
+      .nav-menu > li { border-bottom: 1px solid var(--line); }
+      .nav-link, .solutions-trigger { width: 100%; justify-content: space-between; padding: 15px 2px; font-size: 1.03rem; }
+      .dropdown-panel {
+        position: static; display: none; width: 100%; padding: 0 0 12px; border: 0; border-radius: 0;
+        box-shadow: none; opacity: 1; visibility: visible; transform: none;
+      }
+      .nav-dropdown:hover .dropdown-panel, .nav-dropdown:focus-within .dropdown-panel { display: none; }
+      .nav-dropdown.is-open .dropdown-panel { display: block; }
+      .dropdown-link { padding: 10px; }
+      .hero { padding: 59px 0 47px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 30px; }
+      .hero h1 { font-size: clamp(2.8rem, 12vw, 4.25rem); }
+      .hero-copy { font-size: 1.04rem; }
+      .hero-visual { min-height: 380px; }
+      .hero-photo { inset: 0 4px 0 17px; border-radius: 26px 26px 76px 26px; }
+      .hero-float.top { top: 18px; left: 0; }
+      .hero-float.bottom { right: -3px; bottom: 128px; }
+      .trust-inner { align-items: flex-start; flex-direction: column; gap: 13px; }
+      .solutions, .platform-section, .impact-section { padding: 76px 0; }
+      .section-heading { margin-bottom: 32px; }
+      .solutions-grid { gap: 12px; }
+      .solution-card { min-height: 280px; padding: 20px 17px; }
+      .care-section { padding: 70px 0; }
+      .care-grid { grid-template-columns: 1fr; gap: 35px; }
+      .care-image { min-height: 340px; border-bottom-left-radius: 75px; }
+      .platform-banner { grid-template-columns: 1fr; gap: 15px; padding: 36px 27px; }
+      .platform-visual { min-height: 205px; }
+      .impact-grid { grid-template-columns: 1fr; }
+      .impact-card { padding: 23px; }
+      .about-section { padding: 66px 0; }
+      .about-row { align-items: flex-start; flex-direction: column; gap: 17px; }
+      .final-cta { padding: 53px 0; }
+      .final-cta-inner { align-items: flex-start; flex-direction: column; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 30px 20px; }
+      .footer-brand { grid-column: 1 / -1; }
+    }
+    @media (max-width: 460px) {
+      .container { width: calc(100% - 30px); }
+      .hero-actions { align-items: stretch; flex-direction: column; }
+      .hero-actions .button { width: 100%; }
+      .hero-visual { min-height: 325px; }
+      .hero-float { padding: 11px 12px; }
+      .hero-float.top { left: -5px; }
+      .hero-float.bottom { right: -4px; }
+      .float-symbol { width: 35px; height: 35px; }
+      .photo-caption { right: 18px; bottom: 19px; left: 22px; }
+      .photo-caption strong { font-size: 1.2rem; }
+      .solutions-grid { grid-template-columns: 1fr; }
+      .solution-card { min-height: 0; }
+      .care-points { grid-template-columns: 1fr; }
+      .platform-banner { padding: 31px 21px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .footer-bottom { flex-direction: column; gap: 6px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
 </head>
 <body>
-
-    <!-- Ambient Background -->
-    <div class="ambient-bg"></div>
-
-    <!-- Theme Toggle -->
-    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
-        <i class="fas fa-moon" id="theme-icon"></i>
-    </button>
-
-    <!-- Navigation -->
-    <nav id="navbar">
-        <div class="nav-container">
-            <a href="#home" class="logo-container" aria-label="DAS MedHub Home">
-                <img src="images/dasmedhub-logo.png" alt="DAS MedHub" class="logo-img">
-                
-            </a>
-            
-            <ul class="nav-menu" role="menubar">
-                <li role="none"><a href="#home" role="menuitem">Home</a></li>
-                <li role="none"><a href="#features" role="menuitem">Features</a></li>
-                <li role="none"><a href="#how-it-works" role="menuitem">How It Works</a></li>
-                <li role="none"><a href="#clinical-docs" role="menuitem">Clinical Docs</a></li>
-                <li role="none"><a href="#stakeholders" role="menuitem">Services</a></li>
-                <li role="none"><a href="#testimonials" role="menuitem">Testimonials</a></li>
-            </ul>
-            
-            <a href="#download" class="btn btn-primary">Get Started</a>
-            
-            <button class="mobile-menu-toggle" aria-label="Toggle menu" aria-expanded="false" id="mobile-menu-toggle">
-                <i class="fas fa-bars"></i>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#home" aria-label="DAS MEDHUB home">
+        <img src="images/dasmedhub-logo.png" alt="DAS MEDHUB">
+      </a>
+      <nav aria-label="Main navigation">
+        <ul class="nav-menu" id="nav-menu">
+          <li><a class="nav-link" href="#home">Home</a></li>
+          <li class="nav-dropdown" id="solutions-dropdown">
+            <button class="solutions-trigger" type="button" aria-expanded="false" aria-controls="solutions-panel">
+              Solutions <span class="chevron" aria-hidden="true"></span>
             </button>
-        </div>
-    </nav>
-
-    <!-- Mobile Menu Overlay -->
-    <div class="mobile-menu-overlay" id="mobile-menu-overlay"></div>
-    
-    <!-- Mobile Menu -->
-    <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
-        <button class="mobile-menu-close" aria-label="Close menu" id="mobile-menu-close">
-            <i class="fas fa-times"></i>
-        </button>
-        <ul role="menubar">
-            <li role="none"><a href="#home" role="menuitem">Home</a></li>
-            <li role="none"><a href="#features" role="menuitem">Features</a></li>
-            <li role="none"><a href="#how-it-works" role="menuitem">How It Works</a></li>
-            <li role="none"><a href="#clinical-docs" role="menuitem">Clinical Docs</a></li>
-            <li role="none"><a href="#stakeholders" role="menuitem">Services</a></li>
-            <li role="none"><a href="#testimonials" role="menuitem">Testimonials</a></li>
+            <div class="dropdown-panel" id="solutions-panel">
+              <a class="dropdown-link" href="https://platform.dasmedhub.com/" target="_blank" rel="noopener noreferrer">
+                <span class="dropdown-icon" aria-hidden="true">01</span><span><strong>Health platform</strong><small>Digital health and AI diagnostic tools</small></span>
+              </a>
+              <a class="dropdown-link" href="https://care.dasmedhub.com/" target="_blank" rel="noopener noreferrer">
+                <span class="dropdown-icon" aria-hidden="true">02</span><span><strong>DAS MEDHUB Care</strong><small>Medical travel, thoughtfully coordinated</small></span>
+              </a>
+              <a class="dropdown-link" href="https://clinova.dasmedhub.com/" target="_blank" rel="noopener noreferrer">
+                <span class="dropdown-icon" aria-hidden="true">03</span><span><strong>Clinova</strong><small>Clinical intelligence through APIs</small></span>
+              </a>
+              <a class="dropdown-link" href="https://employ.dasmedhub.com/" target="_blank" rel="noopener noreferrer">
+                <span class="dropdown-icon" aria-hidden="true">04</span><span><strong>Careers &amp; opportunities</strong><small>Explore current recruitment openings</small></span>
+              </a>
+            </div>
+          </li>
+          <li><a class="nav-link" href="#impact">Our impact</a></li>
+          <li><a class="nav-link" href="#about">About</a></li>
         </ul>
-        <a href="#download" class="btn btn-primary btn-large">Get Started</a>
+      </nav>
+      <a class="button button-primary nav-cta" href="https://care.dasmedhub.com/" target="_blank" rel="noopener noreferrer">Explore Care <span class="arrow" aria-hidden="true">→</span></a>
+      <button class="mobile-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-menu" id="mobile-toggle"><span aria-hidden="true"></span></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">A connected healthcare ecosystem</p>
+          <h1>Better healthcare, <span>within reach.</span></h1>
+          <p class="hero-copy">DAS MEDHUB brings together digital health, clinical intelligence, coordinated medical travel and new opportunities—so people and healthcare teams can move forward with confidence.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#solutions">Discover our solutions <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="button button-light" href="https://care.dasmedhub.com/" target="_blank" rel="noopener noreferrer">Explore medical travel</a>
+          </div>
+          <div class="hero-note"><span class="note-dot" aria-hidden="true">✦</span><span>Technology and human support, working side by side.</span></div>
+        </div>
+        <div class="hero-visual" aria-label="Healthcare professionals and patients">
+          <div class="hero-photo">
+            <img src="images/male2.webp" alt="Healthcare professional using digital health tools">
+            <div class="photo-caption"><strong>More connected care. More possibilities.</strong><span>Designed around people, teams and communities.</span></div>
+          </div>
+          <div class="hero-float top"><span class="float-symbol" aria-hidden="true">+</span><span><strong>Care that travels</strong><small>Support across borders</small></span></div>
+          <div class="hero-float bottom"><span class="float-symbol" aria-hidden="true">AI</span><span><strong>Clinical intelligence</strong><small>Useful tools for care teams</small></span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="trust-strip" aria-label="DAS MEDHUB areas of work">
+      <div class="container trust-inner">
+        <p>One mission. Connected pathways.</p>
+        <div class="trust-items"><span class="trust-pill">Digital health</span><span class="trust-pill">Medical travel</span><span class="trust-pill">Clinical AI</span><span class="trust-pill">Career opportunities</span></div>
+      </div>
     </div>
 
-    <!-- Waiting List Modal -->
-    <div class="modal" id="waiting-list-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-        <div class="modal-content">
-            <button class="modal-close" aria-label="Close modal">&times;</button>
-            <div class="modal-icon">
-                <i class="fas fa-rocket"></i>
-            </div>
-            <h2 id="modal-title">Join the Revolution</h2>
-            <p>Be among the first to experience AI-powered healthcare. Get early access and exclusive updates.</p>
-            
-            <form id="waiting-list-form" novalidate>
-                <div class="form-group">
-                    <label for="name" class="required">Full Name</label>
-                    <input type="text" id="name" name="Name" placeholder="John Doe" required aria-label="Full name">
-                </div>
-                <div class="form-group">
-                    <label for="email" class="required">Email Address</label>
-                    <input type="email" id="email" name="Email" placeholder="john@example.com" required aria-label="Email address">
-                </div>
-                <div class="form-group">
-                    <label for="whatsapp">WhatsApp (Optional)</label>
-                    <input type="tel" id="whatsapp" name="WhatsApp" placeholder="+1 234 567 8900" aria-label="WhatsApp number">
-                </div>
-                <div class="form-group">
-                    <label for="country" class="required">Country</label>
-                    <select id="country" name="Country" required aria-label="Country">
-                        <option value="" disabled selected>Select your country</option>
-                        <option value="United States">United States</option>
-                        <option value="United Kingdom">United Kingdom</option>
-                        <option value="Canada">Canada</option>
-                        <option value="Ghana">Ghana</option>
-                        <option value="Nigeria">Nigeria</option>
-                        <option value="Kenya">Kenya</option>
-                         <option value="Rwanda">Rwanda</option>
-                        <option value="South Africa">South Africa</option>
-                        <option value="India">India</option>
-                        <option value="Australia">Australia</option>
-                         <option value="France">France</option>
-                        <option value="Germany">Germany</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label for="usecase" class="required">I am a...</label>
-                    <select id="usecase" name="UseCase" required aria-label="I am a">
-                        <option value="" disabled selected>Select your role</option>
-                        <option value="Patient">Patient / User</option>
-                        <option value="Doctor">Doctor</option>
-                        <option value="Pharmacist">Pharmacist</option>
-                        <option value="Hospital">Hospital Administrator</option>
-                        <option value="Other">Other</option>
-                    </select>
-                </div>
-                <button type="submit" id="submit-btn">
-                    <span>Join Us Now</span>
-                    <i class="fas fa-arrow-right" style="margin-left: 8px;"></i>
-                </button>
-                <p class="success-message" id="success-message">
-                    <i class="fas fa-check-circle" style="margin-right: 8px;"></i>
-                    Successfully joined! We'll be in touch soon.
-                </p>
-                <p class="error-message" id="error-message">
-                    <i class="fas fa-exclamation-circle" style="margin-right: 8px;"></i>
-                    Please check your inputs and try again.
-                </p>
-            </form>
+    <section class="solutions" id="solutions">
+      <div class="container">
+        <div class="section-heading center">
+          <p class="eyebrow">The DAS MEDHUB portfolio</p>
+          <h2>One ecosystem. <span class="accent">Four ways forward.</span></h2>
+          <p class="section-intro">Explore the products and pathways bringing our healthcare mission to life—from technology built for care to the people and opportunities behind it.</p>
         </div>
+        <div class="solutions-grid">
+          <a class="solution-card" href="https://platform.dasmedhub.com/" target="_blank" rel="noopener noreferrer">
+            <span class="solution-icon" aria-hidden="true">01</span>
+            <span class="solution-kicker">Digital health</span>
+            <h3>DAS MEDHUB Platform</h3>
+            <p>AI-enabled health tools and diagnostic support designed to help healthcare professionals and organizations make better use of clinical information.</p>
+            <span class="card-link">Explore the platform <span class="arrow" aria-hidden="true">→</span></span>
+          </a>
+          <a class="solution-card" href="https://care.dasmedhub.com/" target="_blank" rel="noopener noreferrer">
+            <span class="solution-icon" aria-hidden="true">02</span>
+            <span class="solution-kicker">Medical tourism</span>
+            <h3>DAS MEDHUB Care</h3>
+            <p>Personal coordination for patients travelling to India, from treatment enquiries and hospital proposals to travel logistics and follow-up.</p>
+            <span class="card-link">Plan your care journey <span class="arrow" aria-hidden="true">→</span></span>
+          </a>
+          <a class="solution-card" href="https://clinova.dasmedhub.com/" target="_blank" rel="noopener noreferrer">
+            <span class="solution-icon" aria-hidden="true">03</span>
+            <span class="solution-kicker">Clinical AI APIs</span>
+            <h3>Clinova</h3>
+            <p>Clinical AI workflows that help healthcare applications structure information, surface coding suggestions and support interoperability.</p>
+            <span class="card-link">Discover Clinova <span class="arrow" aria-hidden="true">→</span></span>
+          </a>
+          <a class="solution-card" href="https://employ.dasmedhub.com/" target="_blank" rel="noopener noreferrer">
+            <span class="solution-icon" aria-hidden="true">04</span>
+            <span class="solution-kicker">People &amp; opportunity</span>
+            <h3>Careers at DAS MEDHUB</h3>
+            <p>Our recruitment channel shares current openings and application information for people ready to contribute and grow with us.</p>
+            <span class="card-link">See current opportunities <span class="arrow" aria-hidden="true">→</span></span>
+          </a>
+        </div>
+        <p class="solution-note">Each solution has its own dedicated website. Follow a link to learn more or get in touch with the right team.</p>
+      </div>
+    </section>
+
+    <section class="care-section" id="care">
+      <div class="container care-grid">
+        <div class="care-image">
+          <img src="images/female4.webp" alt="Patient receiving care and support">
+          <div class="care-badge"><strong>A coordinator by your side</strong><span>From your first enquiry through your return home.</span></div>
+        </div>
+        <div class="care-copy">
+          <p class="eyebrow">DAS MEDHUB Care · Medical tourism</p>
+          <h2>Care beyond borders. <span class="accent">Support at every step.</span></h2>
+          <p>When treatment means travelling abroad, the logistics can feel overwhelming. DAS MEDHUB Care helps patients from Africa and beyond navigate treatment options in India with a dedicated coordinator and a clearer journey.</p>
+          <ul class="care-points">
+            <li><span class="check" aria-hidden="true">✓</span><span>Free initial assessment and hospital proposals</span></li>
+            <li><span class="check" aria-hidden="true">✓</span><span>Help coordinating visa, flights and accommodation</span></li>
+            <li><span class="check" aria-hidden="true">✓</span><span>On-ground concierge support and follow-up</span></li>
+            <li><span class="check" aria-hidden="true">✓</span><span>Consent-led sharing of relevant medical records</span></li>
+          </ul>
+          <a class="button button-primary" href="https://care.dasmedhub.com/" target="_blank" rel="noopener noreferrer">Visit DAS MEDHUB Care <span class="arrow" aria-hidden="true">→</span></a>
+          <small class="care-disclaimer">Hospitals provide all clinical care. DAS MEDHUB Care coordinates the travel and support around it.</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="platform-section" id="platform">
+      <div class="container">
+        <div class="platform-banner">
+          <div>
+            <p class="eyebrow">Technology in service of care</p>
+            <h2>Smarter tools for the moments that matter.</h2>
+            <p>From AI-assisted diagnostic solutions to clinical documentation and structured data, our technology portfolio is designed to support healthcare teams and the systems they already use.</p>
+            <a class="button" href="https://platform.dasmedhub.com/" target="_blank" rel="noopener noreferrer">Explore the platform <span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+          <div class="platform-visual" aria-hidden="true">
+            <div class="scan-card">
+              <div class="scan-top"><span>Clinical intelligence</span><span>● Connected</span></div>
+              <div class="scan-image"><img src="images/AI in health.jpg" alt=""></div>
+              <div class="scan-foot"><span>AI-assisted workflows</span><b>Built for care teams</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="impact-section" id="impact">
+      <div class="container">
+        <div class="section-heading center">
+          <p class="eyebrow">Progress with purpose</p>
+          <h2>Health innovation should <span class="accent">reach further.</span></h2>
+          <p class="section-intro">Our ambition is not only to build technology, but to help create more inclusive healthcare pathways and meaningful opportunities for the communities they serve.</p>
+        </div>
+        <div class="impact-grid">
+          <article class="impact-card">
+            <span class="impact-number" aria-hidden="true">01</span>
+            <h3>Make healthcare more reachable</h3>
+            <p>Explore practical, people-centred ways to connect patients with care and trusted support, including when treatment is not available close to home.</p>
+          </article>
+          <article class="impact-card">
+            <span class="impact-number" aria-hidden="true">02</span>
+            <h3>Build for underserved settings</h3>
+            <p>Develop and champion models that can work in resource-constrained and underserved regions, with access and local realities in mind.</p>
+          </article>
+          <article class="impact-card">
+            <span class="impact-number" aria-hidden="true">03</span>
+            <h3>Open doors to opportunity</h3>
+            <p>Create pathways for people to participate in the healthcare ecosystem, learn new skills and find meaningful work through our opportunities.</p>
+          </article>
+        </div>
+        <p class="impact-footnote">These are areas of focus and ambition; specific programmes and opportunities are shared as they become available.</p>
+      </div>
+    </section>
+
+    <section class="about-section" id="about">
+      <div class="container about-row">
+        <div>
+          <p class="eyebrow">About DAS MEDHUB</p>
+          <h2>Connecting people, technology and better healthcare pathways.</h2>
+        </div>
+        <p>DAS MEDHUB is building a connected healthcare ecosystem—bringing together digital solutions, clinical intelligence, coordinated access to treatment and people who want to make a difference.</p>
+      </div>
+    </section>
+
+    <section class="final-cta">
+      <div class="container final-cta-inner">
+        <div>
+          <h2>Find the path that’s right for you.</h2>
+          <p>Looking for care, technology, integration or your next opportunity? Start with the right DAS MEDHUB team.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="button button-primary" href="https://care.dasmedhub.com/" target="_blank" rel="noopener noreferrer">Talk to Care <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="button button-light" href="https://employ.dasmedhub.com/" target="_blank" rel="noopener noreferrer">View opportunities</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#home" aria-label="DAS MEDHUB home"><img src="images/dasmedhub-logo.png" alt="DAS MEDHUB"></a>
+          <p>Connecting people, technology and better healthcare pathways across Africa and beyond.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Solutions</h3>
+          <a href="https://platform.dasmedhub.com/" target="_blank" rel="noopener noreferrer">Health platform</a>
+          <a href="https://care.dasmedhub.com/" target="_blank" rel="noopener noreferrer">DAS MEDHUB Care</a>
+          <a href="https://clinova.dasmedhub.com/" target="_blank" rel="noopener noreferrer">Clinova</a>
+          <a href="https://employ.dasmedhub.com/" target="_blank" rel="noopener noreferrer">Careers &amp; opportunities</a>
+        </div>
+        <div class="footer-col">
+          <h3>Discover</h3>
+          <a href="#impact">Our impact</a>
+          <a href="#about">About us</a>
+          <a href="blog.html">Insights</a>
+        </div>
+        <div class="footer-col">
+          <h3>Get in touch</h3>
+          <a href="mailto:contact@dasmedhub.com">contact@dasmedhub.com</a>
+        </div>
+      </div>
+      <div class="footer-bottom"><p>© <span id="year">2026</span> DAS MEDHUB. All rights reserved.</p><p>Better connected healthcare.</p></div>
     </div>
+  </footer>
 
-    <!-- Hero Section -->
-    <section id="home" class="hero">
-        <div class="hero-container">
-            <div class="hero-content">
-                <div class="hero-badge animate-on-scroll">
-                    <i class="fas fa-star" style="color: var(--primary-orange);"></i>
-                    <span>Trusted by 50,000+ patients & providers worldwide</span>
-                </div>
-                <h1 class="animate-on-scroll">
-                    <span>Connecting Patients,</span>
-                    <span class="text-gradient">Accelerating Healing</span>
-                </h1>
-                <p class="hero-subtitle animate-on-scroll">
-                    Your care begins with a simple conversation. <strong>DAS MEDHUB</strong> uses AI to instantly connect patients with verified doctors, hospitals, and pharmacies while empowering healthcare providers with intelligent tools.
-                </p>
-                <div class="hero-buttons animate-on-scroll">
-                    <button class="btn btn-primary btn-large" data-modal="waiting-list-modal">
-                        <i class="fas fa-rocket"></i> Join Us Now
-                    </button>
-                    <a href="https://platform.dasmedhub.com/" class="btn btn-secondary btn-large" target="_blank" rel="noopener">
-                        <i class="fas fa-brain"></i> Try AI Models
-                    </a>
-                </div>
-                
-                <!-- Trust Badges -->
-                <div class="trust-badges animate-on-scroll">
-                    <div style="font-size: var(--text-sm); color: var(--text-muted); font-weight: 500;">Backed by:</div>
-                    <div style="display: flex; gap: var(--space-6); align-items: center;">
-                        <i class="fas fa-shield-alt" style="font-size: 24px;" title="HIPAA Compliant"></i>
-                        <i class="fas fa-lock" style="font-size: 24px;" title="End-to-End Encrypted"></i>
-                        <i class="fas fa-certificate" style="font-size: 24px;" title="ISO Certified"></i>
-                    </div>
-                </div>
-            </div>
-            <div class="hero-image animate-on-scroll">
-                <img src="images/perfect.png" alt="DAS MedHub App Interface" class="phone-mockup">
-                
-                <!-- Floating Cards -->
-                <div class="hero-floating-card card-1">
-                    <div class="floating-icon">
-                        <i class="fas fa-check"></i>
-                    </div>
-                    <div class="floating-text">
-                        <div>AI Verified</div>
-                        <div>98% Accuracy</div>
-                    </div>
-                </div>
-                
-                <div class="hero-floating-card card-2">
-                    <div class="floating-icon">
-                        <i class="fas fa-bolt"></i>
-                    </div>
-                    <div class="floating-text">
-                        <div>Instant</div>
-                        <div>Connection</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+  <script>
+    const menuButton = document.getElementById("mobile-toggle");
+    const menu = document.getElementById("nav-menu");
+    const dropdown = document.getElementById("solutions-dropdown");
+    const dropdownButton = dropdown.querySelector(".solutions-trigger");
 
-    <!-- Stats Section -->
-    <section class="stats" aria-label="Platform Statistics">
-        <div class="stats-container">
-            <div class="stats-header animate-on-scroll">
-                <h2>Transforming Healthcare for Everyone</h2>
-                <p>Making quality healthcare accessible across Africa and beyond</p>
-            </div>
-            
-            <div class="stats-grid">
-                <div class="stat-item animate-on-scroll stagger-1">
-                    <div class="stat-icon"><i class="fas fa-users" aria-hidden="true"></i></div>
-                    <div class="stat-number" data-target="50000">0</div>
-                    <div class="stat-label">Patients Served</div>
-                </div>
-                <div class="stat-item animate-on-scroll stagger-2">
-                    <div class="stat-icon"><i class="fas fa-user-md" aria-hidden="true"></i></div>
-                    <div class="stat-number" data-target="500">0</div>
-                    <div class="stat-label">Verified Providers</div>
-                </div>
-                <div class="stat-item animate-on-scroll stagger-3">
-                    <div class="stat-icon"><i class="fas fa-heart" aria-hidden="true"></i></div>
-                    <div class="stat-number" data-target="95">0</div>
-                    <div class="stat-label">Satisfaction Rate %</div>
-                </div>
-                <div class="stat-item animate-on-scroll stagger-4">
-                    <div class="stat-icon"><i class="fas fa-hospital" aria-hidden="true"></i></div>
-                    <div class="stat-number" data-target="1200">0</div>
-                    <div class="stat-label">Healthcare Facilities</div>
-                </div>
-            </div>
-        </div>
-    </section>
+    function closeMenu() {
+      menu.classList.remove("is-open");
+      dropdown.classList.remove("is-open");
+      menuButton.setAttribute("aria-expanded", "false");
+      menuButton.setAttribute("aria-label", "Open navigation menu");
+      dropdownButton.setAttribute("aria-expanded", "false");
+      document.body.classList.remove("menu-open");
+    }
 
-    <!-- Dual Value Proposition Section -->
-    <section class="dual-value" aria-labelledby="value-heading">
-        <div class="container">
-            <div class="section-header animate-on-scroll">
-                <span class="section-label">Unified Platform</span>
-                <h2 id="value-heading">Built for <span class="text-gradient">Everyone</span></h2>
-                <p>Whether you're seeking care or providing it, DAS medhub delivers intelligent solutions tailored to your needs.</p>
-            </div>
-            
-            <div class="dual-grid">
-                <!-- Patient Card -->
-                <article class="value-card patient-card animate-on-scroll stagger-1">
-                    <div class="value-header">
-                        <div class="value-icon">
-                            <i class="fas fa-user-injured" aria-hidden="true"></i>
-                        </div>
-                        <div>
-                            <h3 class="value-title">For Patients</h3>
-                            <p class="value-subtitle">Access quality care instantly</p>
-                        </div>
-                    </div>
-                    <ul class="value-list">
-                        <li>
-                            <i class="fas fa-robot" aria-hidden="true"></i>
-                            <span>AI symptom assessment with instant first aid guidance</span>
-                        </li>
-                        <li>
-                            <i class="fas fa-video" aria-hidden="true"></i>
-                            <span>24/7 virtual consultations with verified doctors</span>
-                        </li>
-                        <li>
-                            <i class="fas fa-pills" aria-hidden="true"></i>
-                            <span>Medication delivery from verified pharmacies</span>
-                        </li>
-                        <li>
-                            <i class="fas fa-hospital" aria-hidden="true"></i>
-                            <span>Smart hospital booking with reduced wait times</span>
-                        </li>
-                        <li>
-                            <i class="fas fa-file-medical" aria-hidden="true"></i>
-                            <span>Unified health records across all providers</span>
-                        </li>
-                    </ul>
-                    <div class="value-cta">
-                        <button class="btn btn-green" data-modal="waiting-list-modal">
-                            <i class="fas fa-user-plus"></i> Join as Patient
-                        </button>
-                        <a href="#features" class="btn btn-secondary">Learn More</a>
-                    </div>
-                </article>
+    menuButton.addEventListener("click", () => {
+      const isOpen = menuButton.getAttribute("aria-expanded") === "true";
+      menuButton.setAttribute("aria-expanded", String(!isOpen));
+      menuButton.setAttribute("aria-label", isOpen ? "Open navigation menu" : "Close navigation menu");
+      menu.classList.toggle("is-open", !isOpen);
+      document.body.classList.toggle("menu-open", !isOpen);
+    });
 
-                <!-- Provider Card -->
-                <article class="value-card provider-card animate-on-scroll stagger-2">
-                    <div class="value-header">
-                        <div class="value-icon">
-                            <i class="fas fa-user-md" aria-hidden="true"></i>
-                        </div>
-                        <div>
-                            <h3 class="value-title">For Providers</h3>
-                            <p class="value-subtitle">Streamline your practice</p>
-                        </div>
-                    </div>
-                    <ul class="value-list">
-                        <li>
-                            <i class="fas fa-brain" aria-hidden="true"></i>
-                            <span>AI-assisted diagnostics and patient triage</span>
-                        </li>
-                        <li>
-                            <i class="fas fa-file-medical" aria-hidden="true"></i>
-                            <span>Automated clinical documentation & ICD-11 coding</span>
-                        </li>
-                        <li>
-                            <i class="fas fa-calendar-check" aria-hidden="true"></i>
-                            <span>Smart scheduling with pre-analyzed patient data</span>
-                        </li>
-                        <li>
-                            <i class="fas fa-chart-line" aria-hidden="true"></i>
-                            <span>Practice analytics and performance insights</span>
-                        </li>
-                        <li>
-                            <i class="fas fa-comments" aria-hidden="true"></i>
-                            <span>Seamless patient communication tools</span>
-                        </li>
-                        <li>
-                            <i class="fas fa-shield-alt" aria-hidden="true"></i>
-                            <span>HIPAA-compliant secure data management</span>
-                        </li>
-                    </ul>
-                    <div class="value-cta">
-                        <button class="btn btn-orange" data-modal="waiting-list-modal">
-                            <i class="fas fa-user-md"></i> Join as Provider
-                        </button>
-                        <a href="#features" class="btn btn-secondary">Learn More</a>
-                    </div>
-                </article>
-            </div>
-        </div>
-    </section>
+    dropdownButton.addEventListener("click", () => {
+      const isOpen = dropdown.classList.toggle("is-open");
+      dropdownButton.setAttribute("aria-expanded", String(isOpen));
+    });
 
-    <!-- Problem Section -->
-    <section class="problem" aria-labelledby="challenges-heading">
-        <div class="container">
-            <div class="problem-content">
-                <div class="problem-text animate-on-scroll">
-                    <span class="section-label">The Challenge</span>
-                    <h2 id="challenges-heading">Healthcare Shouldn't Be This Hard</h2>
-                    <p>Millions face barriers to quality care. We're removing the friction between patients and providers, creating a seamless healthcare ecosystem.</p>
-                    <ul class="problem-list">
-                        <li>
-                            <i class="fas fa-exclamation-triangle" aria-hidden="true"></i>
-                            <span>Delayed diagnoses due to lack of early symptom assessment</span>
-                        </li>
-                        <li>
-                            <i class="fas fa-hospital-user" aria-hidden="true"></i>
-                            <span>Overcrowded facilities without intelligent triaging</span>
-                        </li>
-                        <li>
-                            <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
-                            <span>Limited access to specialists in rural areas</span>
-                        </li>
-                        <li>
-                            <i class="fas fa-file-medical" aria-hidden="true"></i>
-                            <span>Fragmented health records across providers</span>
-                        </li>
-                        <li>
-                            <i class="fas fa-pills" aria-hidden="true"></i>
-                            <span>Unsafe self-medication without professional guidance</span>
-                        </li>
-                    </ul>
-                </div>
-                <div class="problem-visual animate-on-scroll">
-                    <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80" alt="Healthcare professional consulting with patient" class="problem-image">
-                    <div class="image-overlay">
-                        <i class="fas fa-bridge" aria-hidden="true"></i> Bridging the Gap
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Features Section -->
-    <section id="features" class="features" aria-labelledby="features-heading">
-        <div class="container">
-            <div class="section-header animate-on-scroll">
-                <span class="section-label">Features</span>
-                <h2 id="features-heading">Comprehensive <span class="text-gradient">Healthcare Solutions</span></h2>
-                <p>AI technology combined with human expertise for complete care delivery</p>
-            </div>
-            
-            <div class="features-grid">
-                <article class="feature-card animate-on-scroll stagger-1">
-                    <div class="feature-icon"><i class="fas fa-robot" aria-hidden="true"></i></div>
-                    <h3>AI Symptom Assessment</h3>
-                    <p>Describe symptoms via text or voice. Our AI analyzes conditions and provides instant first aid guidance and pre-diagnosis.</p>
-                    <a href="#" class="feature-link">Learn more <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
-                </article>
-
-                <article class="feature-card animate-on-scroll stagger-2">
-                    <div class="feature-icon"><i class="fas fa-user-md" aria-hidden="true"></i></div>
-                    <h3>Virtual Consultations</h3>
-                    <p>Connect with licensed doctors through secure video. Providers receive pre-analyzed data for efficient consultations.</p>
-                    <a href="#" class="feature-link">Learn more <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
-                </article>
-
-                <article class="feature-card animate-on-scroll stagger-3">
-                    <div class="feature-icon"><i class="fas fa-pills" aria-hidden="true"></i></div>
-                    <h3>Smart Pharmacy</h3>
-                    <p>Connect with verified pharmacists, receive AI-validated prescriptions, and get medications delivered to your door.</p>
-                    <a href="#" class="feature-link">Learn more <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
-                </article>
-
-                <article class="feature-card animate-on-scroll stagger-1">
-                    <div class="feature-icon"><i class="fas fa-hospital" aria-hidden="true"></i></div>
-                    <h3>Hospital Booking</h3>
-                    <p>Book appointments at nearby hospitals based on your symptoms. Medical data is shared securely to reduce wait times.</p>
-                    <a href="#" class="feature-link">Learn more <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
-                </article>
-
-                <article class="feature-card animate-on-scroll stagger-2">
-                    <div class="feature-icon"><i class="fas fa-brain" aria-hidden="true"></i></div>
-                    <h3>Predictive Diagnostics</h3>
-                    <p>Advanced AI models for diabetes detection, microbiome analysis, cancer assessment, and chest abnormality detection.</p>
-                    <a href="#" class="feature-link">Learn more <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
-                </article>
-
-                <article class="feature-card animate-on-scroll stagger-1">
-                    <div class="feature-icon"><i class="fas fa-file-medical-alt" aria-hidden="true"></i></div>
-                    <h3>Automated Clinical Documentation</h3>
-                    <p>Transform handwritten OPD and IPD notes into structured digital formats. Auto-generate discharge summaries, SOAP notes, and pharmacovigilance reports with SNOMED CT mapping and ICD-11 coding.</p>
-                    <a href="#clinical-docs" class="feature-link">Learn more <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
-                </article>
-
-                <article class="feature-card animate-on-scroll stagger-2">
-                    <div class="feature-icon"><i class="fas fa-lock" aria-hidden="true"></i></div>
-                    <h3>Privacy & Security</h3>
-                    <p>HIPAA and GDPR compliant with encrypted data channels and consent-first design for maximum privacy protection.</p>
-                    <a href="#" class="feature-link">Learn more <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
-                </article>
-            </div>
-        </div>
-    </section>
-
-    <!-- How It Works -->
-    <section id="how-it-works" class="how-it-works" aria-labelledby="how-it-works-heading">
-        <div class="container">
-            <div class="section-header animate-on-scroll">
-                <span class="section-label">Process</span>
-                <h2 id="how-it-works-heading">How <span class="text-gradient">DAS medhub</span> Works</h2>
-                <p>Simple steps to quality healthcare from anywhere</p>
-            </div>
-            
-            <div class="steps">
-                <div class="step animate-on-scroll stagger-1">
-                    <div class="step-number">1</div>
-                    <h3>Describe Symptoms</h3>
-                    <p>Use voice or text to describe your symptoms. Our AI understands multiple languages.</p>
-                </div>
-                <div class="step animate-on-scroll stagger-2">
-                    <div class="step-number">2</div>
-                    <h3>Get AI Assessment</h3>
-                    <p>Receive instant analysis and recommendations: see a doctor, get medication, or visit a hospital.</p>
-                </div>
-                <div class="step animate-on-scroll stagger-3">
-                    <div class="step-number">3</div>
-                    <h3>Connect Instantly</h3>
-                    <p>Get matched with verified healthcare providers based on your assessment results.</p>
-                </div>
-                <div class="step animate-on-scroll stagger-4">
-                    <div class="step-number">4</div>
-                    <h3>Receive Care</h3>
-                    <p>Get your consultation, prescription, or appointment with data securely shared.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Clinical Documentation Section -->
-    <section id="clinical-docs" class="clinical-docs" aria-labelledby="clinical-docs-heading">
-        <div class="container">
-            <div class="section-header animate-on-scroll">
-                <span class="section-label">Pillar Two</span>
-                <h2 id="clinical-docs-heading">Clinova: Intelligent Clinical Documentation &amp; Pharmacovigilance</h2>
-                <p>From triage to treatment: securing and structuring the complete diagnostic journey</p>
-            </div>
-            
-            <div class="clinical-content">
-                <div class="clinical-intro animate-on-scroll">
-                    <h3>Intelligent Documentation Layer</h3>
-                    <p>Clinova is our production-ready AI engine that bridges the gap between manual clinical documentation and real-time patient safety. By leveraging a unified processing pipeline, we transform raw clinical data—including handwritten IPD/OPD notes and printed documents—into structured, actionable intelligence.</p>
-                </div>
-
-                <!-- Visual: raw notes -> AI processing -> structured record -->
-                <div class="transform-infographic animate-on-scroll" role="img" aria-label="Diagram: handwritten clinical notes are processed by the Clinova AI engine and turned into a structured, coded medical record">
-                    <div class="transform-panel transform-panel--raw">
-                        <span class="transform-panel-tag">Input</span>
-                        <div class="transform-icon-wrap"><i class="fas fa-file-alt" aria-hidden="true"></i></div>
-                        <svg class="transform-scribble" viewBox="0 0 120 40" aria-hidden="true">
-                            <path d="M5 10 Q 20 2 35 10 T 65 10 T 95 10 T 115 10"></path>
-                            <path d="M5 20 Q 20 12 35 20 T 65 20 T 90 20"></path>
-                            <path d="M5 30 Q 15 24 28 30 T 55 30 T 80 30 T 100 30"></path>
-                        </svg>
-                        <h4>Handwritten Notes</h4>
-                        <p>Illegible IPD/OPD charts, captured by mobile app or scanner at point of care</p>
-                    </div>
-
-                    <div class="transform-arrow" aria-hidden="true">
-                        <svg viewBox="0 0 36 24"><path d="M2 12 H30 M22 4 L30 12 L22 20"></path></svg>
-                    </div>
-
-                    <div class="transform-panel transform-panel--ai">
-                        <span class="transform-panel-tag">Clinova Engine</span>
-                        <div class="transform-icon-wrap"><i class="fas fa-microchip" aria-hidden="true"></i></div>
-                        <h4>OCR + NLP Processing</h4>
-                        <p>Penthus 1.2 Alpha reads the handwriting, understands clinical context, and extracts meaning</p>
-                    </div>
-
-                    <div class="transform-arrow" aria-hidden="true">
-                        <svg viewBox="0 0 36 24"><path d="M2 12 H30 M22 4 L30 12 L22 20"></path></svg>
-                    </div>
-
-                    <div class="transform-panel transform-panel--structured">
-                        <span class="transform-panel-tag">Output</span>
-                        <div class="transform-icon-wrap"><i class="fas fa-clipboard-check" aria-hidden="true"></i></div>
-                        <h4>Structured Record</h4>
-                        <p>Clean, coded documentation ready for clinical and regulatory use</p>
-                        <div class="transform-tags">
-                            <span class="transform-tag">ICD-11</span>
-                            <span class="transform-tag">SNOMED CT</span>
-                            <span class="transform-tag">SOAP note</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Pharmacovigilance Integration -->
-                <div class="pharmacovigilance-section animate-on-scroll">
-                    <h3>Integrated Pharmacovigilance</h3>
-                    <p class="pv-intro">Beyond standard documentation, Clinova now features integrated, document-native pharmacovigilance. By extracting clinical data directly from source documents, our system performs real-time drug-safety analysis, including:</p>
-                    
-                    <div class="pv-features-grid">
-                        <div class="pv-feature-card stagger-1">
-                            <div class="pv-icon"><i class="fas fa-pills"></i></div>
-                            <h4>Drug-to-Drug Interaction Detection</h4>
-                            <p>Automatically flagging potential conflicts within polypharmacy regimens.</p>
-                        </div>
-                        <div class="pv-feature-card stagger-2">
-                            <div class="pv-icon"><i class="fas fa-heartbeat"></i></div>
-                            <h4>Adverse Event Monitoring</h4>
-                            <p>Identifying and alerting clinicians to potential adverse drug reactions (ADRs) during the documentation phase.</p>
-                        </div>
-                        <div class="pv-feature-card stagger-3">
-                            <div class="pv-icon"><i class="fas fa-barcode"></i></div>
-                            <h4>Standardized Clinical Mapping</h4>
-                            <p>Utilizing SNOMED CT and ICD-11 coding to ensure that safety insights are consistent with global regulatory standards.</p>
-                        </div>
-                    </div>
-                    
-                    <div class="pv-value-prop">
-                        <p>This integration removes the administrative burden of manual drug-safety entry. With Clinova, pharmacovigilance is not a separate step; it is an intelligent byproduct of the documentation process, ensuring safer patient outcomes and higher clinical efficiency.</p>
-                    </div>
-                </div>
-
-                <div class="how-it-works-grid">
-                    <div class="doc-step animate-on-scroll stagger-1">
-                        <span class="doc-step-number">1</span>
-                        <div class="doc-step-icon"><i class="fas fa-file-signature"></i></div>
-                        <h4>Capture</h4>
-                        <p>Handwritten clinical notes are scanned or photographed via mobile app or integrated scanner</p>
-                    </div>
-                    <div class="doc-step animate-on-scroll stagger-2">
-                        <span class="doc-step-number">2</span>
-                        <div class="doc-step-icon"><i class="fas fa-microchip"></i></div>
-                        <h4>Process</h4>
-                        <p>Penthus 1.2 Alpha our advance OCR and NLP model extract text, identify medical terminology, and parse clinical context</p>
-                    </div>
-                    <div class="doc-step animate-on-scroll stagger-3">
-                        <span class="doc-step-number">3</span>
-                        <div class="doc-step-icon"><i class="fas fa-code"></i></div>
-                        <h4>Structure</h4>
-                        <p>Automatic SNOMED CT mapping and ICD-11 coding transforms unstructured notes into standardized formats</p>
-                    </div>
-                    <div class="doc-step animate-on-scroll stagger-4">
-                        <span class="doc-step-number">4</span>
-                        <div class="doc-step-icon"><i class="fas fa-file-export"></i></div>
-                        <h4>Generate</h4>
-                        <p>Discharge summaries, SOAP notes, and pharmacovigilance reports are auto-generated and ready for review</p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="provider-benefits animate-on-scroll">
-                <div class="provider-benefits-header">
-                    <h3>Benefits for Providers</h3>
-                    <div class="stat-ring-card">
-                        <div class="stat-ring">
-                            <svg viewBox="0 0 84 84" role="img" aria-label="70 percent reduction in administrative burden">
-                                <circle class="stat-ring-bg" cx="42" cy="42" r="35"></circle>
-                                <circle class="stat-ring-fill" cx="42" cy="42" r="35"></circle>
-                            </svg>
-                        </div>
-                        <div class="stat-ring-label">
-                            <span class="stat-ring-number">70%</span>
-                            <span class="stat-caption">less administrative burden</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="benefits-cards">
-                    <div class="provider-benefit-card">
-                        <div class="pb-icon"><i class="fas fa-brain"></i></div>
-                        <h4>Seamless Triage Integration</h4>
-                        <p>Initial symptom data from Rose flows directly into clinical documentation, creating a complete patient narrative from first contact to discharge—no redundant data entry.</p>
-                    </div>
-                    <div class="provider-benefit-card">
-                        <div class="pb-icon"><i class="fas fa-user-shield"></i></div>
-                        <h4>Reduce Administrative Burnout</h4>
-                        <p>Eliminate hours of manual charting. Focus on patient care while our AI handles documentation, coding, and report generation automatically.</p>
-                    </div>
-                    <div class="provider-benefit-card">
-                        <div class="pb-icon"><i class="fas fa-check-double"></i></div>
-                        <h4>Improve Diagnostic Accuracy</h4>
-                        <p>Standardized SNOMED CT and ICD-11 coding reduces errors, ensures consistency across providers, and supports better clinical decision-making.</p>
-                    </div>
-                    <div class="provider-benefit-card">
-                        <div class="pb-icon"><i class="fas fa-sync-alt"></i></div>
-                        <h4>Continuity of Care</h4>
-                        <p>Structured digital records travel with patients across facilities, enabling seamless handoffs and informed follow-up care.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Stakeholders -->
-    <section id="stakeholders" class="stakeholders" aria-labelledby="stakeholders-heading">
-        <div class="container">
-            <div class="section-header animate-on-scroll">
-                <span class="section-label">Ecosystem</span>
-                <h2 id="stakeholders-heading">For Every <span class="text-gradient">Healthcare Stakeholder</span></h2>
-                <p>Our platform benefits the entire healthcare ecosystem</p>
-            </div>
-            
-            <div class="stakeholders-grid">
-                <article class="stakeholder-card animate-on-scroll stagger-1">
-                    <div class="stakeholder-icon"><i class="fas fa-user-md" aria-hidden="true"></i></div>
-                    <h3>For Doctors</h3>
-                    <p>Pre-assessed patient data, automated clinical documentation, ICD-11 coding, and predictive diagnostic tools—reducing administrative burden by 70%.</p>
-                </article>
-                <article class="stakeholder-card animate-on-scroll stagger-2">
-                    <div class="stakeholder-icon"><i class="fas fa-prescription-bottle-alt" aria-hidden="true"></i></div>
-                    <h3>For Pharmacists</h3>
-                    <p>AI-generated prescriptions, direct patient communication, inventory management and Pharmacovigilance.</p>
-                </article>
-                <article class="stakeholder-card animate-on-scroll stagger-3">
-                    <div class="stakeholder-icon"><i class="fas fa-hospital" aria-hidden="true"></i></div>
-                    <h3>For Hospitals</h3>
-                    <p>Early patient data access, smart triage, and integrated appointment management.</p>
-                </article>
-                <article class="stakeholder-card animate-on-scroll stagger-4">
-                    <div class="stakeholder-icon"><i class="fas fa-user-injured" aria-hidden="true"></i></div>
-                    <h3>For Patients</h3>
-                    <p>Fast AI-assisted triage, easy consultations, and seamless healthcare access.</p>
-                </article>
-            </div>
-        </div>
-    </section>
-
-    <!-- Benefits Section -->
-    <section class="benefits" aria-labelledby="benefits-heading">
-        <div class="container">
-            <div class="section-header animate-on-scroll">
-                <span class="section-label">Benefits</span>
-                <h2 id="benefits-heading">Why Choose <span class="text-gradient">DAS medhub</span></h2>
-                <p>Experience the future of healthcare delivery</p>
-            </div>
-            
-            <div class="benefits-grid">
-                <div class="benefit-card animate-on-scroll stagger-1">
-                    <div class="benefit-icon"><i class="fas fa-clock" aria-hidden="true"></i></div>
-                    <h3>Save Time</h3>
-                    <p>Reduce wait times from days to minutes with AI-powered triage and instant connections.</p>
-                </div>
-                <div class="benefit-card animate-on-scroll stagger-2">
-                    <div class="benefit-icon"><i class="fas fa-globe-africa" aria-hidden="true"></i></div>
-                    <h3>Access Anywhere</h3>
-                    <p>Quality healthcare in your pocket, available 24/7 across Africa and beyond.</p>
-                </div>
-                <div class="benefit-card animate-on-scroll stagger-3">
-                    <div class="benefit-icon"><i class="fas fa-hand-holding-usd" aria-hidden="true"></i></div>
-                    <h3>Reduce Costs</h3>
-                    <p>Affordable consultations and efficient care delivery that saves money for everyone.</p>
-                </div>
-                <div class="benefit-card animate-on-scroll stagger-1">
-                    <div class="benefit-icon"><i class="fas fa-certificate" aria-hidden="true"></i></div>
-                    <h3>Verified Quality</h3>
-                    <p>All providers are thoroughly vetted and verified for your safety and peace of mind.</p>
-                </div>
-                <div class="benefit-card animate-on-scroll stagger-2">
-                    <div class="benefit-icon"><i class="fas fa-mobile-alt" aria-hidden="true"></i></div>
-                    <h3>Easy to Use</h3>
-                    <p>Intuitive interface designed for all ages and tech comfort levels.</p>
-                </div>
-                <div class="benefit-card animate-on-scroll stagger-3">
-                    <div class="benefit-icon"><i class="fas fa-headset" aria-hidden="true"></i></div>
-                    <h3>24/7 Support</h3>
-                    <p>Round-the-clock assistance for both patients and healthcare providers.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Testimonials -->
-    <section id="testimonials" class="testimonials" aria-labelledby="testimonials-heading">
-        <div class="container">
-            <div class="section-header animate-on-scroll">
-                <span class="section-label">Testimonials</span>
-                <h2 id="testimonials-heading">Trusted by <span class="text-gradient">Thousands</span></h2>
-                <p>Hear from our community of patients and providers</p>
-            </div>
-            
-            <div class="testimonials-grid">
-                <article class="testimonial-card animate-on-scroll stagger-1">
-                    <div class="testimonial-content">
-                        <p>DAS medhub saved me hours of waiting at the hospital. The AI assessment was accurate and the doctor I connected with was extremely helpful.</p>
-                    </div>
-                    <div class="testimonial-author">
-                        <img src="images/female2.webp" alt="Amina O." class="author-avatar" loading="lazy">
-                        <div class="author-info">
-                            <h4>Amina O.</h4>
-                            <p>Patient, Lagos</p>
-                            <div class="rating" aria-label="5 stars">
-                                <i class="fas fa-star" aria-hidden="true"></i>
-                                <i class="fas fa-star" aria-hidden="true"></i>
-                                <i class="fas fa-star" aria-hidden="true"></i>
-                                <i class="fas fa-star" aria-hidden="true"></i>
-                                <i class="fas fa-star" aria-hidden="true"></i>
-                            </div>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="testimonial-card animate-on-scroll stagger-2">
-                    <div class="testimonial-content">
-                        <p>As a doctor, I appreciate how the platform provides me with pre-analyzed patient data. It makes my consultations much more efficient.</p>
-                    </div>
-                    <div class="testimonial-author">
-                        <img src="images/male2.webp" alt="Dr. Kwame B." class="author-avatar" loading="lazy">
-                        <div class="author-info">
-                            <h4>Dr. Kwame B.</h4>
-                            <p>General Practitioner</p>
-                            <div class="rating" aria-label="4.5 stars">
-                                <i class="fas fa-star" aria-hidden="true"></i>
-                                <i class="fas fa-star" aria-hidden="true"></i>
-                                <i class="fas fa-star" aria-hidden="true"></i>
-                                <i class="fas fa-star" aria-hidden="true"></i>
-                                <i class="fas fa-star-half-alt" aria-hidden="true"></i>
-                            </div>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="testimonial-card animate-on-scroll stagger-3">
-                    <div class="testimonial-content">
-                        <p>The medication delivery service has been a game-changer for our pharmacy. We can now serve more patients efficiently.</p>
-                    </div>
-                    <div class="testimonial-author">
-                        <img src="images/female4.webp" alt="Fatima K." class="author-avatar" loading="lazy">
-                        <div class="author-info">
-                            <h4>Fatima K.</h4>
-                            <p>Pharmacist, Nairobi</p>
-                            <div class="rating" aria-label="5 stars">
-                                <i class="fas fa-star" aria-hidden="true"></i>
-                                <i class="fas fa-star" aria-hidden="true"></i>
-                                <i class="fas fa-star" aria-hidden="true"></i>
-                                <i class="fas fa-star" aria-hidden="true"></i>
-                                <i class="fas fa-star" aria-hidden="true"></i>
-                            </div>
-                        </div>
-                    </div>
-                </article>
-            </div>
-        </div>
-    </section>
-
-    <!-- CTA Section -->
-    <section id="download" class="cta-section" aria-labelledby="cta-heading">
-        <div class="cta-pattern" aria-hidden="true"></div>
-        <div class="cta-container">
-            <h2 id="cta-heading" class="animate-on-scroll">Ready to Transform <span style="color: var(--text-secondary)">Healthcare?</span></h2>
-            <p class="animate-on-scroll">Join thousands of patients and providers already experiencing better healthcare with DAS medhub.</p>
-            
-            <div class="download-buttons animate-on-scroll">
-                <button class="btn btn-ghost download-btn" data-modal="waiting-list-modal">
-                    <i class="fab fa-apple" aria-hidden="true"></i>
-                    <div style="display: flex; flex-direction: column; align-items: flex-start; line-height: 1.2;">
-                        <small style="font-size: 0.7rem; opacity: 0.8;">Download on</small>
-                        <span>App Store</span>
-                    </div>
-                </button>
-                <button class="btn btn-ghost download-btn" data-modal="waiting-list-modal">
-                    <i class="fab fa-google-play" aria-hidden="true"></i>
-                    <div style="display: flex; flex-direction: column; align-items: flex-start; line-height: 1.2;">
-                        <small style="font-size: 0.7rem; opacity: 0.8;">Get it on</small>
-                        <span>Google Play</span>
-                    </div>
-                </button>
-                <a href="https://site.dasmedhub.com/" class="btn btn-ghost download-btn" target="_blank" rel="noopener">
-                    <i class="fas fa-globe" aria-hidden="true"></i>
-                    <div style="display: flex; flex-direction: column; align-items: flex-start; line-height: 1.2;">
-                        <small style="font-size: 0.7rem; opacity: 0.8;">Access via</small>
-                        <span>Web Browser</span>
-                    </div>
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer>
-        <div class="footer-container">
-            <div class="footer-about">
-                <div class="footer-logo">
-                    <img src="images/dasmedhub-logo.png" alt="DAS MedHub" class="footer-logo-img" loading="lazy">
-                </div>
-                <p>AI-powered healthcare platform bridging the gap between patients and quality healthcare across Africa and beyond.</p>
-                <div class="social-links">
-                    <a href="https://www.facebook.com/DASmedhub/" class="social-link" aria-label="Facebook" target="_blank" rel="noopener">
-                        <i class="fab fa-facebook-f" aria-hidden="true"></i>
-                    </a>
-                    <a href="https://x.com/dasmedhub" class="social-link" aria-label="Twitter" target="_blank" rel="noopener">
-                        <i class="fab fa-twitter" aria-hidden="true"></i>
-                    </a>
-                    <a href="https://www.linkedin.com/company/das-medhub" class="social-link" aria-label="LinkedIn" target="_blank" rel="noopener">
-                        <i class="fab fa-linkedin-in" aria-hidden="true"></i>
-                    </a>
-                    <a href="https://www.instagram.com/official_dasmedhub/" class="social-link" aria-label="Instagram" target="_blank" rel="noopener">
-                        <i class="fab fa-instagram" aria-hidden="true"></i>
-                    </a>
-                </div>
-            </div>
-            
-            <div class="footer-links">
-                <h3>Platform</h3>
-                <ul>
-                    <li><a href="#home">Home</a></li>
-                    <li><a href="#features">Features</a></li>
-                    <li><a href="#how-it-works">How It Works</a></li>
-                    <li><a href="#testimonials">Testimonials</a></li>
-                </ul>
-            </div>
-            
-            <div class="footer-links">
-                <h3>Company</h3>
-                <ul>
-                    <li><a href="https://site.dasmedhub.com/" target="_blank" rel="noopener">About Us</a></li>
-                    <li><a href="https://site.dasmedhub.com/" target="_blank" rel="noopener">Our Team</a></li>
-                    <li><a href="https://clinova.dasmedhub.com/" target="_blank" rel="noopener">clinova</a></li>
-                    <li><a href="blog.html">Blog</a></li>
-                    <li><a href="https://medical.dasmedhub.com/">Purchase Medical Device</a></li>
-                </ul>
-            </div>
-            
-            <div class="footer-contact">
-                <h3>Contact</h3>
-                <p>
-                    <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
-                    <span>Accra, Ghana</span>
-                </p>
-                <p>
-                    <i class="fas fa-phone-alt" aria-hidden="true"></i>
-                    <span>+91 7626922236<br>+233 542181017</span>
-                </p>
-                <p>
-                    <i class="fas fa-envelope" aria-hidden="true"></i>
-                    <span>contact@dasmedhub.com</span>
-                </p>
-            </div>
-        </div>
-        
-        <div class="footer-bottom">
-            <p>&copy; 2025 DAS MedHub. All rights reserved. | Connecting Patients, Accelerating Healing</p>
-        </div>
-    </footer>
-
-    <script>
-        // Theme Toggle
-        const themeToggle = document.getElementById('theme-toggle');
-        const themeIcon = document.getElementById('theme-icon');
-        const html = document.documentElement;
-        
-        // Check for saved theme preference or default to light
-        const currentTheme = localStorage.getItem('theme') || 'light';
-        html.setAttribute('data-theme', currentTheme);
-        updateThemeIcon(currentTheme);
-        
-        themeToggle.addEventListener('click', () => {
-            const currentTheme = html.getAttribute('data-theme');
-            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
-            
-            html.setAttribute('data-theme', newTheme);
-            localStorage.setItem('theme', newTheme);
-            updateThemeIcon(newTheme);
-        });
-        
-        function updateThemeIcon(theme) {
-            if (theme === 'dark') {
-                themeIcon.classList.remove('fa-moon');
-                themeIcon.classList.add('fa-sun');
-            } else {
-                themeIcon.classList.remove('fa-sun');
-                themeIcon.classList.add('fa-moon');
-            }
-        }
-
-        // Navigation scroll effect
-        const navbar = document.getElementById('navbar');
-        let lastScroll = 0;
-        
-        window.addEventListener('scroll', () => {
-            const currentScroll = window.pageYOffset;
-            
-            if (currentScroll > 50) {
-                navbar.classList.add('scrolled');
-            } else {
-                navbar.classList.remove('scrolled');
-            }
-            
-            lastScroll = currentScroll;
-        });
-
-        // Mobile menu toggle
-        const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
-        const mobileMenu = document.getElementById('mobile-menu');
-        const mobileMenuOverlay = document.getElementById('mobile-menu-overlay');
-        const mobileMenuClose = document.getElementById('mobile-menu-close');
-        
-        function openMobileMenu() {
-            mobileMenuToggle.setAttribute('aria-expanded', 'true');
-            mobileMenu.classList.add('active');
-            mobileMenuOverlay.classList.add('active');
-            document.body.style.overflow = 'hidden';
-            setTimeout(() => mobileMenuClose.focus(), 100);
-        }
-        
-        function closeMobileMenu() {
-            mobileMenuToggle.setAttribute('aria-expanded', 'false');
-            mobileMenu.classList.remove('active');
-            mobileMenuOverlay.classList.remove('active');
-            document.body.style.overflow = '';
-            mobileMenuToggle.focus();
-        }
-        
-        mobileMenuToggle.addEventListener('click', openMobileMenu);
-        mobileMenuClose.addEventListener('click', closeMobileMenu);
-        mobileMenuOverlay.addEventListener('click', closeMobileMenu);
-        
-        mobileMenu.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', closeMobileMenu);
-        });
-        
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && mobileMenu.classList.contains('active')) {
-                closeMobileMenu();
-            }
-        });
-
-        // Modal functionality
-        const modalCloseButtons = document.querySelectorAll('.modal-close');
-        const openModalButtons = document.querySelectorAll('[data-modal]');
-        
-        function openModal(modal) {
-            modal.classList.add('active');
-            modal.setAttribute('aria-hidden', 'false');
-            document.body.style.overflow = 'hidden';
-            
-            const focusableElements = modal.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
-            if (focusableElements.length) {
-                setTimeout(() => focusableElements[0].focus(), 100);
-            }
-        }
-        
-        function closeModal(modal) {
-            modal.classList.remove('active');
-            modal.setAttribute('aria-hidden', 'true');
-            document.body.style.overflow = '';
-        }
-        
-        openModalButtons.forEach(btn => {
-            btn.addEventListener('click', (e) => {
-                e.preventDefault();
-                const modalId = btn.getAttribute('data-modal');
-                const modal = document.getElementById(modalId);
-                openModal(modal);
-            });
-        });
-        
-        modalCloseButtons.forEach(btn => {
-            btn.addEventListener('click', () => {
-                const modal = btn.closest('.modal');
-                closeModal(modal);
-            });
-        });
-        
-        document.querySelectorAll('.modal').forEach(modal => {
-            modal.addEventListener('click', (e) => {
-                if (e.target === modal) {
-                    closeModal(modal);
-                }
-            });
-        });
-        
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') {
-                document.querySelectorAll('.modal.active').forEach(modal => {
-                    closeModal(modal);
-                });
-            }
-        });
-
-        // Form submission
-        const waitingListForm = document.getElementById('waiting-list-form');
-        const successMessage = document.getElementById('success-message');
-        const errorMessage = document.getElementById('error-message');
-        const submitBtn = document.getElementById('submit-btn');
-        const scriptURL = 'https://script.google.com/macros/s/AKfycbwI3-qxc-Ugc65VBZ3xRx01CrpkLy4IL1ILHO7UgEuVeAWymIRIBjTZRtRrywZ-xMg/exec';
-        
-        waitingListForm.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            errorMessage.style.display = 'none';
-            successMessage.style.display = 'none';
-            
-            submitBtn.classList.add('btn-loading');
-            submitBtn.disabled = true;
-            
-            const formData = new FormData(waitingListForm);
-            const data = Object.fromEntries(formData);
-            
-            if (!data.Name || !data.Email || !data.Country || !data.UseCase) {
-                errorMessage.innerHTML = '<i class="fas fa-exclamation-circle" style="margin-right: 8px;"></i> Please fill in all required fields.';
-                errorMessage.style.display = 'block';
-                submitBtn.classList.remove('btn-loading');
-                submitBtn.disabled = false;
-                return;
-            }
-            
-            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-            if (!emailRegex.test(data.Email)) {
-                errorMessage.innerHTML = '<i class="fas fa-exclamation-circle" style="margin-right: 8px;"></i> Please enter a valid email address.';
-                errorMessage.style.display = 'block';
-                submitBtn.classList.remove('btn-loading');
-                submitBtn.disabled = false;
-                return;
-            }
-            
-            try {
-                const response = await fetch(scriptURL, {
-                    method: 'POST',
-                    body: formData
-                });
-                
-                const result = await response.json();
-                
-                if (result.result === 'success') {
-                    successMessage.style.display = 'block';
-                    waitingListForm.reset();
-                    submitBtn.classList.remove('btn-loading');
-                    submitBtn.disabled = false;
-                    setTimeout(() => {
-                        closeModal(document.getElementById('waiting-list-modal'));
-                        successMessage.style.display = 'none';
-                    }, 2500);
-                } else {
-                    throw new Error(result.error || 'Submission failed');
-                }
-            } catch (error) {
-                errorMessage.innerHTML = '<i class="fas fa-exclamation-circle" style="margin-right: 8px;"></i> Error: ' + error.message;
-                errorMessage.style.display = 'block';
-                submitBtn.classList.remove('btn-loading');
-                submitBtn.disabled = false;
-            }
-        });
-
-        // Scroll animations
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
-        
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('animated');
-                    
-                    const statNumber = entry.target.querySelector('.stat-number');
-                    if (statNumber && !statNumber.classList.contains('counted')) {
-                        animateCounter(statNumber);
-                        statNumber.classList.add('counted');
-                    }
-                    
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, observerOptions);
-        
-        document.querySelectorAll('.animate-on-scroll').forEach(el => {
-            observer.observe(el);
-        });
-
-        // Counter animation
-        function animateCounter(element) {
-            const target = parseInt(element.getAttribute('data-target'));
-            const duration = 2000;
-            const step = target / (duration / 16);
-            let current = 0;
-            
-            const timer = setInterval(() => {
-                current += step;
-                if (current >= target) {
-                    element.textContent = target.toLocaleString() + (target > 100 ? '+' : '');
-                    clearInterval(timer);
-                } else {
-                    element.textContent = Math.floor(current).toLocaleString();
-                }
-            }, 16);
-        }
-
-        // Smooth scroll
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                const href = this.getAttribute('href');
-                if (href === '#') return;
-                
-                e.preventDefault();
-                const target = document.querySelector(href);
-                if (target) {
-                    const headerOffset = 100;
-                    const elementPosition = target.getBoundingClientRect().top;
-                    const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-                    
-                    window.scrollTo({
-                        top: offsetPosition,
-                        behavior: 'smooth'
-                    });
-                }
-            });
-        });
-
-        // Touch feedback
-        document.querySelectorAll('button, a').forEach(el => {
-            el.addEventListener('touchstart', function() {
-                this.style.transform = 'scale(0.98)';
-            });
-            el.addEventListener('touchend', function() {
-                this.style.transform = '';
-            });
-        });
-    </script>
+    menu.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeMenu));
+    document.addEventListener("click", (event) => {
+      if (!dropdown.contains(event.target)) {
+        dropdown.classList.remove("is-open");
+        dropdownButton.setAttribute("aria-expanded", "false");
+      }
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") closeMenu();
+    });
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 760) closeMenu();
+    });
+    document.getElementById("year").textContent = String(new Date().getFullYear());
+  </script>
 </body>
 </html>
