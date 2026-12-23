@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DAS medhub Blog - Digital Health Insights</title>
+    <meta name="description" content="Ideas and updates from DAS MEDHUB on digital health, Clinova clinical AI, medical travel and opportunities across healthcare.">
+    <title>Insights on connected healthcare | DAS MEDHUB</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="icon" href="images/favicon.ico" type="image/x-icon" />
     <style>
@@ -626,6 +627,389 @@
                 height: 200px;
             }
         }
+
+        /* Blog refresh */
+        :root {
+            color-scheme: light;
+            --blog-ink: #18372b;
+            --blog-muted: #63756c;
+            --blog-green: #087b4b;
+            --blog-line: #e1ebe4;
+            --blog-surface: #fff;
+            --blog-page: #f5f8f5;
+        }
+
+        body {
+            color: var(--blog-ink);
+            background: var(--blog-page);
+        }
+
+        header {
+            border-bottom: 1px solid var(--blog-line);
+        }
+
+        .header-container {
+            min-height: 76px;
+        }
+
+        nav a {
+            padding: 9px 12px;
+            border-radius: 999px;
+        }
+
+        nav a.active,
+        nav a:hover {
+            color: var(--blog-green);
+            background: #edf7f0;
+        }
+
+        .hero {
+            padding: 88px 0;
+            background-image: linear-gradient(115deg, rgba(11, 48, 34, .94), rgba(11, 83, 56, .72)), url('images/AI in health.jpg');
+            text-align: left;
+        }
+
+        .hero-content {
+            max-width: 850px;
+            margin-left: max(5%, calc((100% - 1170px) / 2));
+            animation: none;
+        }
+
+        .hero-kicker,
+        .section-kicker {
+            color: #a7e5bd;
+            font-size: .78rem;
+            font-weight: 800;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            margin: 12px 0;
+            font-size: clamp(2.5rem, 6vw, 4.4rem);
+            letter-spacing: -.045em;
+            line-height: 1.06;
+        }
+
+        .hero p {
+            max-width: 660px;
+            margin: 0;
+            color: #e1efe7;
+            font-size: 1.13rem;
+            text-shadow: none;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 290px;
+            align-items: start;
+            gap: 34px;
+            padding: 54px 15px 72px;
+        }
+
+        .blog-intro {
+            margin-bottom: 26px;
+        }
+
+        .blog-intro .section-kicker {
+            color: var(--blog-green);
+        }
+
+        .blog-intro h2 {
+            margin: 7px 0 8px;
+            font-size: clamp(1.8rem, 3vw, 2.5rem);
+            letter-spacing: -.035em;
+        }
+
+        .blog-intro p,
+        .sidebar-widget p {
+            color: var(--blog-muted);
+        }
+
+        .posts-toolbar {
+            display: grid;
+            grid-template-columns: minmax(220px, 1fr) auto;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 22px;
+        }
+
+        .search-wrap {
+            position: relative;
+        }
+
+        .search-wrap i {
+            position: absolute;
+            top: 50%;
+            left: 15px;
+            color: #71847a;
+            transform: translateY(-50%);
+        }
+
+        .post-search {
+            width: 100%;
+            min-height: 46px;
+            padding: 10px 14px 10px 42px;
+            border: 1px solid var(--blog-line);
+            border-radius: 12px;
+            color: var(--blog-ink);
+            background: var(--blog-surface);
+            font: inherit;
+        }
+
+        .post-search:focus {
+            outline: 3px solid rgba(8, 123, 75, .18);
+            border-color: var(--blog-green);
+        }
+
+        .categories-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 24px;
+        }
+
+        .categories-list li {
+            margin: 0;
+        }
+
+        .categories-list a {
+            padding: 8px 13px;
+            border: 1px solid var(--blog-line);
+            border-radius: 999px;
+            color: #53675c;
+            background: var(--blog-surface);
+            font-size: .87rem;
+        }
+
+        .categories-list a:hover,
+        .categories-list a.active {
+            border-color: var(--blog-green);
+            color: white;
+            background: var(--blog-green);
+        }
+
+        .posts-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .post-card {
+            display: flex;
+            flex-direction: column;
+            border: 1px solid var(--blog-line);
+            border-radius: 16px;
+            background: var(--blog-surface);
+            box-shadow: 0 5px 18px rgba(27, 67, 46, .045);
+        }
+
+        .post-card:hover {
+            border-color: #b6d8c3;
+            box-shadow: 0 14px 30px rgba(27, 67, 46, .1);
+        }
+
+        .post-image {
+            height: 190px;
+            background: #e9f2eb;
+        }
+
+        .post-content {
+            display: flex;
+            flex: 1;
+            flex-direction: column;
+            padding: 21px;
+        }
+
+        .category-tag {
+            width: fit-content;
+            padding: 5px 10px;
+            border-radius: 999px;
+            color: var(--blog-green);
+            background: #eaf6ee;
+            font-weight: 700;
+        }
+
+        .post-content h3 {
+            margin: 4px 0 9px;
+            color: var(--blog-ink);
+            font-size: 1.22rem;
+            line-height: 1.35;
+        }
+
+        .post-excerpt {
+            margin-bottom: 16px;
+            color: var(--blog-muted);
+            font-size: .93rem;
+        }
+
+        .read-more-btn {
+            width: fit-content;
+            margin-top: auto;
+            border-radius: 9px;
+            font-size: .9rem;
+            font-weight: 700;
+        }
+
+        .post-meta {
+            justify-content: flex-start;
+            margin-top: 17px;
+            font-size: .8rem;
+        }
+
+        .sidebar-widget {
+            border: 1px solid var(--blog-line);
+            border-radius: 16px;
+            background: var(--blog-surface);
+            box-shadow: 0 5px 18px rgba(27, 67, 46, .045);
+        }
+
+        .sidebar-widget h3 {
+            border-color: #b6d8c3;
+            color: var(--blog-ink);
+        }
+
+        .sidebar-widget .btn-outline {
+            border-radius: 9px;
+        }
+
+        .results-count {
+            min-height: 1.5em;
+            margin: 0 0 10px;
+            color: var(--blog-muted);
+            font-size: .88rem;
+        }
+
+        .empty-results {
+            grid-column: 1 / -1;
+            padding: 26px;
+            border: 1px dashed var(--blog-line);
+            border-radius: 14px;
+            color: var(--blog-muted);
+            text-align: center;
+        }
+
+        .blog-article {
+            max-width: 920px;
+            margin: 44px auto;
+            padding: clamp(22px, 5vw, 54px);
+            border: 1px solid var(--blog-line);
+            border-radius: 18px;
+            background: var(--blog-surface);
+        }
+
+        .article-header h1,
+        body.dark-mode .article-header h1 {
+            color: var(--blog-ink);
+            letter-spacing: -.035em;
+            line-height: 1.15;
+        }
+
+        .article-content h2 {
+            color: var(--blog-green);
+        }
+
+        @media (max-width: 900px) {
+            .main-content {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .main-content > * {
+                min-width: 0;
+            }
+
+            .sidebar {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 16px;
+            }
+
+            .sidebar-widget {
+                margin: 0;
+            }
+        }
+
+        @media (max-width: 620px) {
+            .hero {
+                padding: 68px 0;
+            }
+
+            .hero-content {
+                margin: 0 auto;
+            }
+
+            .main-content {
+                padding-top: 38px;
+            }
+
+            .posts-toolbar,
+            .posts-grid,
+            .sidebar {
+                grid-template-columns: 1fr;
+            }
+
+            .categories-list {
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                padding-bottom: 8px;
+            }
+
+            .categories-list a {
+                white-space: nowrap;
+            }
+
+            .post-image {
+                height: 205px;
+            }
+        }
+
+        body.dark-mode {
+            --blog-ink: #e4f0e8;
+            --blog-muted: #b1c2b7;
+            --blog-green: #57ca8c;
+            --blog-line: #385045;
+            --blog-surface: #24362d;
+            --blog-page: #17251e;
+            color: var(--blog-ink);
+            background: var(--blog-page);
+        }
+
+        body.dark-mode header,
+        body.dark-mode .post-card,
+        body.dark-mode .sidebar-widget,
+        body.dark-mode .blog-article {
+            background: var(--blog-surface);
+        }
+
+        body.dark-mode .post-content h3,
+        body.dark-mode .sidebar-widget h3,
+        body.dark-mode .article-header h1 {
+            color: var(--blog-ink);
+        }
+
+        body.dark-mode .post-search,
+        body.dark-mode .categories-list a {
+            border-color: var(--blog-line);
+            color: var(--blog-ink);
+            background: #1b2b23;
+        }
+
+        body.dark-mode .categories-list a.active {
+            color: #102218;
+            background: var(--blog-green);
+        }
+
+        body.dark-mode .category-tag {
+            color: #a8e9c1;
+            background: #294a37;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                scroll-behavior: auto !important;
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important;
+            }
+        }
     </style>
 </head>
 <body>
@@ -637,11 +1021,11 @@
             </div>
             <nav>
                 <ul>
-                    <li><a href="#">Home</a></li>
-                    <li><a href="#">About</a></li>
-                    <li><a href="#">Services</a></li>
-                    <li><a href="#" class="active">Blog</a></li>
-                    <li><a href="#">Contact</a></li>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#solutions">Solutions</a></li>
+                    <li><a href="https://care.dasmedhub.com/">DAS MEDHUB Care</a></li>
+                    <li><a href="blog.html" class="active" aria-current="page">Insights</a></li>
+                    <li><a href="mailto:contact@dasmedhub.com">Contact</a></li>
                 </ul>
             </nav>
             <div class="mobile-menu-btn">
@@ -653,314 +1037,130 @@
     <!-- Hero Section -->
     <section class="hero">
         <div class="container hero-content">
-            <h1>DAS medhub Blog</h1>
-            <p>Insights on Digital Health, AI, and Accessible Care</p>
+            <span class="hero-kicker">Ideas for better-connected care</span>
+            <h1>Healthcare is changing.<br>Let’s make it work better.</h1>
+            <p>Perspectives from DAS MEDHUB on digital health, clinical AI, medical travel and the people shaping more connected care.</p>
         </div>
     </section>
 
     <!-- Main Content -->
     <main class="container main-content">
-        <!-- Blog Posts Section -->
-        <section class="blog-posts">
+        <section class="blog-posts" aria-labelledby="latest-heading">
+            <div class="blog-intro">
+                <span class="section-kicker">From the DAS MEDHUB team</span>
+                <h2 id="latest-heading">Explore our latest insights</h2>
+                <p>Practical ideas and updates from across our healthcare solutions.</p>
+            </div>
+            <div class="posts-toolbar">
+                <label class="search-wrap">
+                    <i class="fas fa-search" aria-hidden="true"></i>
+                    <input class="post-search" id="postSearch" type="search" placeholder="Search articles..." aria-label="Search articles">
+                </label>
+                <p class="results-count" id="resultsCount" aria-live="polite"></p>
+            </div>
+            <ul class="categories-list" aria-label="Filter articles by topic">
+                <li><a href="#" class="active" data-filter="all" aria-pressed="true">All insights</a></li>
+                <li><a href="#" data-filter="digital-health" aria-pressed="false">Digital health</a></li>
+                <li><a href="#" data-filter="clinical-ai" aria-pressed="false">Clinical AI</a></li>
+                <li><a href="#" data-filter="medical-travel" aria-pressed="false">Medical travel</a></li>
+                <li><a href="#" data-filter="careers" aria-pressed="false">People &amp; opportunity</a></li>
+            </ul>
             <div class="posts-grid">
-                <!-- Blog Post 1 -->
-                <article class="post-card" data-category="ai">
+                <article class="post-card" data-category="digital-health">
                     <div class="post-image">
-                        <img src="images/AI in health.jpg" alt="AI in African Healthcare">
+                        <img src="images/AI in health.jpg" alt="Digital health tools supporting care teams" loading="lazy">
                     </div>
                     <div class="post-content">
-                        <span class="category-tag">AI in Healthcare</span>
-                        <h3>How AI is Transforming Healthcare in Africa</h3>
-                        <p class="post-excerpt">Discover how artificial intelligence is revolutionizing medical diagnosis, treatment planning, and healthcare delivery across African nations, making quality care more accessible than ever before.</p>
-                        <a href="#ai-article" class="btn read-more-btn">Read More</a>
-                        <div class="post-meta">
-                            <span>DAS medhub Team</span>
-                            <span>June 15, 2023</span>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Blog Post 2 -->
-                <article class="post-card" data-category="language">
-                    <div class="post-image">
-                        <img src="https://images.unsplash.com/photo-1577495508326-19a1b3cf65b7?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Breaking Language Barriers">
-                    </div>
-                    <div class="post-content">
-                        <span class="category-tag">Digital Health Access</span>
-                        <h3>Breaking Language Barriers in Digital Health</h3>
-                        <p class="post-excerpt">Explore how multilingual AI interfaces are helping overcome language obstacles in healthcare, ensuring patients receive critical medical information in their native tongue.</p>
-                        <a href="#language-article" class="btn read-more-btn">Read More</a>
-                        <div class="post-meta">
-                            <span>DAS medhub Team</span>
-                            <span>July 3, 2023</span>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Blog Post 3 -->
-                <article class="post-card" data-category="telemedicine">
-                    <div class="post-image">
-                        <img src="https://images.unsplash.com/photo-1586773860418-d37222d8fce3?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Telemedicine Bridging Gap">
-                    </div>
-                    <div class="post-content">
-                        <span class="category-tag">Telemedicine</span>
-                        <h3>From Rural to Urban: How Telemedicine is Bridging the Gap</h3>
-                        <p class="post-excerpt">Learn how telemedicine platforms are connecting remote communities with specialized healthcare providers in urban centers, reducing healthcare disparities across geographical boundaries.</p>
-                        <a href="#telemedicine-article" class="btn read-more-btn">Read More</a>
-                        <div class="post-meta">
-                            <span>DAS medhub Team</span>
-                            <span>August 12, 2023</span>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Blog Post 4 -->
-                <article class="post-card" data-category="ai">
-                    <div class="post-image">
-                        <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="AI Diagnostics">
-                    </div>
-                    <div class="post-content">
-                        <span class="category-tag">AI in Healthcare</span>
-                        <h3>AI-Powered Diagnostics: Revolutionizing Early Detection</h3>
-                        <p class="post-excerpt">How machine learning algorithms are enhancing diagnostic accuracy and enabling early detection of diseases in resource-limited settings.</p>
-                        <a href="#ai-diagnostics-article" class="btn read-more-btn">Read More</a>
-                        <div class="post-meta">
-                            <span>DAS medhub Team</span>
-                            <span>September 5, 2023</span>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Blog Post 5 -->
-                <article class="post-card" data-category="innovation">
-                    <div class="post-image">
-                        <img src="https://images.unsplash.com/photo-1516549655169-df83a0774514?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Mobile Health">
-                    </div>
-                    <div class="post-content">
-                        <span class="category-tag">Medical Innovations</span>
-                        <h3>Mobile Health: Reaching the Unreachable</h3>
-                        <p class="post-excerpt">The role of mobile technology in expanding healthcare access to remote and underserved communities across developing regions.</p>
-                        <a href="#mobile-health-article" class="btn read-more-btn">Read More</a>
-                        <div class="post-meta">
-                            <span>DAS medhub Team</span>
-                            <span>September 18, 2023</span>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Blog Post 6 -->
-                <article class="post-card" data-category="patient-stories">
-                    <div class="post-image">
-                        <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Patient Journey">
-                    </div>
-                    <div class="post-content">
-                        <span class="category-tag">Patient Stories</span>
-                        <h3>A Patient's Journey: From Diagnosis to Recovery</h3>
-                        <p class="post-excerpt">Follow Maria's healthcare journey in rural Kenya and how digital health solutions made quality care accessible despite geographical challenges.</p>
-                        <a href="#patient-journey-article" class="btn read-more-btn">Read More</a>
-                        <div class="post-meta">
-                            <span>DAS medhub Team</span>
-                            <span>October 2, 2023</span>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Additional Blog Post 7 -->
-                <article class="post-card" data-category="blockchain">
-                    <div class="post-image">
-                        <img src="images/blockchain in healthcare.jpeg" alt="Blockchain in Healthcare">
-                    </div>
-                    <div class="post-content">
-                        <span class="category-tag">Medical Innovations</span>
-                        <h3>The Role of Blockchain in Healthcare Data Security</h3>
-                        <p class="post-excerpt">Exploring how blockchain technology is enhancing the security and privacy of patient data in digital health systems.</p>
-                        <a href="#blockchain-article" class="btn read-more-btn">Read More</a>
-                        <div class="post-meta">
-                            <span>DAS medhub Team</span>
-                            <span>November 15, 2023</span>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Additional Blog Post 8 -->
-                <article class="post-card" data-category="mental-health">
-                    <div class="post-image">
-                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Mental Health Support">
-                    </div>
-                    <div class="post-content">
-                        <span class="category-tag">Digital Health Access</span>
-                        <h3>Mental Health Support Through Digital Platforms</h3>
-                        <p class="post-excerpt">How online tools and AI are providing accessible mental health resources to communities facing stigma and limited services.</p>
-                        <a href="#mental-health-article" class="btn read-more-btn">Read More</a>
-                        <div class="post-meta">
-                            <span>DAS medhub Team</span>
-                            <span>December 5, 2023</span>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Additional Blog Post 9 -->
-                <article class="post-card" data-category="ai">
-                    <div class="post-image">
-                        <img src="https://images.unsplash.com/photo-1517433456452-f9633a875f6f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="AI Personalized Medicine">
-                    </div>
-                    <div class="post-content">
-                        <span class="category-tag">AI in Healthcare</span>
-                        <h3>AI and Personalized Medicine: Tailoring Treatments</h3>
-                        <p class="post-excerpt">The impact of AI on creating customized treatment plans based on individual genetic and lifestyle data.</p>
-                        <a href="#personalized-medicine-article" class="btn read-more-btn">Read More</a>
-                        <div class="post-meta">
-                            <span>DAS medhub Team</span>
-                            <span>January 10, 2024</span>
-                        </div>
-                    </div>
-                </article>
-                <article class="post-card" data-category="medical-travel">
-                    <div class="post-image">
-                        <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="Healthcare professional speaking with a patient">
-                    </div>
-                    <div class="post-content">
-                        <span class="category-tag">Medical Travel</span>
-                        <h3>Planning a medical journey with clarity</h3>
-                        <p class="post-excerpt">A practical look at the questions, records and coordination that can help patients explore care abroad.</p>
-                        <a href="#medical-travel-article" class="btn read-more-btn">Read More</a>
-                        <div class="post-meta">
-                            <span>DAS MEDHUB Team</span>
-                            <span>December 2026</span>
-                        </div>
+                        <span class="category-tag">Digital health</span>
+                        <h3>Building a more connected digital health journey</h3>
+                        <p class="post-excerpt">How digital tools can help bring health information, diagnostic support and care pathways closer together.</p>
+                        <a href="#platform-article" class="btn read-more-btn">Read article <span aria-hidden="true">→</span></a>
+                        <div class="post-meta"><span>DAS MEDHUB Team · 4 min read</span></div>
                     </div>
                 </article>
                 <article class="post-card" data-category="clinical-ai">
                     <div class="post-image">
-                        <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&amp;fit=crop&amp;w=600&amp;q=80" alt="Clinician reviewing information on a digital device">
+                        <img src="images/HomePlatform-doctor.png" alt="Doctor working with a digital clinical platform" loading="lazy">
                     </div>
                     <div class="post-content">
                         <span class="category-tag">Clinical AI</span>
-                        <h3>Bringing clinical AI into existing workflows</h3>
-                        <p class="post-excerpt">How API-based tools can support clinical documentation while keeping people in control of decisions.</p>
-                        <a href="#clinical-ai-article" class="btn read-more-btn">Read More</a>
-                        <div class="post-meta">
-                            <span>DAS MEDHUB Team</span>
-                            <span>December 2026</span>
-                        </div>
+                        <h3>Clinova: piloting clinical AI with hospitals in India</h3>
+                        <p class="post-excerpt">A look at Clinova’s work with 15+ hospitals and why real-world evaluation, clinician review and careful integration matter.</p>
+                        <a href="#clinova-article" class="btn read-more-btn">Read article <span aria-hidden="true">→</span></a>
+                        <div class="post-meta"><span>DAS MEDHUB Team · 4 min read</span></div>
                     </div>
                 </article>
-                <article class="post-card" data-category="social-impact">
+                <article class="post-card" data-category="medical-travel">
                     <div class="post-image">
-                        <img src="images/male2.webp" alt="Healthcare professional working at a computer">
+                        <img src="images/female4.webp" alt="Patient discussing care options with a healthcare professional" loading="lazy">
                     </div>
                     <div class="post-content">
-                        <span class="category-tag">Social Impact</span>
-                        <h3>Designing digital health for underserved settings</h3>
-                        <p class="post-excerpt">Why useful health technology starts with local needs, reliable access and the realities of care delivery.</p>
-                        <a href="#social-impact-article" class="btn read-more-btn">Read More</a>
-                        <div class="post-meta">
-                            <span>DAS MEDHUB Team</span>
-                            <span>December 2026</span>
-                        </div>
+                        <span class="category-tag">Medical travel</span>
+                        <h3>Planning a medical journey with clarity</h3>
+                        <p class="post-excerpt">A practical guide to records, hospital proposals, travel coordination and continuity of care.</p>
+                        <a href="#medical-travel-article" class="btn read-more-btn">Read article <span aria-hidden="true">→</span></a>
+                        <div class="post-meta"><span>DAS MEDHUB Care · 4 min read</span></div>
+                    </div>
+                </article>
+                <article class="post-card" data-category="careers">
+                    <div class="post-image">
+                        <img src="images/male2.webp" alt="Healthcare professional working at a computer" loading="lazy">
+                    </div>
+                    <div class="post-content">
+                        <span class="category-tag">People &amp; opportunity</span>
+                        <h3>People power better-connected healthcare</h3>
+                        <p class="post-excerpt">Why inclusive healthcare pathways depend on the skills, perspectives and opportunities of the people who make care happen.</p>
+                        <a href="#careers-article" class="btn read-more-btn">Read article <span aria-hidden="true">→</span></a>
+                        <div class="post-meta"><span>DAS MEDHUB Team · 3 min read</span></div>
                     </div>
                 </article>
             </div>
-
+            <p class="empty-results" id="emptyResults" hidden>No articles match your search. Try a different keyword or topic.</p>
             <div class="load-more">
-                <button id="loadMoreBtn" class="btn">Load More Articles</button>
+                <button id="loadMoreBtn" class="btn" type="button">Load more insights</button>
             </div>
         </section>
 
-        <!-- Sidebar -->
-        <aside class="sidebar">
+        <aside class="sidebar" aria-label="Explore DAS MEDHUB">
             <div class="sidebar-widget">
-                <h3>Categories</h3>
-                <ul class="categories-list">
-                    <li><a href="#" class="active" data-filter="all">All Topics</a></li>
-                    <li><a href="#" data-filter="ai">AI in Healthcare</a></li>
-                    <li><a href="#" data-filter="language">Digital Health Access</a></li>
-                    <li><a href="#" data-filter="patient-stories">Patient Stories</a></li>
-                    <li><a href="#" data-filter="innovation">Medical Innovations</a></li>
-                    <li><a href="#" data-filter="telemedicine">Telemedicine</a></li>
-                    <li><a href="#" data-filter="blockchain">Blockchain</a></li>
-                    <li><a href="#" data-filter="mental-health">Mental Health</a></li>
-                    <li><a href="#" data-filter="medical-travel">Medical Travel</a></li>
-                    <li><a href="#" data-filter="clinical-ai">Clinical AI</a></li>
-                    <li><a href="#" data-filter="social-impact">Social Impact</a></li>
-                </ul>
+                <h3>Healthcare, connected</h3>
+                <p>Explore the products and pathways DAS MEDHUB is building across digital health, clinical AI, medical travel and careers.</p>
+                <a href="index.html#solutions" class="btn btn-outline" style="margin-top: 15px;">Explore our solutions</a>
             </div>
-
             <div class="sidebar-widget">
-                <h3>About DAS medhub</h3>
-                <p>DAS medhub is a digital health platform that connects patients and accelerates healing in underserved communities with AI-powered, multilingual, and affordable digital health solutions.</p>
-                <a href="https://www.dasmedhub.com/" class="btn btn-outline" style="margin-top: 15px;">Learn More</a>
-            </div>
-
-            <div class="sidebar-widget">
-                <h3>Subscribe to Our Newsletter</h3>
-                <p>Stay updated with the latest in digital health and healthcare innovation.</p>
-                <form id="newsletter-form">
-                    <input type="email" placeholder="Your email address" required style="width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ddd; border-radius: 4px;">
-                    <button type="submit" class="btn" style="width: 100%;">Subscribe</button>
-                </form>
+                <h3>Have a question?</h3>
+                <p>Talk with our team about a solution, a partnership or an opportunity.</p>
+                <a href="mailto:contact@dasmedhub.com" class="btn btn-outline" style="margin-top: 15px;">Contact the team</a>
             </div>
         </aside>
     </main>
 
     <!-- Blog Articles Content (Initially Hidden) -->
     <div id="blog-articles" style="display: none;">
-        <!-- AI in Africa Article -->
-        <article id="ai-article" class="container blog-article" style="display: none;">
+        <!-- Digital health platform article -->
+        <article id="platform-article" class="container blog-article" style="display: none;">
             <button class="theme-toggle" id="theme-toggle-ai"><i class="fas fa-moon"></i></button>
             <div class="article-header">
-                <h1>How AI is Transforming Healthcare in Africa</h1>
+                <h1>Building a more connected digital health journey</h1>
                 <div class="article-meta">
-                    <span><i class="far fa-user"></i> DAS medhub Team</span>
-                    <span><i class="far fa-calendar"></i> June 15, 2023</span>
-                    <span><i class="far fa-clock"></i> 5 min read</span>
+                    <span><i class="far fa-user"></i> DAS MEDHUB Team</span>
+                    <span><i class="far fa-clock"></i> Digital health · 4 min read</span>
                 </div>
             </div>
             
             <div class="article-image">
-                <img src="images/AI in health.jpg" alt="AI in African Healthcare">
+                <img src="images/AI in health.jpg" alt="Digital health tools supporting care teams">
             </div>
             
             <div class="article-content">
-                <p>Artificial Intelligence is no longer a futuristic concept in African healthcare—it's happening now, and it's transforming how medical services are delivered across the continent. From remote diagnostics to personalized treatment plans, AI is helping overcome longstanding challenges in healthcare access and quality.</p>
-                
-                <h2>The Current Healthcare Landscape in Africa</h2>
-                <p>Africa faces unique healthcare challenges, including a shortage of medical professionals, limited infrastructure in rural areas, and high disease burdens. According to the World Health Organization, the continent bears 24% of the global disease burden but has access to only 3% of the world's health workers.</p>
-                
-                <p>This disparity creates critical gaps in healthcare delivery, particularly in remote and underserved communities. However, AI technologies are beginning to bridge these gaps in innovative ways.</p>
-                
-                <h2>AI-Powered Diagnostic Tools</h2>
-                <p>One of the most significant applications of AI in African healthcare is in diagnostics. Companies like DAS medhub are developing AI systems that can analyze medical images with accuracy rivaling human experts. These tools are particularly valuable in regions with limited access to radiologists and other specialists.</p>
-                
-                <blockquote>
-                    "In our pilot program in Kenya, AI-assisted diagnosis reduced waiting times for radiology reports from two weeks to just 24 hours, dramatically improving patient outcomes." - Dr. Amina Juma, Chief Medical Officer at DAS medhub
-                </blockquote>
-                
-                <p>These diagnostic AI systems can detect conditions ranging from tuberculosis and malaria to breast cancer and eye diseases, often using nothing more than a smartphone camera and a custom algorithm.</p>
-                
-                <h2>Predictive Analytics for Disease Outbreaks</h2>
-                <p>AI is also proving invaluable in predicting and tracking disease outbreaks across Africa. By analyzing patterns in healthcare data, weather information, and population movements, AI systems can forecast potential outbreaks of diseases like cholera, malaria, and Ebola.</p>
-                
-                <p>These predictive models enable health authorities to allocate resources more effectively and implement preventive measures before outbreaks become widespread. During the COVID-19 pandemic, several African countries used AI-powered tools to predict case surges and plan hospital capacity accordingly.</p>
-                
-                <h2>Challenges and Considerations</h2>
-                <p>Despite the promising applications, AI healthcare solutions in Africa face several challenges:</p>
-                
-                <ul>
-                    <li>Data scarcity and quality issues</li>
-                    <li>Limited digital infrastructure in rural areas</li>
-                    <li>Regulatory and ethical considerations</li>
-                    <li>Need for culturally appropriate solutions</li>
-                </ul>
-                
-                <p>Addressing these challenges requires collaboration between technology developers, healthcare providers, governments, and local communities.</p>
-                
-                <h2>The Future of AI in African Healthcare</h2>
-                <p>The potential for AI to transform healthcare in Africa is immense. As technology becomes more accessible and affordable, we can expect to see even more innovative applications, from AI-assisted surgery to personalized medicine based on genetic data.</p>
-                
-                <p>At DAS medhub, we're committed to developing AI solutions that are not only technologically advanced but also culturally relevant and accessible to all Africans, regardless of their location or economic status.</p>
-                
-                <p>The future of healthcare in Africa is digital, and AI is leading the way toward a healthier continent for all.</p>
+                <p>Healthcare journeys often involve people, services and information spread across different steps. Thoughtful digital tools can help make those steps easier to navigate for patients and care teams.</p>
+                <h2>Technology should fit the care journey</h2>
+                <p>DAS MEDHUB brings together digital health tools, clinical intelligence and care pathways. The goal is to help people and healthcare organizations make better use of relevant information, while recognizing that every service must fit its users, setting and clinical context.</p>
+                <h2>Useful support, with clear boundaries</h2>
+                <p>Digital and AI-enabled tools may support tasks such as accessing health information or working with clinical data. Their usefulness depends on appropriate design, evaluation, privacy safeguards and integration with existing ways of working. They do not replace qualified health professionals or the care delivered by a hospital.</p>
+                <h2>Build with the people who use it</h2>
+                <p>Patients, clinicians and partner organizations understand the realities a product needs to address. Listening to their needs and feedback helps shape technology that is practical, accessible and more connected to real care pathways.</p>
+                <p><a href="https://platform.dasmedhub.com/" target="_blank" rel="noopener noreferrer">Explore the DAS MEDHUB platform</a></p>
             </div>
             
             <div class="back-to-blog">
@@ -1385,8 +1585,7 @@
         <h1>Planning a medical journey with clarity</h1>
         <div class="article-meta">
             <span><i class="far fa-user"></i> DAS MEDHUB Team</span>
-            <span><i class="far fa-calendar"></i> December 2026</span>
-            <span><i class="far fa-clock"></i> 4 min read</span>
+            <span><i class="far fa-clock"></i> Medical travel · 4 min read</span>
         </div>
     </div>
     <div class="article-image">
@@ -1410,27 +1609,26 @@
 </article>
 
 <!-- Clinova: Clinical AI -->
-<article id="clinical-ai-article" class="container blog-article" style="display: none;">
+<article id="clinova-article" class="container blog-article" style="display: none;">
     <button class="theme-toggle" id="theme-toggle-clinical-ai"><i class="fas fa-moon"></i></button>
     <div class="article-header">
-        <h1>Bringing clinical AI into existing workflows</h1>
+        <h1>Clinova: piloting clinical AI with hospitals in India</h1>
         <div class="article-meta">
             <span><i class="far fa-user"></i> DAS MEDHUB Team</span>
-            <span><i class="far fa-calendar"></i> December 2026</span>
-            <span><i class="far fa-clock"></i> 4 min read</span>
+            <span><i class="far fa-clock"></i> Clinical AI · 4 min read</span>
         </div>
     </div>
     <div class="article-image">
-        <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Clinician reviewing information on a digital device">
+        <img src="images/HomePlatform-doctor.png" alt="Doctor working with a digital clinical platform">
     </div>
     <div class="article-content">
-        <p>Clinical teams already work across records, forms and health information systems. Clinova is designed to provide AI capabilities that can be integrated into digital health products through APIs, rather than asking every team to replace its existing system.</p>
-        <h2>Support the workflow, not the decision</h2>
-        <p>Depending on the configured service, clinical AI can help structure information, draft documentation or surface terminology suggestions. These outputs are aids for qualified professionals to review. They should not be treated as a diagnosis, final clinical record or substitute for professional judgement.</p>
-        <h2>Integration takes planning</h2>
-        <p>Teams should map where information comes from, who can access it, how suggestions are reviewed and where approved results are stored. Data formats, permissions, consent, security controls and the local clinical workflow all matter. Integration requirements should be evaluated for each organization and use case.</p>
-        <h2>Keep people accountable</h2>
-        <p>Clear review steps help clinicians and administrators catch errors, resolve uncertainty and decide when not to use an AI suggestion. Teams should also monitor how a feature performs in their setting and provide a way to report problems.</p>
+        <p>Clinova is DAS MEDHUB’s clinical AI offering, designed to make capabilities available to healthcare applications through APIs. Clinova is currently being piloted in 15+ hospitals in India—a chance to learn how these tools fit into real healthcare settings.</p>
+        <h2>Designed to work alongside existing systems</h2>
+        <p>Clinical teams use established records, forms and workflows every day. API-based integration can let an organization assess selected AI capabilities within its existing digital environment, rather than requiring a wholesale replacement of its systems. The right approach depends on each organization’s technical and clinical requirements.</p>
+        <h2>What a pilot can help teams learn</h2>
+        <p>Pilots provide an opportunity to evaluate integration, usability, workflow fit and how outputs are reviewed. They are a step in evaluation—not evidence by themselves of clinical benefit, diagnostic accuracy or improved patient outcomes. Those questions require appropriate, setting-specific assessment.</p>
+        <h2>Clinicians remain in control</h2>
+        <p>AI-generated suggestions may be incomplete or incorrect. They should be reviewed by qualified professionals and should not be treated as a diagnosis or a substitute for clinical judgement. Clear oversight, data protections and defined responsibilities are essential to any deployment.</p>
         <p><a href="https://clinova.dasmedhub.com/" target="_blank" rel="noopener noreferrer">Learn about Clinova</a></p>
     </div>
     <div class="back-to-blog">
@@ -1439,29 +1637,25 @@
 </article>
 
 <!-- Social Impact -->
-<article id="social-impact-article" class="container blog-article" style="display: none;">
+<article id="careers-article" class="container blog-article" style="display: none;">
     <button class="theme-toggle" id="theme-toggle-social-impact"><i class="fas fa-moon"></i></button>
     <div class="article-header">
-        <h1>Designing digital health for underserved settings</h1>
+        <h1>People power better-connected healthcare</h1>
         <div class="article-meta">
             <span><i class="far fa-user"></i> DAS MEDHUB Team</span>
-            <span><i class="far fa-calendar"></i> December 2026</span>
-            <span><i class="far fa-clock"></i> 4 min read</span>
+            <span><i class="far fa-clock"></i> People &amp; opportunity · 3 min read</span>
         </div>
     </div>
     <div class="article-image">
         <img src="images/male2.webp" alt="Healthcare professional working at a computer">
     </div>
     <div class="article-content">
-        <p>Digital health can only improve access when it fits the conditions in which people seek and provide care. Designing for underserved settings means starting with the needs and constraints of patients, health workers and local organizations.</p>
-        <h2>Build around local realities</h2>
-        <p>Connectivity, device access, language, affordability and available clinical resources vary between communities. These factors should shape how a service is designed, including its data use, support model and expectations when a connection is unreliable.</p>
-        <h2>Include the people who will use it</h2>
-        <p>Patients, care teams and community partners can identify barriers that are easy to miss from a distance. Involving them early, testing with them and responding to feedback helps make tools more understandable and useful within existing care pathways.</p>
-        <h2>Measure access responsibly</h2>
-        <p>Impact should be assessed with clear, relevant measures, such as whether people can reach an appropriate service or complete a care journey. Protecting privacy, being transparent about limitations and avoiding unsupported claims are essential parts of that work.</p>
-        <h2>Keep the goal practical</h2>
-        <p>Technology is one part of a broader healthcare system. Sustainable progress depends on local partnerships, suitable clinical services and reliable operations—not just a digital product. These principles inform DAS MEDHUB’s commitment to improving access and supporting underserved communities.</p>
+        <p>Better-connected healthcare depends on more than technology. It also takes people with the skills, care and local understanding to build services, support patients and make healthcare pathways work.</p>
+        <h2>Opportunity across the healthcare ecosystem</h2>
+        <p>DAS MEDHUB’s careers and opportunities pathway is a place to explore openings connected with our work. Roles and requirements vary, so candidates should review the current listings for the latest information.</p>
+        <h2>Bring your perspective</h2>
+        <p>Healthcare is shaped by diverse communities and disciplines. Teams benefit from people who bring different professional experience, perspectives and a commitment to making care more accessible and connected.</p>
+        <p><a href="https://employ.dasmedhub.com/" target="_blank" rel="noopener noreferrer">Explore careers and opportunities</a></p>
     </div>
     <div class="back-to-blog">
         <a href="#" class="btn btn-outline back-to-list"><i class="fas fa-arrow-left"></i> Back to Blog</a>
@@ -1512,151 +1706,107 @@
     </footer>
 
     <script>
-        // Category Filtering
         document.addEventListener('DOMContentLoaded', function() {
             const filterLinks = document.querySelectorAll('.categories-list a');
-            const postCards = document.querySelectorAll('.post-card');
+            const postCards = [...document.querySelectorAll('.post-card')];
             const loadMoreBtn = document.getElementById('loadMoreBtn');
+            const searchInput = document.getElementById('postSearch');
+            const resultsCount = document.getElementById('resultsCount');
+            const emptyResults = document.getElementById('emptyResults');
             const readMoreBtns = document.querySelectorAll('.read-more-btn');
             const backToBlogBtns = document.querySelectorAll('.back-to-list');
             const blogArticles = document.getElementById('blog-articles');
             const blogPostsSection = document.querySelector('.blog-posts');
-            const newsletterForm = document.getElementById('newsletter-form');
             const sidebar = document.querySelector('.sidebar');
-            
+
             let visiblePosts = 3;
-            
-            // Initialize with 3 posts visible
-            updateVisiblePosts();
-            
-            // Filter functionality
+            let activeFilter = 'all';
+
+            function getMatchingPosts() {
+                const query = searchInput.value.trim().toLocaleLowerCase();
+                return postCards.filter(card => {
+                    const matchesCategory = activeFilter === 'all' || card.dataset.category === activeFilter;
+                    const matchesSearch = !query || card.textContent.toLocaleLowerCase().includes(query);
+                    return matchesCategory && matchesSearch;
+                });
+            }
+
+            function updateVisiblePosts() {
+                const matchingPosts = getMatchingPosts();
+                postCards.forEach(card => {
+                    const matchingIndex = matchingPosts.indexOf(card);
+                    card.style.display = matchingIndex >= 0 && matchingIndex < visiblePosts ? 'flex' : 'none';
+                });
+                resultsCount.textContent = `${matchingPosts.length} ${matchingPosts.length === 1 ? 'insight' : 'insights'}`;
+                emptyResults.hidden = matchingPosts.length !== 0;
+                loadMoreBtn.hidden = matchingPosts.length <= visiblePosts;
+            }
+
             filterLinks.forEach(link => {
                 link.addEventListener('click', function(e) {
                     e.preventDefault();
-                    
-                    // Update active class
-                    filterLinks.forEach(item => item.classList.remove('active'));
-                    this.classList.add('active');
-                    
-                    const filter = this.getAttribute('data-filter');
-                    
-                    postCards.forEach(card => {
-                        if (filter === 'all' || card.getAttribute('data-category') === filter) {
-                            card.style.display = 'block';
-                        } else {
-                            card.style.display = 'none';
-                        }
+
+                    filterLinks.forEach(item => {
+                        item.classList.remove('active');
+                        item.setAttribute('aria-pressed', 'false');
                     });
-                });
-            });
-            
-            // Load More functionality
-            if (loadMoreBtn) {
-                loadMoreBtn.addEventListener('click', function() {
-                    visiblePosts += 3;
+                    this.classList.add('active');
+                    this.setAttribute('aria-pressed', 'true');
+                    activeFilter = this.dataset.filter;
+                    visiblePosts = 3;
                     updateVisiblePosts();
                 });
-            }
-            
-            function updateVisiblePosts() {
-                postCards.forEach((card, index) => {
-                    if (index < visiblePosts) {
-                        card.style.display = 'block';
-                    } else {
-                        card.style.display = 'none';
-                    }
-                });
-                
-                // Hide load more button if all posts are visible
-                if (visiblePosts >= postCards.length) {
-                    loadMoreBtn.style.display = 'none';
-                } else {
-                    loadMoreBtn.style.display = 'block';
-                }
-            }
-            
-            // Read More functionality
+            });
+
+            searchInput.addEventListener('input', function() {
+                visiblePosts = 3;
+                updateVisiblePosts();
+            });
+
+            loadMoreBtn.addEventListener('click', function() {
+                visiblePosts += 3;
+                updateVisiblePosts();
+            });
+
             readMoreBtns.forEach(btn => {
                 btn.addEventListener('click', function(e) {
                     e.preventDefault();
                     const targetId = this.getAttribute('href');
                     const targetArticle = document.querySelector(targetId);
-                    
+
                     if (targetArticle) {
                         blogPostsSection.style.display = 'none';
                         sidebar.style.display = 'none';
                         blogArticles.style.display = 'block';
-                        document.querySelectorAll('.blog-article').forEach(article => {
-                            article.style.display = 'none';
-                        });
+                        document.querySelectorAll('.blog-article').forEach(article => article.style.display = 'none');
                         targetArticle.style.display = 'block';
-                        
-                        // Scroll to the article
-                        window.scrollTo({
-                            top: targetArticle.offsetTop - 20,
-                            behavior: 'smooth'
-                        });
+                        window.scrollTo({ top: targetArticle.offsetTop - 20, behavior: 'smooth' });
                     }
                 });
             });
-            
-            // Back to Blog functionality
+
             backToBlogBtns.forEach(btn => {
                 btn.addEventListener('click', function(e) {
                     e.preventDefault();
                     blogArticles.style.display = 'none';
                     blogPostsSection.style.display = 'block';
                     sidebar.style.display = 'block';
-                    
-                    // Hide all articles
-                    document.querySelectorAll('.blog-article').forEach(article => {
-                        article.style.display = 'none';
-                    });
-                    
-                    // Scroll back to blog section
-                    window.scrollTo({
-                        top: blogPostsSection.offsetTop - 20,
-                        behavior: 'smooth'
-                    });
+                    document.querySelectorAll('.blog-article').forEach(article => article.style.display = 'none');
+                    window.scrollTo({ top: blogPostsSection.offsetTop - 20, behavior: 'smooth' });
                 });
             });
-            
-            // Newsletter form submission
-            if (newsletterForm) {
-                newsletterForm.addEventListener('submit', function(e) {
-                    e.preventDefault();
-                    const email = this.querySelector('input[type="email"]').value;
-                    
-                    // In a real application, you would send this to a server
-                    alert(`Thank you for subscribing with ${email}! You'll receive our updates soon.`);
-                    this.reset();
-                });
-            }
-            
-            // Mobile menu toggle
-            const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
-            if (mobileMenuBtn) {
-                mobileMenuBtn.addEventListener('click', function() {
-                    const nav = document.querySelector('nav ul');
-                    nav.style.display = nav.style.display === 'flex' ? 'none' : 'flex';
-                });
-            }
 
-            // Theme toggle for each article
             const themeToggles = document.querySelectorAll('.theme-toggle');
             themeToggles.forEach(toggle => {
                 toggle.addEventListener('click', function() {
                     document.body.classList.toggle('dark-mode');
                     const icon = this.querySelector('i');
-                    if (document.body.classList.contains('dark-mode')) {
-                        icon.classList.remove('fa-moon');
-                        icon.classList.add('fa-sun');
-                    } else {
-                        icon.classList.remove('fa-sun');
-                        icon.classList.add('fa-moon');
-                    }
+                    icon.classList.toggle('fa-moon', !document.body.classList.contains('dark-mode'));
+                    icon.classList.toggle('fa-sun', document.body.classList.contains('dark-mode'));
                 });
             });
+
+            updateVisiblePosts();
         });
     </script>
 </body>
