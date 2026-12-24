@@ -170,21 +170,12 @@
     .hero-note { display: flex; align-items: center; gap: 11px; margin-top: 29px; color: #607068; font-size: .86rem; }
     .note-dot { display: grid; place-items: center; width: 28px; height: 28px; border: 1px solid #cfe9d9; border-radius: 50%; color: var(--green-dark); background: #effaf3; font-size: .75rem; }
     .hero-visual { position: relative; min-height: 480px; }
-    .hero-photo { position: absolute; inset: 5px 0 10px 26px; overflow: hidden; border-radius: 34px 34px 100px 34px; background: #dcebe2; }
-    .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center top; transform: scale(1.36); transform-origin: center top; }
+    .hero-photo { position: absolute; inset: 5px 0 10px; overflow: hidden; border-radius: 34px 34px 100px 34px; background: #dcebe2; }
+    .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 60% center; }
     .hero-photo::after { position: absolute; inset: 38% 0 0; background: linear-gradient(180deg, transparent, rgba(15,48,32,.65)); content: ""; }
     .photo-caption { position: absolute; z-index: 1; right: 28px; bottom: 26px; left: 34px; color: #fff; }
     .photo-caption strong { display: block; max-width: 390px; font: 700 1.48rem/1.27 Manrope, sans-serif; letter-spacing: -.03em; }
     .photo-caption span { display: block; margin-top: 7px; color: rgba(255,255,255,.82); font-size: .89rem; }
-    .hero-float {
-      position: absolute; z-index: 2; display: flex; align-items: center; gap: 12px; padding: 15px 17px;
-      border: 1px solid var(--line); border-radius: 17px; background: var(--surface); box-shadow: 0 16px 38px rgba(17,47,34,.13);
-    }
-    .hero-float.top { top: 35px; left: -2px; }
-    .hero-float.bottom { right: -18px; bottom: 140px; }
-    .float-symbol { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 13px; color: var(--green-dark); background: #eaf8f0; font-size: 1rem; font-weight: 800; }
-    .hero-float strong { display: block; font: 700 .9rem Manrope,sans-serif; }
-    .hero-float small { display: block; color: var(--muted); font-size: .76rem; }
     .trust-strip { padding: 23px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
     .trust-inner { display: flex; justify-content: space-between; align-items: center; gap: 22px; }
     .trust-inner p { margin: 0; color: var(--muted); font-size: .88rem; font-weight: 600; }
@@ -193,31 +184,51 @@
 
     /* Solutions */
     .solutions { padding: 105px 0 110px; }
-    .solutions-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 17px; }
+    .solutions-heading { display: grid; grid-template-columns: 1.1fr .9fr; align-items: end; gap: 48px; margin-bottom: 42px; }
+    .solutions-heading h2 { max-width: 680px; margin-bottom: 0; }
+    .solutions-heading .section-intro { max-width: 480px; margin: 0 0 4px; }
+    .solutions-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
     .solution-card {
-      position: relative; display: flex; min-height: 315px; flex-direction: column; align-items: flex-start;
-      padding: 25px 22px 22px; border: 1px solid var(--line); border-radius: var(--radius);
-      background: var(--surface); text-decoration: none; transition: transform .22s, box-shadow .22s, border-color .22s;
+      position: relative; display: grid; grid-template-columns: .88fr 1.12fr; min-height: 315px; overflow: hidden;
+      border: 1px solid var(--line); border-radius: 24px; background: var(--surface); text-decoration: none;
+      transition: transform .22s, box-shadow .22s, border-color .22s;
     }
-    .solution-card:hover { transform: translateY(-6px); border-color: #b7e5c9; box-shadow: var(--shadow); }
-    .solution-icon { width: 48px; height: 48px; margin-bottom: 23px; border-radius: 15px; font-size: 1rem; }
-    .solution-card:nth-child(even) .solution-icon { color: #bd5b20; background: var(--surface-warm); }
+    .solution-card:hover { transform: translateY(-5px); border-color: #b7e5c9; box-shadow: var(--shadow); }
+    .solution-card:focus-visible { outline: 3px solid var(--green-dark); outline-offset: 4px; }
+    .solution-art { position: relative; min-width: 0; min-height: 315px; overflow: hidden; background: var(--surface-soft); }
+    .solution-art::after { position: absolute; inset: 42% 0 0; background: linear-gradient(180deg, transparent, rgba(11,35,24,.55)); content: ""; pointer-events: none; }
+    .solution-art > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .45s ease; }
+    .solution-card:hover .solution-art > img { transform: scale(1.045); }
+    .solution-art--platform > img { object-position: 54% center; }
+    .solution-art--care > img { object-position: 54% center; }
+    .solution-art--careers > img { object-position: center 28%; }
+    .solution-art-icon { position: absolute; z-index: 1; top: 17px; left: 17px; display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid rgba(255,255,255,.5); border-radius: 13px; color: #fff; background: rgba(16,43,32,.68); backdrop-filter: blur(8px); }
+    .solution-art-caption { position: absolute; z-index: 1; right: 16px; bottom: 16px; left: 17px; color: #fff; font: 700 .96rem/1.3 Manrope, sans-serif; letter-spacing: -.02em; }
+    .solution-content { display: flex; min-width: 0; flex-direction: column; align-items: flex-start; padding: 25px 24px 23px; }
     .solution-kicker { margin-bottom: 8px; color: var(--green-dark); font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
-    .solution-card h3 { margin-bottom: 10px; font-size: 1.26rem; }
-    .solution-card p { margin-bottom: 22px; color: var(--muted); font-size: .9rem; line-height: 1.6; }
-    .solution-card .card-link { display: flex; align-items: center; gap: 8px; margin-top: auto; color: var(--green-dark); font-size: .87rem; font-weight: 700; }
-    .solution-card .arrow { margin-left: auto; }
+    .solution-card h3 { margin-bottom: 10px; font-size: 1.3rem; }
+    .solution-card p { margin-bottom: 20px; color: var(--muted); font-size: .89rem; line-height: 1.6; }
+    .solution-card .card-link { display: inline-flex; align-items: center; gap: 8px; margin-top: auto; color: var(--green-dark); font-size: .85rem; font-weight: 700; }
     .solution-card:hover .arrow { transform: translateX(3px); }
-    .solution-note { margin: 27px 0 0; color: var(--muted); font-size: .84rem; text-align: center; }
+    .solution-card .arrow { transition: transform .2s; }
+    .solution-note { display: flex; align-items: flex-start; gap: 10px; margin: 24px 0 0; color: var(--muted); font-size: .82rem; }
+    .solution-note i { margin-top: 3px; color: var(--green-dark); }
+    .solution-art-api { display: grid; place-items: center; padding: 25px; background: radial-gradient(circle at 20% 15%, rgba(0,190,100,.18), transparent 48%), linear-gradient(145deg, #153b2b, #0d241a); }
+    .solution-art-api::after { inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(7,24,16,.45)); }
+    .api-preview { position: relative; z-index: 1; width: 100%; max-width: 250px; padding: 16px; border: 1px solid rgba(255,255,255,.17); border-radius: 15px; color: #e8f3ec; background: rgba(255,255,255,.09); box-shadow: 0 18px 38px rgba(0,0,0,.2); backdrop-filter: blur(10px); transform: rotate(-2deg); }
+    .api-preview-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 16px; color: #b9d8c5; font-size: .65rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .api-preview-format { color: #bcecc9; font-size: .61rem; letter-spacing: 0; text-transform: none; }
+    .api-preview-code { padding: 11px; border: 1px solid rgba(255,255,255,.1); border-radius: 9px; background: rgba(5,20,13,.32); font: 500 .63rem/1.7 "DM Sans", sans-serif; }
+    .api-preview-code span { color: #a7e6bf; }
+    .api-preview-code b { color: #f6b77f; font-weight: 600; }
+    .api-preview-footer { display: flex; align-items: center; gap: 6px; margin-top: 12px; color: #c7ded0; font-size: .63rem; }
+    .api-preview-footer i { color: #a7e6bf; }
 
     /* Care feature */
     .care-section { padding: 91px 0; background: var(--canvas); }
     .care-grid { display: grid; grid-template-columns: .92fr 1.08fr; align-items: center; gap: 76px; }
     .care-image { position: relative; min-height: 470px; overflow: hidden; border-radius: 30px 30px 30px 110px; background: #d6e7dc; }
     .care-image img { width: 100%; height: 100%; position: absolute; inset: 0; object-fit: cover; object-position: center; transform: scale(1.2); }
-    .care-badge { position: absolute; right: 21px; bottom: 21px; max-width: 240px; padding: 17px 19px; border-radius: 17px; background: var(--surface); box-shadow: var(--shadow); }
-    .care-badge strong { display: block; margin-bottom: 3px; font: 700 1rem Manrope,sans-serif; }
-    .care-badge span { color: var(--muted); font-size: .81rem; }
     .care-copy h2 { max-width: 550px; }
     .care-copy > p:not(.eyebrow) { color: var(--muted); }
     .care-points { display: grid; grid-template-columns: 1fr 1fr; gap: 15px 20px; margin: 28px 0 31px; padding: 0; list-style: none; }
@@ -245,13 +256,24 @@
     .scan-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 13px; color: #d5e6db; font-size: .72rem; }
     .scan-foot b { color: #a6e8bd; }
     .impact-section { padding: 103px 0 110px; background: var(--canvas); }
-    .impact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .impact-card { padding: 28px 25px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
-    .impact-number { display: grid; place-items: center; width: 45px; height: 45px; margin-bottom: 23px; border-radius: 14px; color: var(--green-dark); background: var(--surface-soft); font: 800 .85rem Manrope,sans-serif; }
-    .impact-card:nth-child(2) .impact-number { color: #bd5b20; background: var(--surface-warm); }
-    .impact-card h3 { margin-bottom: 10px; font-size: 1.18rem; }
-    .impact-card p { margin: 0; color: var(--muted); font-size: .9rem; }
-    .impact-footnote { max-width: 710px; margin: 23px auto 0; color: #718078; font-size: .8rem; text-align: center; }
+    .impact-heading { display: grid; grid-template-columns: 1.1fr .9fr; align-items: end; gap: 48px; margin-bottom: 42px; }
+    .impact-heading h2 { max-width: 680px; margin-bottom: 0; }
+    .impact-intro { max-width: 480px; margin: 0 0 4px; color: var(--muted); font-size: 1.02rem; }
+    .impact-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .impact-card { overflow: hidden; border: 1px solid var(--line); border-radius: 24px; background: var(--surface); box-shadow: 0 12px 34px rgba(17,47,34,.045); transition: transform .22s ease, box-shadow .22s ease; }
+    .impact-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+    .impact-image { position: relative; aspect-ratio: 1.38; overflow: hidden; background: var(--surface-soft); }
+    .impact-image::after { position: absolute; inset: 35% 0 0; background: linear-gradient(180deg, transparent, rgba(11,35,24,.48)); content: ""; }
+    .impact-image img { width: 100%; height: 100%; object-fit: cover; transition: transform .45s ease; }
+    .impact-card:nth-child(3) .impact-image img { object-position: center 28%; }
+    .impact-card:hover .impact-image img { transform: scale(1.045); }
+    .impact-tag { position: absolute; z-index: 1; bottom: 16px; left: 17px; padding: 7px 11px; border: 1px solid rgba(255,255,255,.35); border-radius: 99px; color: #fff; background: rgba(16,43,32,.7); backdrop-filter: blur(8px); font-size: .72rem; font-weight: 700; }
+    .impact-content { padding: 22px 23px 25px; }
+    .impact-kicker { display: block; margin-bottom: 10px; color: var(--green-dark); font-size: .7rem; font-weight: 800; letter-spacing: .11em; text-transform: uppercase; }
+    .impact-card h3 { margin-bottom: 9px; font-size: 1.2rem; }
+    .impact-card p { margin: 0; color: var(--muted); font-size: .89rem; line-height: 1.65; }
+    .impact-footnote { display: flex; align-items: flex-start; gap: 10px; max-width: 820px; margin: 22px 0 0; color: var(--muted); font-size: .78rem; }
+    .impact-footnote i { margin-top: 3px; color: var(--green-dark); }
 
     /* About and footer */
     .about-section { padding: 91px 0; }
@@ -283,7 +305,10 @@
       .hero-grid { gap: 34px; }
       .hero-visual { min-height: 420px; }
       .solutions-grid { grid-template-columns: repeat(2, 1fr); }
-      .solution-card { min-height: 270px; }
+      .solutions-heading { grid-template-columns: 1fr; gap: 17px; margin-bottom: 30px; }
+      .solution-card { grid-template-columns: 1fr; min-height: 0; }
+      .solution-art { min-height: 0; aspect-ratio: 2 / 1; }
+      .solution-art-api { aspect-ratio: 2 / 1; }
       .care-grid { gap: 42px; }
       .platform-banner { padding: 45px; }
     }
@@ -318,19 +343,22 @@
       .hero-copy { font-size: 1.04rem; }
       .hero-visual { min-height: 330px; }
       .hero-photo { inset: 0; border-radius: 26px; }
-      .hero-photo::after, .photo-caption, .hero-float { display: none; }
+      .hero-photo::after, .photo-caption { display: none; }
       .trust-inner { align-items: flex-start; flex-direction: column; gap: 13px; }
       .solutions, .platform-section, .impact-section { padding: 76px 0; }
       .section-heading { margin-bottom: 32px; }
       .solutions-grid { gap: 12px; }
-      .solution-card { min-height: 280px; padding: 20px 17px; }
+      .solution-content { padding: 21px; }
       .care-section { padding: 70px 0; }
       .care-grid { grid-template-columns: 1fr; gap: 35px; }
       .care-image { min-height: 340px; border-bottom-left-radius: 75px; }
       .platform-banner { grid-template-columns: 1fr; gap: 15px; padding: 36px 27px; }
       .platform-visual { min-height: 205px; }
-      .impact-grid { grid-template-columns: 1fr; }
-      .impact-card { padding: 23px; }
+      .impact-heading { grid-template-columns: 1fr; gap: 17px; margin-bottom: 30px; }
+      .impact-grid { grid-template-columns: 1fr; gap: 16px; }
+      .impact-card { display: grid; grid-template-columns: .9fr 1.1fr; }
+      .impact-image { min-height: 100%; aspect-ratio: auto; }
+      .impact-content { align-self: center; padding: 22px; }
       .about-section { padding: 66px 0; }
       .about-row { align-items: flex-start; flex-direction: column; gap: 17px; }
       .final-cta { padding: 53px 0; }
@@ -347,6 +375,9 @@
       .solution-card { min-height: 0; }
       .care-points { grid-template-columns: 1fr; }
       .platform-banner { padding: 31px 21px; }
+      .impact-card { display: block; }
+      .impact-image { min-height: 0; aspect-ratio: 1.55; }
+      .impact-content { padding: 20px; }
       .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .footer-col { min-width: 0; }
       .footer-bottom { flex-direction: column; gap: 6px; }
@@ -412,11 +443,9 @@
         </div>
         <div class="hero-visual" aria-label="Healthcare professionals and patients">
           <div class="hero-photo">
-            <img src="images/perfect.png" alt="Healthcare professionals working together">
+            <img src="images/care2.png" alt="Healthcare professionals working together" loading="eager" fetchpriority="high" decoding="async">
             <div class="photo-caption"><strong>More connected care. More possibilities.</strong><span>Designed around people, teams and communities.</span></div>
           </div>
-          <div class="hero-float top"><span class="float-symbol" aria-hidden="true"><i class="fa-solid fa-plane"></i></span><span><strong>Care that travels</strong><small>Support across borders</small></span></div>
-          <div class="hero-float bottom"><span class="float-symbol" aria-hidden="true">AI</span><span><strong>Clinical intelligence</strong><small>Useful tools for care teams</small></span></div>
         </div>
       </div>
     </section>
@@ -430,50 +459,78 @@
 
     <section class="solutions" id="solutions">
       <div class="container">
-        <div class="section-heading center">
-          <p class="eyebrow">The DAS MEDHUB portfolio</p>
-          <h2>One ecosystem. <span class="accent">Four ways forward.</span></h2>
-          <p class="section-intro">Explore the products and pathways bringing our healthcare mission to life—from technology built for care to the people and opportunities behind it.</p>
+        <div class="solutions-heading">
+          <div>
+            <p class="eyebrow">The DAS MEDHUB portfolio</p>
+            <h2>One ecosystem. <span class="accent">Four ways forward.</span></h2>
+          </div>
+          <p class="section-intro">From digital health tools to coordinated care and new opportunities, explore the products and pathways connecting people with the support they need.</p>
         </div>
         <div class="solutions-grid">
           <a class="solution-card" href="https://platform.dasmedhub.com/" target="_blank" rel="noopener noreferrer">
-            <span class="solution-icon" aria-hidden="true"><i class="fa-solid fa-heart-pulse"></i></span>
-            <span class="solution-kicker">Digital health</span>
-            <h3>DAS MEDHUB Platform</h3>
-            <p>AI-enabled health tools and diagnostic support designed to help healthcare professionals and organizations make better use of clinical information.</p>
-            <span class="card-link">Explore the platform <i class="fa-solid fa-arrow-right arrow" aria-hidden="true"></i></span>
+            <div class="solution-art solution-art--platform">
+              <img src="images/male2.webp" alt="" loading="lazy" decoding="async">
+              <span class="solution-art-icon" aria-hidden="true"><i class="fa-solid fa-heart-pulse"></i></span>
+              <span class="solution-art-caption">Digital tools for care teams</span>
+            </div>
+            <div class="solution-content">
+              <span class="solution-kicker">Digital health</span>
+              <h3>DAS MEDHUB Platform</h3>
+              <p>AI-enabled health tools and diagnostic support designed to help healthcare professionals and organizations make better use of clinical information.</p>
+              <span class="card-link">Explore the platform <i class="fa-solid fa-arrow-right arrow" aria-hidden="true"></i></span>
+            </div>
           </a>
           <a class="solution-card" href="https://care.dasmedhub.com/" target="_blank" rel="noopener noreferrer">
-            <span class="solution-icon" aria-hidden="true"><i class="fa-solid fa-plane"></i></span>
-            <span class="solution-kicker">Medical tourism</span>
-            <h3>DAS MEDHUB Care</h3>
-            <p>Personal coordination for patients travelling to India, from treatment enquiries and hospital proposals to travel logistics and follow-up.</p>
-            <span class="card-link">Plan your care journey <i class="fa-solid fa-arrow-right arrow" aria-hidden="true"></i></span>
+            <div class="solution-art solution-art--care">
+              <img src="images/care1.png" alt="" loading="lazy" decoding="async">
+              <span class="solution-art-icon" aria-hidden="true"><i class="fa-solid fa-plane"></i></span>
+              <span class="solution-art-caption">Support throughout the care journey</span>
+            </div>
+            <div class="solution-content">
+              <span class="solution-kicker">Medical travel</span>
+              <h3>DAS MEDHUB Care</h3>
+              <p>Personal coordination for patients travelling to India, from treatment enquiries and hospital proposals to travel logistics and follow-up.</p>
+              <span class="card-link">Plan your care journey <i class="fa-solid fa-arrow-right arrow" aria-hidden="true"></i></span>
+            </div>
           </a>
           <a class="solution-card" href="https://clinova.dasmedhub.com/" target="_blank" rel="noopener noreferrer">
-            <span class="solution-icon" aria-hidden="true"><i class="fa-solid fa-brain"></i></span>
-            <span class="solution-kicker">Clinical AI APIs</span>
-            <h3>Clinova</h3>
-            <p>Clinical AI workflows that help healthcare applications structure information, surface coding suggestions and support interoperability.</p>
-            <span class="card-link">Discover Clinova <i class="fa-solid fa-arrow-right arrow" aria-hidden="true"></i></span>
+            <div class="solution-art solution-art-api" aria-hidden="true">
+              <div class="api-preview">
+                <div class="api-preview-top"><span>Clinova API</span><span class="api-preview-format">JSON response</span></div>
+                <div class="api-preview-code"><span>"type"</span>: <b>"symptom"</b><br><span>"normalized_text"</span>: <b>"vertigo"</b></div>
+                <div class="api-preview-footer"><i class="fa-solid fa-circle-check"></i> Structured clinical output</div>
+              </div>
+              <span class="solution-art-caption">Clinical intelligence, built into workflows</span>
+            </div>
+            <div class="solution-content">
+              <span class="solution-kicker">Clinical AI APIs</span>
+              <h3>Clinova</h3>
+              <p>Clinical AI workflows that help healthcare applications structure information, surface coding suggestions and support interoperability.</p>
+              <span class="card-link">Discover Clinova <i class="fa-solid fa-arrow-right arrow" aria-hidden="true"></i></span>
+            </div>
           </a>
           <a class="solution-card" href="https://employ.dasmedhub.com/" target="_blank" rel="noopener noreferrer">
-            <span class="solution-icon" aria-hidden="true"><i class="fa-solid fa-briefcase"></i></span>
-            <span class="solution-kicker">People &amp; opportunity</span>
-            <h3>Careers at DAS MEDHUB</h3>
-            <p>Our recruitment channel shares current openings and application information for people ready to contribute and grow with us.</p>
-            <span class="card-link">See current opportunities <i class="fa-solid fa-arrow-right arrow" aria-hidden="true"></i></span>
+            <div class="solution-art solution-art--careers">
+              <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="" loading="lazy" decoding="async">
+              <span class="solution-art-icon" aria-hidden="true"><i class="fa-solid fa-briefcase"></i></span>
+              <span class="solution-art-caption">People moving healthcare forward</span>
+            </div>
+            <div class="solution-content">
+              <span class="solution-kicker">People &amp; opportunity</span>
+              <h3>Careers at DAS MEDHUB</h3>
+              <p>Our recruitment channel shares current openings and application information for people ready to contribute and grow with us.</p>
+              <span class="card-link">See current opportunities <i class="fa-solid fa-arrow-right arrow" aria-hidden="true"></i></span>
+            </div>
           </a>
         </div>
-        <p class="solution-note">Each solution has its own dedicated website. Follow a link to learn more or get in touch with the right team.</p>
+        <p class="solution-note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>Each solution has its own dedicated website. Follow a link to learn more or get in touch with the right team.</span></p>
       </div>
     </section>
 
     <section class="care-section" id="care">
       <div class="container care-grid">
         <div class="care-image">
-          <img src="images/female4.webp" alt="Professional coordinator ready to support a care journey">
-          <div class="care-badge"><strong>A coordinator by your side</strong><span>From your first enquiry through your return home.</span></div>
+          <img src="images/dascares.png" alt="Professional coordinator ready to support a care journey" loading="lazy" decoding="async">
         </div>
         <div class="care-copy">
           <p class="eyebrow">DAS MEDHUB Care · Medical tourism</p>
@@ -503,7 +560,7 @@
           <div class="platform-visual" aria-hidden="true">
             <div class="scan-card">
               <div class="scan-top"><span>Clinical intelligence</span><span>● Connected</span></div>
-              <div class="scan-image">              <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt=""></div>
+              <div class="scan-image"><img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="" loading="lazy" decoding="async"></div>
               <div class="scan-foot"><span>AI-assisted workflows</span><b>Built for care teams</b></div>
             </div>
           </div>
@@ -513,29 +570,49 @@
 
     <section class="impact-section" id="impact">
       <div class="container">
-        <div class="section-heading center">
-          <p class="eyebrow">Progress with purpose</p>
-          <h2>Health innovation should <span class="accent">reach further.</span></h2>
-          <p class="section-intro">Our ambition is not only to build technology, but to help create more inclusive healthcare pathways and meaningful opportunities for the communities they serve.</p>
+        <div class="impact-heading">
+          <div>
+            <p class="eyebrow">Progress with purpose</p>
+            <h2>Better care starts with people. <span class="accent">Progress should reach everyone.</span></h2>
+          </div>
+          <p class="impact-intro">Our ambition is to connect people with care, build technology around real-world needs and open more doors across the healthcare ecosystem.</p>
         </div>
         <div class="impact-grid">
           <article class="impact-card">
-            <span class="impact-number" aria-hidden="true">01</span>
-            <h3>Make healthcare more reachable</h3>
-            <p>Explore practical, people-centred ways to connect patients with care and trusted support, including when treatment is not available close to home.</p>
+            <div class="impact-image">
+              <img src="https://images.unsplash.com/photo-1581056771107-24ca5f033842?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="Doctor speaking with a patient during a consultation" loading="lazy" decoding="async">
+              <span class="impact-tag">Care access</span>
+            </div>
+            <div class="impact-content">
+              <span class="impact-kicker">01 / People first</span>
+              <h3>Make the next step in care clearer</h3>
+              <p>Help people explore care options and navigate the support around treatment, including when their journey takes them further from home.</p>
+            </div>
           </article>
           <article class="impact-card">
-            <span class="impact-number" aria-hidden="true">02</span>
-            <h3>Build for underserved settings</h3>
-            <p>Develop and champion models that can work in resource-constrained and underserved regions, with access and local realities in mind.</p>
+            <div class="impact-image">
+              <img src="images/male2.webp" alt="Healthcare professional using a laptop in a clinical setting" loading="lazy" decoding="async">
+              <span class="impact-tag">Digital health</span>
+            </div>
+            <div class="impact-content">
+              <span class="impact-kicker">02 / Built for context</span>
+              <h3>Build for the realities of care</h3>
+              <p>Shape useful digital tools and clinical workflows with accessibility, local context and the people delivering care in mind.</p>
+            </div>
           </article>
           <article class="impact-card">
-            <span class="impact-number" aria-hidden="true">03</span>
-            <h3>Open doors to opportunity</h3>
-            <p>Create pathways for people to participate in the healthcare ecosystem, learn new skills and find meaningful work through our opportunities.</p>
+            <div class="impact-image">
+              <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="Colleagues working together around a table" loading="lazy" decoding="async">
+              <span class="impact-tag">People &amp; opportunity</span>
+            </div>
+            <div class="impact-content">
+              <span class="impact-kicker">03 / Shared progress</span>
+              <h3>Open doors across healthcare</h3>
+              <p>Create opportunities for people to contribute, grow their skills and help shape a more connected healthcare ecosystem.</p>
+            </div>
           </article>
         </div>
-        <p class="impact-footnote">These are areas of focus and ambition; specific programmes and opportunities are shared as they become available.</p>
+        <p class="impact-footnote"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>These priorities are reflected in DAS MEDHUB’s current work across coordinated care, digital health and career opportunities. Photography is illustrative and may not depict a specific service or programme.</span></p>
       </div>
     </section>
 
@@ -567,7 +644,7 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <a href="#home" aria-label="DAS MEDHUB home"><img src="images/dasmedhub-logo.png" alt="DAS MEDHUB"></a>
+          <a href="#home" aria-label="DAS MEDHUB home"><img src="images/dasmedhub-logo.png" alt="DAS MEDHUB" loading="lazy" decoding="async"></a>
           <p>Connecting people, technology and better healthcare pathways across Africa and beyond.</p>
         </div>
         <div class="footer-col">
